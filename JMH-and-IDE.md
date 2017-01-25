@@ -1,4 +1,8 @@
-# Running JMH benchmarks from within Eclipse (without full Maven build)
+# Running JMH benchmarks from within IDE (without full Maven build)
+
+(**Tested with Eclipse but probably works with other IDEs too.**)
+
+## Eclipse
 
 Steps:
 
