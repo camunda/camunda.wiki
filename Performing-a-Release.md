@@ -1,1 +1,81 @@
+# Release Procedure
+
 [Release Process](https://modeler.camunda.cloud/shares/b48a3323-719e-4714-b766-4305902541dc)
+
+Steps:
+- [ ] Set a calendar appointment (regular it is the 1st tuesday of the month)
+- [ ] [Check Preconditions](#check-preconditions)
+- [ ] [Trigger the release build](#trigger-the-release-build)
+- [ ] [Test Release](#test-release)
+- [ ] [Inform everyone](#inform-everyone)
+- [ ] [Celebrate the release](#celebrate-the-release)
+- [ ] [Choose the next release manager](#choose-the-next-release-manager)
+
+## Check Preconditions
+
+- There are no code problems ([check ci](https://hq2.camunda.com/jenkins/tngp/))
+- There are no open code tickets. If there are tickets left, ask the assigned people to finish them or postpone them to the next release.
+- Send an email to the team:
+```
+Hey,
+
+please stop pushing to master since we are going to build the next release.
+```
+
+## Trigger the Release Build
+
+Open the following URL of Jenkins:
+
+https://hq2.camunda.com/jenkins/tngp/view/Distro-Jobs/
+
+Click on the "Build with Parameters" icon. Make sure to set the configuration to something like:
+
+```
+DEVELOPMENT_VERSION: 1.0.0-SNAPSHOT
+RELEASE_VERSION:     1.0.0-alpha2
+```
+
+Click Build. 
+
+Wait for the following job to finish.
+
+## Test Release
+
+Test the release. If you are satisfied with the release, send an email to the team:
+
+```
+Hey,
+
+the release is built successfully and all test are passed, you can commit to master again.
+
+```
+
+## Inform everyone
+
+When the release is out, send out an email to alle@camunda.com:
+
+```
+Hi all,
+
+Camunda TNGP has been release just now. The new features are
+
+* ...
+* ...
+
+Stay tuned!
+```
+
+## Celebrate the Release
+
+Make an appointment for the team at 'In Front of the TV' at 4/5pm to drink a beer. Talk about new features and the next steps.
+
+Before you treat your colleagues to a beer, check the level of the fridge (at least two hours beforehand)!
+
+## Choose the next Release Manager
+
+Should be choosen by round-robin of the candidate list:
+
+* Philipp
+* Roman
+* Thorben
+* Christopher
