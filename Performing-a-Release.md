@@ -1,7 +1,5 @@
 # Release Procedure
 
-[Release Process](https://modeler.camunda.cloud/shares/b48a3323-719e-4714-b766-4305902541dc)
-
 Steps:
 - [ ] Set a calendar appointment (regular it is the 1st tuesday of the month)
 - [ ] [Check Preconditions](#check-preconditions)
