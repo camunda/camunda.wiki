@@ -68,7 +68,7 @@ When the release is out, send out an email to alle@camunda.com:
 ```
 Hi all,
 
-Camunda TNGP has been release just now. The new features are
+Camunda TNGP has been released just now. The new features are
 
 * ...
 * ...
