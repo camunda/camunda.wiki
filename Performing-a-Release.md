@@ -20,13 +20,26 @@ Steps:
 Hey,
 
 please stop pushing to master since we are going to build the next release.
+
+Thank you!
 ```
 
 ## Trigger the Release Build
 
+Check if one of the following projects needs to be released first:
+
+* util
+* service-container
+* msgpack-json-path
+* dispatcher
+* transport
+* logstreams
+
+If yes, [build the release](https://hq2.camunda.com/jenkins/tngp/view/Distro-Jobs/) and adjust the version in the depending projects.
+
 Open the following URL of Jenkins:
 
-https://hq2.camunda.com/jenkins/tngp/view/Distro-Jobs/
+https://hq2.camunda.com/jenkins/tngp/view/Distro-Jobs/job/camunda-tngp-DISTRO-maven-deploy/
 
 Click on the "Build with Parameters" icon. Make sure to set the configuration to something like:
 
@@ -35,9 +48,7 @@ DEVELOPMENT_VERSION: 1.0.0-SNAPSHOT
 RELEASE_VERSION:     1.0.0-alpha2
 ```
 
-Click Build. 
-
-Wait for the following job to finish.
+Click Build and wait for the following job to finish.
 
 ## Test Release
 
