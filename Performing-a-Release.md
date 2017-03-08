@@ -71,6 +71,10 @@ Camunda TNGP has been released just now. The new features are
 * ...
 * ...
 
+Try it out by following these instructions/the instructions at the following link:
+
+...
+
 Stay tuned!
 ```
 
