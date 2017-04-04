@@ -24,7 +24,7 @@ Thank you!
 
 ## Trigger the Release Build
 
-Check if any dependency of https://github.com/camunda-tngp/camunda-tngp needs to be built first:
+Check if any dependency of https://github.com/camunda-tngp/camunda-tngp (including transitive) needs to be built first:
 
 * util
 * service-container
