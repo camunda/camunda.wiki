@@ -24,7 +24,7 @@ Thank you!
 
 ## Trigger the Release Build
 
-Check if one of the following projects needs to be released first:
+Check if any dependency of https://github.com/camunda-tngp/camunda-tngp needs to be built first:
 
 * util
 * service-container
@@ -32,8 +32,11 @@ Check if one of the following projects needs to be released first:
 * dispatcher
 * transport
 * logstreams
+* ...
 
-If yes, [build the release](https://hq2.camunda.com/jenkins/tngp/view/Distro-Jobs/) and adjust the version in the depending projects.
+If in doubt, check the POMs in camunda-tngp for SNAPSHOT dependencies.
+
+For any such project, [build the release](https://hq2.camunda.com/jenkins/tngp/view/Distro-Jobs/) and adjust the version in the depending projects.
 
 Open the following URL of Jenkins:
 
