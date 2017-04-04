@@ -15,9 +15,9 @@ Steps:
 - There are no open code tickets. If there are tickets left, ask the assigned people to finish them or postpone them to the next release.
 - Send an email to the team:
 ```
-Hey,
+Hey team,
 
-please stop pushing to master since we are going to build the next release.
+Please stop pushing to master since we are going to build the next release. I’ll let you know once the release is done.
 
 Thank you!
 ```
