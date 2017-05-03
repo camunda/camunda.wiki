@@ -74,7 +74,7 @@ Camunda TNGP has been released just now. The new features are
 * ...
 * ...
 
-Try it out by following these instructions/the instructions at the following link:
+How to try it: Java folks can go to https://github.com/camunda-tngp/camunda-tngp/blob/master/README.md and follow the getting started instructions. Sorry for everyone else, we haven't got UIs yet.
 
 ...
 
@@ -95,3 +95,4 @@ Should be choosen by round-robin of the candidate list:
 * Roman
 * Thorben
 * Christopher
+* Sebastian
