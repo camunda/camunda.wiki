@@ -11,7 +11,7 @@ Steps:
 
 ## Check Preconditions
 
-- There are no code problems ([check ci](https://hq2.camunda.com/jenkins/tngp/))
+- There are no code problems ([check ci](https://hq2.camunda.com/jenkins/zeebe/))
 - There are no open code tickets. If there are tickets left, ask the assigned people to finish them or postpone them to the next release.
 - Send an email to the team:
 ```
@@ -24,7 +24,7 @@ Thank you!
 
 ## Trigger the Release Build
 
-Check if any dependency of https://github.com/camunda-tngp/camunda-tngp (including transitive) needs to be built first:
+Check if any dependency of https://github.com/camunda-tngp/zeebe (including transitive) needs to be built first:
 
 * util
 * service-container
@@ -34,13 +34,13 @@ Check if any dependency of https://github.com/camunda-tngp/camunda-tngp (includi
 * logstreams
 * ...
 
-If in doubt, check the POMs in camunda-tngp for SNAPSHOT dependencies.
+If in doubt, check the POMs in zeebe for SNAPSHOT dependencies.
 
-For any such project, [build the release](https://hq2.camunda.com/jenkins/tngp/view/Distro-Jobs/) and adjust the version in the depending projects.
+For any such project, [build the release](https://hq2.camunda.com/jenkins/zeebe/view/Distro-Jobs/) and adjust the version in the depending projects.
 
 Open the following URL of Jenkins:
 
-https://hq2.camunda.com/jenkins/tngp/view/Distro-Jobs/job/camunda-tngp-DISTRO-maven-deploy/
+https://hq2.camunda.com/jenkins/zeebe/view/Distro-Jobs/job/zeebe-DISTRO-maven-deploy/
 
 Click on the "Build with Parameters" icon. Make sure to set the configuration to something like:
 
@@ -69,12 +69,12 @@ When the release is out, send out an email to alle@camunda.com:
 ```
 Hi all,
 
-Camunda TNGP has been released just now. The new features are
+Zeebe has been released just now. The new features are
 
 * ...
 * ...
 
-How to try it: Java folks can go to https://github.com/camunda-tngp/camunda-tngp/blob/master/README.md and follow the getting started instructions. Sorry for everyone else, we haven't got UIs yet.
+How to try it: Java folks can go to https://github.com/camunda-tngp/zeebe/blob/master/README.md and follow the getting started instructions. Sorry for everyone else, we haven't got UIs yet.
 
 ...
 
