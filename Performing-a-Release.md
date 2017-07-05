@@ -81,6 +81,10 @@ How to try it: Java folks can go to https://github.com/camunda-tngp/zeebe/blob/m
 Stay tuned!
 ```
 
+## Archive Done Column in Waffle
+
+Archive all tickets which are in the Done column of the [waffle board](https://waffle.io/camunda-tngp/tasks).
+
 ## Celebrate the Release
 
 Make an appointment for the team at 'In Front of the TV' at 4/5pm to drink a beer. Talk about new features and the next steps.
