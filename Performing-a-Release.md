@@ -7,6 +7,7 @@ Steps:
 - [ ] [Test Release](#test-release)
 - [ ] [Inform everyone](#inform-everyone)
 - [ ] [Celebrate the release](#celebrate-the-release)
+- [ ] [Archive Done Column in Waffle](#archive-done-column-in-waffle)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager)
 
 ## Check Preconditions
