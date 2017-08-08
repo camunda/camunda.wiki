@@ -35,6 +35,7 @@ Check if any dependency of https://github.com/camunda-tngp/zeebe (including tran
 * zb-dispatcher
 * zb-transport
 * zb-logstreams
+* zb-protocol
 * zb-raft
 * zeebe
 
