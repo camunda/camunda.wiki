@@ -27,13 +27,16 @@ Thank you!
 
 Check if any dependency of https://github.com/camunda-tngp/zeebe (including transitive) needs to be built first:
 
-* util
-* service-container
-* msgpack-json-path
-* dispatcher
-* transport
-* logstreams
-* ...
+* zb-build-tools
+* zb-parent
+* zb-util
+* zb-service-container
+* zb-msgpack-json-path
+* zb-dispatcher
+* zb-transport
+* zb-logstreams
+* zb-raft
+* zeebe
 
 If in doubt, check the POMs in zeebe for SNAPSHOT dependencies.
 
