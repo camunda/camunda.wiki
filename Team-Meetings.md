@@ -4,6 +4,8 @@
 
 #### Proposal
 
+The following issues would improve the getting started experience.
+
 * https://github.com/zeebe-io/zeebe/issues/367
 * https://github.com/zeebe-io/zeebe/issues/397
 * https://github.com/zeebe-io/zeebe/issues/372
