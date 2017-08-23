@@ -101,7 +101,7 @@ Before you treat your colleagues to a beer, check the level of the fridge (at le
 Should be choosen by round-robin of the candidate list:
 
 * Philipp
-* Roman
 * Thorben
 * Christopher
 * Sebastian
+* Sam
