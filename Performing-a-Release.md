@@ -6,6 +6,7 @@ Steps:
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
 - [ ] [Inform everyone](#inform-everyone)
+- [ ] [Fill Out github release page](#github-release)
 - [ ] [Celebrate the release](#celebrate-the-release)
 - [ ] [Archive Done Column in Waffle](#archive-done-column-in-waffle)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager)
