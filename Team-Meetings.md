@@ -12,6 +12,8 @@ The following issues would improve the getting started experience.
 
 #### Outcome
 
+Thorben does it after the first clustering iteration.
+
 ### Replace Waffle for Tracking Issues
 
 #### Proposal
@@ -19,3 +21,5 @@ The following issues would improve the getting started experience.
 Waffle is slow and its usability not so great (e.g. it is easy to open issues in the wrong repositories). Find an alternative or stop using a board altogether.
 
 #### Outcome
+
+We try out github projects
