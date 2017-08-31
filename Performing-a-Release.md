@@ -57,6 +57,8 @@ RELEASE_VERSION:     1.0.0-alpha2
 
 Click Build and wait for the following job to finish.
 
+Build the Go client (TODO: details how to do that)
+
 ## Test Release
 
 Test the release. If you are satisfied with the release, send an email to the team:
