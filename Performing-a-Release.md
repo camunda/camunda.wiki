@@ -71,7 +71,7 @@ the release is built successfully and all test are passed, you can commit to mas
 
 ```
 
-## Github Release
+## Get Started
 
 Publish distro and release notes on github release page.
 
