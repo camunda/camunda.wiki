@@ -5,6 +5,7 @@ Steps:
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
+- [ ] [Update the getting started guide](#get-started)
 - [ ] [Inform everyone](#inform-everyone)
 - [ ] [Fill Out github release page](#github-release)
 - [ ] [Celebrate the release](#celebrate-the-release)
@@ -73,6 +74,10 @@ the release is built successfully and all test are passed, you can commit to mas
 ## Github Release
 
 Publish distro and release notes on github release page.
+
+## Github Release
+
+If any client API (Go or Java) has changed, we need to ensure that the getting started guides still work with the new release. This task can be delegated to people who know what needs to be checked and done.
 
 ## Inform everyone
 
