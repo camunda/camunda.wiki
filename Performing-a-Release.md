@@ -91,7 +91,9 @@ Zeebe has been released just now. The new features are
 * ...
 * ...
 
-How to try it: Java folks can go to https://github.com/camunda-tngp/zeebe/blob/master/README.md and follow the getting started instructions. Sorry for everyone else, we haven't got UIs yet.
+How to try it:
+
+* Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html
 
 ...
 
