@@ -29,7 +29,7 @@ We try out github projects
 ---
 ## September 9, 2017
 
-### Try some other project management tool
+### Try another project management tool
 
 ##### Proposal
 
