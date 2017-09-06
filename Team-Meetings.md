@@ -23,3 +23,19 @@ Waffle is slow and its usability not so great (e.g. it is easy to open issues in
 #### Outcome
 
 We try out github projects
+
+### Try some other project management tool
+
+##### Proposal
+
+We tried github projects and it seems that it is only for viewing and organize issues not automated. 
+Example: Issues can't be created on the board, after creating issues it has to be added to the board via `add card`, on dropping an issue to the done column it will not automatically closed. Besides that sometimes
+cards can't be moved to the next column.
+Automation are the benefits of waffle and other project management tools. 
+
+There exist some [other tools](https://github.com/marketplace/category/project-management) like [ZenHub](https://github.com/marketplace/zenhub), [CodeTree](https://github.com/marketplace/codetree) or [Zube](https://github.com/marketplace/zube). 
+
+Since ZenHub allows free trial 'till 6 Members and integrates natively within GitHub’s user interface
+we should try it out.
+
+#### Outcome
