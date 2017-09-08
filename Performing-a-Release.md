@@ -8,6 +8,7 @@ Steps:
 - [ ] [Fill Out github release page](#github-release)
 - [ ] [Update the getting started guide](#get-started)
 - [ ] [Inform everyone](#inform-everyone)
+- [ ] Ask marketing for social media notifications
 - [ ] [Celebrate the release](#celebrate-the-release)
 - [ ] [Archive Done Column in Waffle](#archive-done-column-in-waffle)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager)
