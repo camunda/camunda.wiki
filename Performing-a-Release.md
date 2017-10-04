@@ -5,7 +5,7 @@ Steps:
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
-- [ ] [Fill Out github release page](#github-release)
+- [ ] [Fill Out GitHub release page](#github-release)
 - [ ] [Update the getting started guide](#get-started)
 - [ ] [Inform everyone](#inform-everyone)
 - [ ] Ask marketing for social media notifications
@@ -74,7 +74,7 @@ the release is built successfully and all test are passed, you can commit to mas
 
 ## Github Release
 
-Publish distro and release notes on github release page.
+Adjust description to contain the changelog of the release on GitHub: https://github.com/zeebe-io/zeebe/releases
 
 ## Get Started
 
