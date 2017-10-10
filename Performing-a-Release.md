@@ -1,23 +1,28 @@
 # Release Procedure
 
 Steps:
-- [ ] Set a calendar appointment (regular it is the 1st tuesday of the month)
+- [ ] [Set a calendar appointment](#set-a-calendar-appointment)
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
 - [ ] [Fill Out GitHub release page](#github-release)
 - [ ] [Update the getting started guide](#get-started)
+- [ ] [Write Release Announcement](#write-release-announcement)
+- [ ] [Heads up for marketing social media notifications](#heads-up-for-marketing-social-media-notifications)
 - [ ] [Inform everyone](#inform-everyone)
-- [ ] Ask marketing for social media notifications
 - [ ] [Celebrate the release](#celebrate-the-release)
 - [ ] [Archive Done Column in Waffle](#archive-done-column-in-waffle)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager)
+
+## Set a calendar appointment
+
+Zeebe is regularly release on the 1st Tuesday of the month. If this day is a holiday choose the next work day. Send a calendar appointment for the release to zeebe@camunda.com so the whole team is aware of the release date. 
 
 ## Check Preconditions
 
 - There are no code problems ([check ci](https://hq2.camunda.com/jenkins/zeebe/))
 - There are no open code tickets. If there are tickets left, ask the assigned people to finish them or postpone them to the next release.
-- Send an email to the team:
+- Send an email or slack message to the team:
 ```
 Hey team,
 
@@ -63,7 +68,7 @@ Build the Go client (TODO: details how to do that)
 
 ## Test Release
 
-Test the release. If you are satisfied with the release, send an email to the team:
+Test the release. If you are satisfied with the release, send an email or a slack message to the team:
 
 ```
 Hey,
@@ -80,30 +85,33 @@ Adjust description to contain the changelog of the release on GitHub: https://gi
 
 If any client API (Go or Java) has changed, we need to ensure that the getting started guides still work with the new release. This task can be delegated to people who know what needs to be checked and done.
 
-## Inform everyone
+## Write Release Announcement 
 
-When the release is out, send out an email to alle@camunda.com:
+Ask team members about what features the new release include and write a release announcement which contains new features. If new community projects emerge or are release with new features mention them too.
 
 ```
 Hi all,
 
-Zeebe has been released just now. The new features are
+Zeebe version X.X.X has been released just now. The new features are
 
-* ...
-* ...
+- Description of the feature: If possible include link to docs
 
 How to try it:
 
-* Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html
-
-...
+- Command Line Interface: https://github.com/zeebe-io/zbc-go#usage
+- Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html
+- Go Client: https://godoc.org/github.com/zeebe-io/zbc-go/zbc
 
 Stay tuned!
 ```
 
-## Archive Done Column in Waffle
+## Heads up for marketing social media notifications
 
-Archive all tickets which are in the Done column of the [waffle board](https://waffle.io/camunda-tngp/tasks).
+Give a heads up to marketing so they can prepare the release notification. Send an email to Darya with the release announcement, so she can use this for marketing notifications.
+
+## Inform everyone
+
+When the release is out, send out an email to alle@camunda.com with the release announcement. Post the announcement also to the Zeebe forum announcements category: https://forum.zeebe.io/c/announcements
 
 ## Celebrate the Release
 
@@ -113,7 +121,7 @@ Before you treat your colleagues to a beer, check the level of the fridge (at le
 
 ## Choose the next Release Manager
 
-Should be choosen by round-robin of the candidate list:
+Should be chosen by round-robin of the candidate list and announced in the slack channel or the daily:
 
 * Philipp
 * Thorben
