@@ -17,6 +17,11 @@ Automation are the benefits of waffle and other project management tools.
 
 There exist some [other tools](https://github.com/marketplace/category/project-management) like [ZenHub](https://github.com/marketplace/zenhub), [CodeTree](https://github.com/marketplace/codetree) or [Zube](https://github.com/marketplace/zube). 
 
+Since ZenHub allows free trial 'till 6 Members and integrates natively within GitHub’s user interface
+we should try it out.
+
+#### Outcome
+
 ---
 
 ## August 24, 2017
@@ -48,8 +53,3 @@ Waffle is slow and its usability not so great (e.g. it is easy to open issues in
 We try out github projects
 
 
-
-Since ZenHub allows free trial 'till 6 Members and integrates natively within GitHub’s user interface
-we should try it out.
-
-#### Outcome
