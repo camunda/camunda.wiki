@@ -37,6 +37,7 @@ Check if any dependency of https://github.com/camunda-tngp/zeebe (including tran
 
 * zb-build-tools
 * zb-parent
+* zb-bom
 * zb-util
 * zb-service-container
 * zb-msgpack-json-path
