@@ -16,7 +16,7 @@ Steps:
 
 ## Set a calendar appointment
 
-Zeebe is regularly release on the 1st Tuesday of the month. If this day is a holiday choose the next work day. Send a calendar appointment for the release to zeebe@camunda.com so the whole team is aware of the release date. 
+Zeebe is regularly release on the 1st Tuesday of the month. If this day is a holiday choose the next work day. Send a calendar appointment for the release to zeebe@camunda.com so the whole team is aware of the release date.
 
 ## Check Preconditions
 
@@ -33,39 +33,29 @@ Thank you!
 
 ## Trigger the Release Build
 
-Check if any dependency of https://github.com/camunda-tngp/zeebe (including transitive) needs to be built first:
+Check if [zb-parent](https://github.com/zeebe-io/zb-parent/commits/master) as to be released.
+If so release [zb-parent](https://hq2.camunda.com/jenkins/zeebe/view/Distro-Jobs/job/zb-parent-DISTRO-maven-deploy/release/)
+and update the `zb-parent` version in all project `pom.xml` files.
 
-* zb-build-tools
-* zb-parent
-* zb-bom
-* zb-util
-* zb-service-container
-* zb-msgpack-json-path
-* zb-dispatcher
-* zb-transport
-* zb-logstreams
-* zb-protocol
-* zb-raft
-* zeebe
+Start the release pipeline of the Zeebe projects:
+https://hq2.camunda.com/jenkins/zeebe/view/Release/job/zeebe-RELEASE-pipeline/build?delay=0sec
 
-If in doubt, check the POMs in zeebe for SNAPSHOT dependencies.
-
-For any such project, [build the release](https://hq2.camunda.com/jenkins/zeebe/view/Distro-Jobs/) and adjust the version in the depending projects.
-
-Open the following URL of Jenkins:
-
-https://hq2.camunda.com/jenkins/zeebe/view/Distro-Jobs/job/zeebe-DISTRO-maven-deploy/
-
-Click on the "Build with Parameters" icon. Make sure to set the configuration to something like:
+The parameters should be:
 
 ```
-DEVELOPMENT_VERSION: 1.0.0-SNAPSHOT
-RELEASE_VERSION:     1.0.0-alpha2
+BRANCH: master or a branch if you want to build a patch release
+RELEASE_VERSION: 0.X.Y the version you want to release
+DEVELOPMENT_VERSION: 0.Z.0-SNAPSHOT the next snapshot version
+IS_LATEST: true if you release the latest release, false if you build a patch release for an old version
+PUSH_CHANGES: true
+USE_LOCAL_CHECKOUT: false
+SKIP_DEPLOY_TO_MAVEN_CENTRAL: false
+SKIP_DEPLOY_TO_CAMUNDA_NEXUS: false
 ```
 
-Click Build and wait for the following job to finish.
+Click Build and wait for the pipeline to finish.
 
-Build the Go client (TODO: details how to do that)
+Release the Go client: https://github.com/zeebe-io/zbc-go/blob/master/RELEASE.md
 
 ## Test Release
 
@@ -86,7 +76,7 @@ Adjust description to contain the changelog of the release on GitHub: https://gi
 
 If any client API (Go or Java) has changed, we need to ensure that the getting started guides still work with the new release. This task can be delegated to people who know what needs to be checked and done.
 
-## Write Release Announcement 
+## Write Release Announcement
 
 Ask team members about what features the new release include and write a release announcement which contains new features. If new community projects emerge or are release with new features mention them too.
 
