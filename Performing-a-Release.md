@@ -6,6 +6,7 @@ Steps:
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
 - [ ] [Fill Out GitHub release page](#github-release)
+- [ ] [Adjust Docker Hub description](#docker-hub-description)
 - [ ] [Update the getting started guide](#get-started)
 - [ ] [Write Release Announcement](#write-release-announcement)
 - [ ] [Heads up for marketing social media notifications](#heads-up-for-marketing-social-media-notifications)
@@ -71,6 +72,12 @@ the release is built successfully and all test are passed, you can commit to mas
 ## Github Release
 
 Adjust description to contain the changelog of the release on GitHub: https://github.com/zeebe-io/zeebe/releases
+
+## Docker Hub Description
+
+Adjust description to contain the latest version of zeebe: https://hub.docker.com/r/camunda/zeebe/
+
+If you don't have an account on docker hub ask someone who can do this, like Sebastian or Sam.
 
 ## Get Started
 
