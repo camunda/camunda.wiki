@@ -5,6 +5,7 @@ Steps:
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
+- [ ] [Maven Central Release](#maven-central-release)
 - [ ] [Fill Out GitHub release page](#github-release)
 - [ ] [Adjust Docker Hub description](#docker-hub-description)
 - [ ] [Update the getting started guide](#get-started)
@@ -68,6 +69,18 @@ Hey,
 the release is built successfully and all test are passed, you can commit to master again.
 
 ```
+
+## Maven Central Release
+
+1. Go to [Maven Central](https://oss.sonatype.org/) and login using the credentials found in our [Confluence](https://app.camunda.com/confluence/display/camBPM/Accounts) under 'Maven Central Release'
+2. On the left side, click on the 'Staging Repositories' link.
+3. After it has been loaded, scroll down to the bottom of the list. You should find the relevant Zeebe staging repositories there.
+4. Mark each repository you want to release.
+    
+    >io.zeebe:*
+
+5. Click on 'Release' at the menu on top of the list. A window will pop up were you can enter a description but it is not necessary. Activate 'Drop repository after release automatically'. Then proceed.
+6. Done.
 
 ## Github Release
 
