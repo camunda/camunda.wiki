@@ -109,8 +109,9 @@ Zeebe version X.X.X has been released just now. The new features are
 
 How to try it:
 
+- Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html1
+- Go Getting Started Guide: https://docs.zeebe.io/go-client/get-started.html
 - Command Line Interface: https://github.com/zeebe-io/zbc-go#usage
-- Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html
 - Go Client: https://godoc.org/github.com/zeebe-io/zbc-go/zbc
 
 Stay tuned!
