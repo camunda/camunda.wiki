@@ -127,9 +127,7 @@ When the release is out, send out an email to alle@camunda.com with the release 
 
 ## Celebrate the Release
 
-Make an appointment for the team at 'In Front of the TV' at 4/5pm to drink a beer. Talk about new features and the next steps.
-
-Before you treat your colleagues to a beer, check the level of the fridge (at least two hours beforehand)!
+Make an appointment for the team at 'In Front of the TV' at 4/5pm to have a beverage of their choice. Talk about new features and the next steps.
 
 ## Choose the next Release Manager
 
