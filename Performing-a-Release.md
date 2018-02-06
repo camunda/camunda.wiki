@@ -107,6 +107,11 @@ Zeebe version X.X.X has been released just now. The new features are
 
 - Description of the feature: If possible include link to docs
 
+Changelogs:
+
+- https://github.com/zeebe-io/zeebe/releases/tag/X.X.X
+- https://github.com/zeebe-io/zbc-go/releases/tag/X.X.X
+
 How to try it:
 
 - Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html1
