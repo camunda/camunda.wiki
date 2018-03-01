@@ -24,6 +24,7 @@ Zeebe is regularly release on the 1st Tuesday of the month. If this day is a hol
 
 - There are no code problems ([check ci](https://hq2.camunda.com/jenkins/zeebe/))
 - There are no open code tickets. If there are tickets left, ask the assigned people to finish them or postpone them to the next release.
+- The zbc Go client is merged to master and the [tests on master are green](https://travis-ci.org/zeebe-io/zbc-go/branches)
 - Send an email or slack message to the team:
 ```
 Hey team,
@@ -57,8 +58,6 @@ SKIP_DEPLOY_TO_CAMUNDA_NEXUS: false
 
 Click Build and wait for the pipeline to finish.
 
-Release the Go client: https://github.com/zeebe-io/zbc-go/blob/master/RELEASE.md
-
 ## Test Release
 
 Test the release. If you are satisfied with the release, send an email or a slack message to the team:
@@ -76,7 +75,7 @@ the release is built successfully and all test are passed, you can commit to mas
 2. On the left side, click on the 'Staging Repositories' link.
 3. After it has been loaded, scroll down to the bottom of the list. You should find the relevant Zeebe staging repositories there.
 4. Mark each repository you want to release.
-    
+
     >io.zeebe:*
 
 5. Click on 'Release' at the menu on top of the list. A window will pop up were you can enter a description but it is not necessary. Activate 'Drop repository after release automatically'. Then proceed.
@@ -84,7 +83,10 @@ the release is built successfully and all test are passed, you can commit to mas
 
 ## Github Release
 
-Adjust description to contain the changelog of the release on GitHub: https://github.com/zeebe-io/zeebe/releases
+Adjust description to contain the changelog of the release on GitHub:
+
+- https://github.com/zeebe-io/zeebe/releases
+- https://github.com/zeebe-io/zbc-go/releases
 
 ## Docker Hub Description
 
