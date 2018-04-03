@@ -86,7 +86,7 @@ the release is built successfully and all test are passed, you can commit to mas
 Adjust description to contain the changelog of the release on GitHub:
 
 - https://github.com/zeebe-io/zeebe/releases
-- https://github.com/zeebe-io/zbc-go/releases
+- https://github.com/zeebe-io/zbctl/releases
 
 ## Docker Hub Description
 
@@ -112,14 +112,14 @@ Zeebe version X.X.X has been released just now. The new features are
 Changelogs:
 
 - https://github.com/zeebe-io/zeebe/releases/tag/X.X.X
-- https://github.com/zeebe-io/zbc-go/releases/tag/X.X.X
+- https://github.com/zeebe-io/zbctl/releases/tag/X.X.X
 
 How to try it:
 
-- Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html1
+- Quickstart Guide: https://docs.zeebe.io/introduction/quickstart.html
+- Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html
 - Go Getting Started Guide: https://docs.zeebe.io/go-client/get-started.html
-- Command Line Interface: https://github.com/zeebe-io/zbc-go#usage
-- Go Client: https://godoc.org/github.com/zeebe-io/zbc-go/zbc
+- Command Line Interface: https://github.com/zeebe-io/zbctl
 
 Stay tuned!
 ```
