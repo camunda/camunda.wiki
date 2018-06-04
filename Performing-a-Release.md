@@ -9,9 +9,6 @@ Steps:
 - [ ] [Fill Out GitHub release page](#github-release)
 - [ ] [Adjust Docker Hub description](#docker-hub-description)
 - [ ] [Update the getting started guide](#get-started)
-- [ ] [Write Release Announcement](#write-release-announcement)
-- [ ] [Heads up for marketing social media notifications](#heads-up-for-marketing-social-media-notifications)
-- [ ] [Inform everyone](#inform-everyone)
 - [ ] [Celebrate the release](#celebrate-the-release)
 - [ ] [Archive Done Column in Waffle](#archive-done-column-in-waffle)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager)
@@ -97,40 +94,6 @@ If you don't have an account on docker hub ask someone who can do this, like Seb
 ## Get Started
 
 If any client API (Go or Java) has changed, we need to ensure that the getting started guides still work with the new release. This task can be delegated to people who know what needs to be checked and done.
-
-## Write Release Announcement
-
-Ask team members about what features the new release include and write a release announcement which contains new features. If new community projects emerge or are release with new features mention them too.
-
-```
-Hi all,
-
-Zeebe version X.X.X has been released just now. The new features are
-
-- Description of the feature: If possible include link to docs
-
-Changelogs:
-
-- https://github.com/zeebe-io/zeebe/releases/tag/X.X.X
-- https://github.com/zeebe-io/zbctl/releases/tag/X.X.X
-
-How to try it:
-
-- Quickstart Guide: https://docs.zeebe.io/introduction/quickstart.html
-- Java Getting Started Guide: https://docs.zeebe.io/java-client/get-started.html
-- Go Getting Started Guide: https://docs.zeebe.io/go-client/get-started.html
-- Command Line Interface: https://github.com/zeebe-io/zbctl
-
-Stay tuned!
-```
-
-## Heads up for marketing social media notifications
-
-Give a heads up to marketing so they can prepare the release notification. Send an email to Darya with the release announcement, so she can use this for marketing notifications.
-
-## Inform everyone
-
-When the release is out, send out an email to alle@camunda.com with the release announcement. Post the announcement also to the Zeebe forum announcements category: https://forum.zeebe.io/c/announcements
 
 ## Celebrate the Release
 
