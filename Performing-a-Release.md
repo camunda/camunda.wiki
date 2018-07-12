@@ -2,40 +2,36 @@
 
 Steps:
 - [ ] [Set a calendar appointment](#set-a-calendar-appointment)
+- [ ] [Create release branch](#create-release-branch)
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
+- [ ] [Merge release to master and develop](#merge-release-to-master-and-develop)
 - [ ] [Maven Central Release](#maven-central-release)
 - [ ] [Fill Out GitHub release page](#github-release)
-- [ ] [Adjust Docker Hub description](#docker-hub-description)
-- [ ] [Update the getting started guide](#get-started)
 - [ ] [Celebrate the release](#celebrate-the-release)
-- [ ] [Archive Done Column in Waffle](#archive-done-column-in-waffle)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager)
 
 ## Set a calendar appointment
 
 Zeebe is regularly release on the 1st Tuesday of the month. If this day is a holiday choose the next work day. Send a calendar appointment for the release to zeebe@camunda.com so the whole team is aware of the release date.
 
+## Create release branch
+
+Zeebe uses a git flow process for doing releases. A week before the release
+create a release branch which is named `release-X.Y.Z` based on `develop`.
+
+This allows us to continue the development without adding unstable features to
+the release. If there are still features hitting `develop` which should be part
+of the release cherry-pick them from `develop` onto the release branch.
+
+TDB: how to handle go client release
+
 ## Check Preconditions
 
-- There are no code problems ([check ci](https://hq2.camunda.com/jenkins/zeebe/))
-- There are no open code tickets. If there are tickets left, ask the assigned people to finish them or postpone them to the next release.
-- The zbc Go client is merged to master and the [tests on master are green](https://travis-ci.org/zeebe-io/zbc-go/branches)
-- Send an email or slack message to the team:
-```
-Hey team,
-
-Please stop pushing to master since we are going to build the next release. I’ll let you know once the release is done.
-
-Thank you!
-```
+- There are no code problems on the release branch ([check ci](https://hq2.camunda.com/jenkins/zeebe/))
 
 ## Trigger the Release Build
-
-Check if [zb-parent](https://github.com/zeebe-io/zb-parent/commits/master) as to be released.
-If so release [zb-parent](https://hq2.camunda.com/jenkins/zeebe/view/Distro-Jobs/job/zb-parent-DISTRO-maven-deploy/release/)
-and update the `zb-parent` version in all project `pom.xml` files.
 
 Start the release pipeline of the Zeebe projects:
 https://hq2.camunda.com/jenkins/zeebe/view/Release/job/zeebe-RELEASE-pipeline/build?delay=0sec
@@ -43,7 +39,6 @@ https://hq2.camunda.com/jenkins/zeebe/view/Release/job/zeebe-RELEASE-pipeline/bu
 The parameters should be:
 
 ```
-BRANCH: master or a branch if you want to build a patch release
 RELEASE_VERSION: 0.X.Y the version you want to release
 DEVELOPMENT_VERSION: 0.Z.0-SNAPSHOT the next snapshot version
 IS_LATEST: true if you release the latest release, false if you build a patch release for an old version
@@ -57,21 +52,27 @@ Click Build and wait for the pipeline to finish.
 
 ## Test Release
 
-Test the release. If you are satisfied with the release, send an email or a slack message to the team:
+Test the release by at least running the get started guides (java, go) and the quickstart guide.
 
-```
-Hey,
+If you have to adjust any get started or quickstart please also adjust the docs
+for it and push it to the release branch.
 
-the release is built successfully and all test are passed, you can commit to master again.
 
-```
+## Merge release to master and develop
+
+If the release is done the changes should be merged to `master` and `develop`.
+
+Create a PR on GitHub from the `release-X.Y.Z` branch to `master` and ask
+someone from the team to merge it. After that the branch will be deleted
+automatically, but you can restore it manually on the merged PR page. After
+that create a new PR for `develop` and ask another team member to merge it.
 
 ## Maven Central Release
 
 1. Go to [Maven Central](https://oss.sonatype.org/) and login using the credentials found in our [Confluence](https://app.camunda.com/confluence/display/camBPM/Accounts) under 'Maven Central Release'
 2. On the left side, click on the 'Staging Repositories' link.
 3. After it has been loaded, scroll down to the bottom of the list. You should find the relevant Zeebe staging repositories there.
-4. Mark each repository you want to release.
+4. Mark each repository you want to release, which should be only a single one.
 
     >io.zeebe:*
 
@@ -85,19 +86,11 @@ Adjust description to contain the changelog of the release on GitHub:
 - https://github.com/zeebe-io/zeebe/releases
 - https://github.com/zeebe-io/zbctl/releases
 
-## Docker Hub Description
-
-Adjust description to contain the latest version of zeebe: https://hub.docker.com/r/camunda/zeebe/
-
-If you don't have an account on docker hub ask someone who can do this, like Sebastian or Sam.
-
-## Get Started
-
-If any client API (Go or Java) has changed, we need to ensure that the getting started guides still work with the new release. This task can be delegated to people who know what needs to be checked and done.
+For the Zeebe you can use the [changelog](https://github.com/zeebe-io/zeebe/blob/develop/CHANGELOG.md).
 
 ## Celebrate the Release
 
-Make an appointment for the team at 'In Front of the TV' at 4/5pm to have a beverage of their choice. Talk about new features and the next steps.
+Make an appointment for the team at the bar around 4/5pm to have a beverage of their choice. Talk about new features and the next steps.
 
 ## Choose the next Release Manager
 
