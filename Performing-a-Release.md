@@ -66,7 +66,7 @@ Adjust description to contain the changelog of the release on GitHub:
 
 - https://github.com/zeebe-io/zeebe/releases
 
-For the Zeebe you can use the [changelog](https://github.com/zeebe-io/zeebe/blob/develop/CHANGELOG.md), please clean up the changelog and commit it to the release branch.
+For the Zeebe release you can use the generated [changelog](https://github.com/zeebe-io/zeebe/blob/develop/CHANGELOG.md), please clean up the changelog and commit it to the release branch.
 
 ## Merge release to master and develop
 
