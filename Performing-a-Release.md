@@ -114,4 +114,3 @@ Should be chosen by round-robin of the candidate list and announced in the slack
 * Christopher
 * Sebastian
 * Nicolas
-* Sam
