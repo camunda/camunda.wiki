@@ -75,14 +75,14 @@ If the release is done the changes should be merged to `master` and `develop`.
 You can use the following commands:
 ```sh
 git checkout release-XYZ
-git pull
+git pull origin release-XYZ
 git checkout master
-git pull
+git pull origin master
 git merge --no-ff release-XYZ
 git push origin master
 
 git checkout develop
-git pull
+git pull origin develop
 git merge --no-ff release-XYZ
 git push origin develop
 
