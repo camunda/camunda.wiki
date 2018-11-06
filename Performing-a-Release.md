@@ -50,9 +50,14 @@ Click Build and wait for the pipeline to finish.
 
 ## Test Release
 
-Test the release by at least running the get started guides (java, go) and the quickstart guide.
+Test the release.
+Run the get started guides for java and go:
 
-If you have to adjust any get started or quickstart please also adjust the docs
+ * https://github.com/zeebe-io/zeebe-get-started-java-client
+ * https://github.com/zeebe-io/zeebe-get-started-go-client
+
+Adjust the release version to the latest one and push it to the get-started repository master branch.
+If you have to adjust any get started or quick-start please also adjust the docs
 for it and push it to the release branch.
 
 ## Github Release
