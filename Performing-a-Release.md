@@ -55,15 +55,34 @@ Test the release by at least running the get started guides (java, go) and the q
 If you have to adjust any get started or quickstart please also adjust the docs
 for it and push it to the release branch.
 
+## Github Release
+
+Adjust description to contain the changelog of the release on GitHub:
+
+- https://github.com/zeebe-io/zeebe/releases
+
+For the Zeebe you can use the [changelog](https://github.com/zeebe-io/zeebe/blob/develop/CHANGELOG.md), please clean up the changelog and commit it to the release branch.
 
 ## Merge release to master and develop
 
 If the release is done the changes should be merged to `master` and `develop`.
 
-Create a PR on GitHub from the `release-X.Y.Z` branch to `master` and ask
-someone from the team to merge it. After that the branch will be deleted
-automatically, but you can restore it manually on the merged PR page. After
-that create a new PR for `develop` and ask another team member to merge it.
+You can use the following commands:
+```sh
+git checkout release-XYZ
+git pull
+git checkout master
+git pull
+git merge --no-ff release-XYZ
+git push origin master
+
+git checkout develop
+git pull
+git merge --no-ff release-XYZ
+git push origin develop
+
+git push origin :release-XYZ 
+```
 
 ## Maven Central Release
 
@@ -76,15 +95,6 @@ that create a new PR for `develop` and ask another team member to merge it.
 
 5. Click on 'Release' at the menu on top of the list. A window will pop up were you can enter a description but it is not necessary. Activate 'Drop repository after release automatically'. Then proceed.
 6. Done.
-
-## Github Release
-
-Adjust description to contain the changelog of the release on GitHub:
-
-- https://github.com/zeebe-io/zeebe/releases
-- https://github.com/zeebe-io/zbctl/releases
-
-For the Zeebe you can use the [changelog](https://github.com/zeebe-io/zeebe/blob/develop/CHANGELOG.md).
 
 ## Celebrate the Release
 
