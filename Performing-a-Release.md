@@ -25,8 +25,6 @@ This allows us to continue the development without adding unstable features to
 the release. If there are still features hitting `develop` which should be part
 of the release cherry-pick them from `develop` onto the release branch.
 
-TDB: how to handle go client release
-
 ## Check Preconditions
 
 - There are no code problems on the release branch ([check ci](https://hq2.camunda.com/jenkins/zeebe/))
