@@ -51,7 +51,7 @@ Click Build and wait for the pipeline to finish.
 ## Test Release
 
 Test the release.
-Run the get started guides for java and go:
+Run the get started and the quick start guide:
 
  * https://github.com/zeebe-io/zeebe-get-started-java-client
  * https://github.com/zeebe-io/zeebe-get-started-go-client
