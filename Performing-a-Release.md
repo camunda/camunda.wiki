@@ -110,7 +110,8 @@ Make an appointment for the team at the bar around 4/5pm to have a beverage of t
 Should be chosen by round-robin of the candidate list and announced in the slack channel or the daily:
 
 * Philipp
-* Thorben
 * Christopher
 * Sebastian
 * Nicolas
+* Deepthi
+* Miguel
