@@ -52,7 +52,7 @@ All of the following errors can be returned by sending a command to the broker:
   - NOT_APPLICABLE: "Can't manually instantiate workflow with start events of types other than none"
   - BAD_VALUE: "Workflow is not deployed"
 - WorkflowInstance.CANCEL:
-  - NOT_APPLICABLE: "Expected to find a workflow instance with key <KEY> to cancel, but found a child element instance which cannot be canceled."
-  - NOT_APPLICABLE:"Expected to find a running workflow instance with key <KEY>, but found no workflow instance."
+  - NOT_APPLICABLE: "Expected to find a workflow instance with key \<KEY\> to cancel, but found a child element instance which cannot be canceled."
+  - NOT_APPLICABLE:"Expected to find a running workflow instance with key \<KEY\>, but found no workflow instance."
 - WorkflowInstance.UPDATE_PAYLOAD:
   - NOT_APPLICABLE: "Workflow instance is not running"
