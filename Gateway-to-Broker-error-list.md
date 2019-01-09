@@ -15,6 +15,18 @@ Every request may return the following error on broker exceptions:
     - "No workflow found with BPMN process id '<BPMN PROCESS ID>' and version '<VERSION>'"
 - Topology:
 
+## Executable Command Errors
+
+Every client command can be rejected due to application logic, or rejected as an "error" (i.e. the command cannot be processed).
+
+All of the following errors can be returned by sending a command to the broker:
+
+- PARTITION_NOT_FOUND: "Cannot execute command. Partition with id '<ID>' not found"
+- MESSAGE_NOT_SUPPORTED: "Cannot execute command. Invalid event type '<ValueType#name>'."
+- INVALID_MESSAGE: "Cannot deserialize command: '<Throwable#getMessage()>'.
+- INVALID_CLIENT_VERSION: "Client has newer version than broker (<CLIENT VERSION> > <PROTOCOL VERSION>)"
+- MESSAGE_NOT_SUPPORTED: "Cannot handle message. Template id '<SBE TEMPLATE ID>' is not supported."
+
 ## Command Rejections
 
 - Deployment.CREATE:
