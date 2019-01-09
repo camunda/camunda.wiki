@@ -12,7 +12,7 @@ Every request may return the following error on broker exceptions:
   - PARTITION_NOT_FOUND: "Workflow request must address the leader of the first partition \<PARTITION ID\>"
   - NOT_FOUND:
     - "No workflow found with BPMN process id '\<BPMN PROCESS ID\>'"
-    - "No workflow found with BPMN process id '\<BPMN PROCESS ID\>' and version '<VERSION>'"
+    - "No workflow found with BPMN process id '\<BPMN PROCESS ID\>' and version '\<VERSION\>'"
 - Topology:
 
 ## Executable Command Errors
