@@ -1,4 +1,4 @@
-# Client Errors
+# Gateway to Broker error list
 
 Client errors are returned as gRPC status errors.
 
