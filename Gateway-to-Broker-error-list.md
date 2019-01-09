@@ -1,7 +1,5 @@
 # Gateway to Broker error list
 
-Client errors are returned as gRPC status errors.
-
 Every request may return the following error on broker exceptions:
 
 - REQUEST_PROCESSING_FAILURE: on exception, containing the exception message
