@@ -12,6 +12,8 @@ Error metadata can be passed to gRPC errors as trailing metadata (see `com.googl
 
 Every error message should clearly express what was the expected state, what was the actual invalid state, and contain any relevant context information, e.g. `Expected [EXPECTED], but got [ACTUAL] in [CONTEXT]`.
 
+> When rethrowing checked errors as runtime errors for which we did not write the message, we should still expect that it may end up being returned to the client. We should then write a clear error message which conforms to our general guidelines, and add the original exception as the cause. For example, if rethrowing a `RocksDBException`, we could write `Expected to put <VALUE> to <KEY> in DB, but operation failed.`, with the exception as cause.
+
 ## Client errors
 
 The following is a set of guidelines when generating errors that can be reported, either directly (e.g. command rejections) or indirectly (e.g. an uncaught exception during control message processing which is propagated to the client).
