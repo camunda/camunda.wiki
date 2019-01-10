@@ -8,6 +8,10 @@ At the same time, messages should not be too long and overly detailed; if it is 
 
 Error metadata can be passed to gRPC errors as trailing metadata (see `com.google.Status`) or for normal Java exceptions as exception properties.
 
+> TODO: reorganise
+
+Every error message should clearly express what was the expected state, what was the actual invalid state, and contain any relevant context information, e.g. `Expected [EXPECTED], but got [ACTUAL] in [CONTEXT]`.
+
 ## Client errors
 
 The following is a set of guidelines when generating errors that can be reported, either directly (e.g. command rejections) or indirectly (e.g. an uncaught exception during control message processing which is propagated to the client).
@@ -27,9 +31,9 @@ Command rejections should be returned only when the client tried to execute a co
 
 Command rejections **should not** be returned for exceptional errors (e.g. `NullPointerException`) or errors not directly related to the command entity (e.g. command is `DeployWorkflow` but the deploy partition is not found).
 
-Command rejections are returned by writing the record back with its `recordType` set to `RecordType.COMMAND_REJECTION` and filling out the `rejectionReason` property. Messages should conform to the [general error messages guidelines](#messages), and generally try to stick to the following format:
+Command rejections are returned by writing the record back with its `recordType` set to `RecordType.COMMAND_REJECTION` and filling out the `rejectionReason` property. Messages should conform to the [general error messages guidelines](#messages).
 
-> Expected <PRECONDITION> but <REJECTION REASON>.
+> TODO: rewrite examples
 
 For example, when trying to create a workflow instance for a non existing workflow:
 
@@ -45,10 +49,8 @@ For example, if a client tries to complete a failed job:
 
 Broker errors should be returned for any error that is not a command rejection. For example, Alice tries to publish a message to partition 4, which does not exist (for whatever reason). The broker will return an error that the partition does not exist, but this was not directly related to the command processing, as the command (`PublishMessage`) was never actually processed.
 
-Broker errors are returned by writing by an `ErrorResponse` back to the client. Messages should conform to the [general error messages guidelines](#messages), and generally try to stick to the following format:
+Broker errors are returned by writing by an `ErrorResponse` back to the client. Messages should conform to the [general error messages guidelines](#messages).
 
-> Failed to <ACTION>: <FAILURE REASON>
-
-For example, if a client tries to publish a message to a non-existing partition, a good error message would be:
+> TODO: add examples
 
 > Failed to publish message: target partition calculated as 4 from correlation key, but no such partition found.
