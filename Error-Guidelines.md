@@ -6,7 +6,13 @@ For an error to be useful in any way, it must be clear to the user (who may or m
 
 > NOTE: context information does not mean debug information, but strictly relevant execution context information. For example, when trying to deploy a workflow to a non-existing partition, we might pass the actual deploy partition ID as context.
 
-> When rethrowing checked errors as runtime errors for which we did not write the message, we should still expect that it may end up being returned to the client. We should then write a clear error message which conforms to our general guidelines, and add the original exception as the cause. For example, if rethrowing a `RocksDBException`, we could write `Expected to put <VALUE> to <KEY> in DB, but operation failed.`, with the exception as cause. In this instance, it is not especially relevant to a client user why the database operation failed, but they should still know what went wrong. The cause will be logged on the broker side for developers to properly address the issue.
+### Rethrowing checked exceptions
+
+When rethrowing checked errors as runtime errors for which we did not write the message, we should still expect that it may end up being returned to the client. We should then write a clear error message which conforms to our general guidelines, and add the original exception as the cause.
+
+For example, if rethrowing a `RocksDBException`, we could write `Expected to put <VALUE> to <KEY> in DB, but operation failed.`, with the exception as cause. 
+
+In this instance, it is not especially relevant to a client user why the database operation failed, but they should still know what went wrong. The cause will be logged on the broker side for developers to properly address the issue.
 
 ## Client errors
 
