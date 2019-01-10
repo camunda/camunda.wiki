@@ -2,17 +2,11 @@
 
 ## Messages
 
-Error messages should **always** be meaningful: a message should help users (who may or may not be Zeebe developers) to understand what happened, and hint at what steps should be taken next. Whenever possible, it should be sufficient for users to **understand** and **fix** the error themselves. 
+For an error to be useful in any way, it must be clear to the user (who may or may not be Zeebe developer) what went wrong, and whenever possible, how it can be corrected. To achieve this, error messages should conform to the following pattern of `Expected [EXPECTED], but got [ACTUAL] [in CONTEXT]`. The wording may be different, but it should always be clear what we expected to happen, and what happened instead. Context information may be added if it is relevant to resolve the issue.
 
-At the same time, messages should not be too long and overly detailed; if it is not possible to succinctly explain the what happened and how to fix it, additional information can be provided through metadata.
+> NOTE: context information does not mean debug information, but strictly relevant execution context information. For example, when trying to deploy a workflow to a non-existing partition, we might pass the actual deploy partition ID as context.
 
-Error metadata can be passed to gRPC errors as trailing metadata (see `com.google.Status`) or for normal Java exceptions as exception properties.
-
-> TODO: reorganise
-
-Every error message should clearly express what was the expected state, what was the actual invalid state, and contain any relevant context information, e.g. `Expected [EXPECTED], but got [ACTUAL] in [CONTEXT]`.
-
-> When rethrowing checked errors as runtime errors for which we did not write the message, we should still expect that it may end up being returned to the client. We should then write a clear error message which conforms to our general guidelines, and add the original exception as the cause. For example, if rethrowing a `RocksDBException`, we could write `Expected to put <VALUE> to <KEY> in DB, but operation failed.`, with the exception as cause.
+> When rethrowing checked errors as runtime errors for which we did not write the message, we should still expect that it may end up being returned to the client. We should then write a clear error message which conforms to our general guidelines, and add the original exception as the cause. For example, if rethrowing a `RocksDBException`, we could write `Expected to put <VALUE> to <KEY> in DB, but operation failed.`, with the exception as cause. In this instance, it is not especially relevant to a client user why the database operation failed, but they should still know what went wrong. The cause will be logged on the broker side for developers to properly address the issue.
 
 ## Client errors
 
@@ -33,9 +27,7 @@ Command rejections should be returned only when the client tried to execute a co
 
 Command rejections **should not** be returned for exceptional errors (e.g. `NullPointerException`) or errors not directly related to the command entity (e.g. command is `DeployWorkflow` but the deploy partition is not found).
 
-Command rejections are returned by writing the record back with its `recordType` set to `RecordType.COMMAND_REJECTION` and filling out the `rejectionReason` property. Messages should conform to the [general error messages guidelines](#messages).
-
-> TODO: rewrite examples
+Command rejections are returned by writing the record back with its `recordType` set to `RecordType.COMMAND_REJECTION` and filling out the `rejectionReason` property.
 
 For example, when trying to create a workflow instance for a non existing workflow:
 
@@ -45,14 +37,12 @@ If applicable (and not immediately obvious), you should also include steps on ho
 
 For example, if a client tries to complete a failed job:
 
-> Expected job 1 to be activated but it is marked as failed. Resolve the incident before attempting again.
+> Expected job 1 to be activated but it is marked as failed. Incident 1 must be resolved before attempting again.
 
-#### Broker Errors (to be renamed?)
+#### Exceptions
 
-Broker errors should be returned for any error that is not a command rejection. For example, Alice tries to publish a message to partition 4, which does not exist (for whatever reason). The broker will return an error that the partition does not exist, but this was not directly related to the command processing, as the command (`PublishMessage`) was never actually processed.
+Exceptions (`ErrorResponse` SBE message) should be returned for any error that is not a command rejection. For example, Alice tries to publish a message to partition 4, which does not exist (for whatever reason). The broker will return an error that the partition does not exist, but this was not directly related to the command processing, as the command (`PublishMessage`) was never actually processed.
 
-Broker errors are returned by writing by an `ErrorResponse` back to the client. Messages should conform to the [general error messages guidelines](#messages).
+Exceptions are returned by writing by an `ErrorResponse` back to the client.
 
-> TODO: add examples
-
-> Failed to publish message: target partition calculated as 4 from correlation key, but no such partition found.
+> Expected to publish message with correlation key 'order-123' to partition 4, but no such partition exist in list of known partitions 1, 2, 3.
