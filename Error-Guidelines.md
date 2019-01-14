@@ -6,6 +6,11 @@ For an error to be useful in any way, it must be clear to the user (who may or m
 
 > NOTE: context information does not mean debug information, but strictly relevant execution context information. For example, when trying to deploy a workflow to a non-existing partition, we might pass the actual deploy partition ID as context.
 
+Some examples:
+
+> Expected to update retries, but got -2; should be a positive number
+> Unexpected error while trying to deserialize control message: unknown SBE template ID
+
 ### Rethrowing checked exceptions
 
 When rethrowing checked errors as runtime errors for which we did not write the message, we should still expect that it may end up being returned to the client. We should then write a clear error message which conforms to our general guidelines, and add the original exception as the cause. In these cases, the error is most likely not resolvable by the user who reads it, but it should be clear to them that it the error is not a client one.
