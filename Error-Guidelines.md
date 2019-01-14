@@ -9,7 +9,7 @@ For an error to be useful in any way, it must be clear to the user (who may or m
 Some examples:
 
 - `Expected to update retries, but got -2; should be a positive number`
-- `Unexpected error while trying to deserialize control message: unknown SBE template ID`
+- `Unexpected SBE template ID 7 while trying to deserialize control message, should be one of: ...`
 
 ### Rethrowing checked exceptions
 
