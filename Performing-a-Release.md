@@ -55,6 +55,7 @@ Run the get started and the quick start guide:
 
  * https://github.com/zeebe-io/zeebe-get-started-java-client
  * https://github.com/zeebe-io/zeebe-get-started-go-client
+ * https://docs.zeebe.io/introduction/quickstart.html
 
 Adjust the release version to the latest one and push it to the get-started repository master branch.
 If you have to adjust any get started or quick-start please also adjust the docs
