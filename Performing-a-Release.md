@@ -92,7 +92,7 @@ git push origin :release-XYZ
 
 ## Maven Central Release
 
-1. Go to [Maven Central](https://oss.sonatype.org/) and login using the credentials found in our [Confluence](https://app.camunda.com/confluence/display/camBPM/Accounts) under 'Maven Central Release'
+1. Go to [Maven Central](https://oss.sonatype.org/) and login using the credentials found in our [Confluence](https://app.camunda.com/confluence/display/camBPM/Maven+Central+Release) under 'Maven Central Release'
 2. On the left side, click on the 'Staging Repositories' link.
 3. After it has been loaded, scroll down to the bottom of the list. You should find the relevant Zeebe staging repositories there.
 4. Mark each repository you want to release, which should be only a single one.
