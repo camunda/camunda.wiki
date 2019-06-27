@@ -4,7 +4,7 @@
 https://github.com/real-logic/simple-binary-encoding/wiki/Design-Principles#backwards-compatibility
 
 ## Protobuf
-https://developers.google.com/protocol-buffers/docs/proto#backwards-compatibility
+https://developers.google.com/protocol-buffers/docs/proto3#updating
 
 ## Message Pack
 
