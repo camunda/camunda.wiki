@@ -11,3 +11,8 @@ It is possible to add fields to messages, but we have to make sure to follow the
 
 ## Message Pack
 Message Pack does not have a schema, so unknown fields will be ignored. New fields should always have a default value. The code has to be written in a way that it can handle non existing fields. Fields used by old code cannot be removed and have to be set to correct values.
+
+## Elasticsearch Index Template
+As we strict typing in our Elasticsearch templates we cannot add new fields to the indices. If a change is required we have to enforce a new index with an updated template in Elasticsearch. This will prevent a rolling upgrade and probably requires user interaction.
+
+**Note**: As we now directly export our record implementation, instead of having another abstraction, we cannot change the record values fields.
