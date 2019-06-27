@@ -15,4 +15,4 @@ Message Pack does not have a schema, so unknown fields will be ignored. New fiel
 ## Elasticsearch Index Template
 As we strict typing in our Elasticsearch templates we cannot add new fields to the indices. If a change is required we have to enforce a new index with an updated template in Elasticsearch. This will prevent a rolling upgrade and probably requires user interaction.
 
-**Note**: As we now directly export our record implementation, instead of having another abstraction, we cannot change the record values fields.
+**Note**: As we now directly export our record implementation, instead of having another abstraction, we cannot change the record values fields if we do not exclude them from the `toJson` conversion.
