@@ -32,7 +32,7 @@ of the release cherry-pick them from `develop` onto the release branch.
 ## Trigger the Release Build
 
 Start the release pipeline of the Zeebe projects:
-https://hq2.camunda.com/jenkins/zeebe/view/Release/job/zeebe-RELEASE-pipeline/build?delay=0sec
+https://ci.zeebe.camunda.cloud/job/zeebe-release/
 
 The parameters should be:
 
