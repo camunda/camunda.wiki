@@ -22,6 +22,8 @@ Top-level class/interface/enum contents should be ordered according to a slightl
 1. Inner enums, in order of visibility
 1. Inner classes, in order of visibility
 
+Note that while we don't enforce an ordering for instance methods, it's recommended to group them together based on functionality.
+
 ### Programming Practices
 
 #### Local variables final
