@@ -1,0 +1,37 @@
+The Zeebe code style is a fork of the [Google Java Style](https://google.github.io/styleguide/javaguide.html); it is essentially a direct copy with a few modifications; for anything not mentioned here, refer to their original guide.
+
+## Zeebe Java Code Style
+
+### Source File Structure
+
+#### Ordering of Class Content
+
+Top-level class/interface/enum contents should be ordered according to a slightly modified version of the [Oracle Java Convention](https://www.oracle.com/technetwork/java/codeconventions-141855.html#1852), that is:
+
+1. Constants (i.e. `public static final ...`) in order of visibility (public, protected, package private, and private)
+1. Static fields, in order of visibility
+1. Static initialization block
+1. Final instance fields, in order of visibility
+1. Instance fields, in order of visibility
+1. Instance initialization block
+1. Constructors
+1. Methods
+    1. Overridden methods must be grouped together
+1. Inner static classes, in order of visibility
+1. Inner interfaces, in order of visibility 
+1. Inner enums, in order of visibility
+1. Inner classes, in order of visibility
+
+### Programming Practices
+
+#### Local variables final
+
+Avoid using implicit final variables; local variables which are immutable should always be marked as final.
+
+# Integration with IntelliJ
+
+You can find an IntelliJ code style scheme in our [here](https://github.com/zeebe-io/zeebe/blob/develop/build-tools/src/main/resources/intellij/ZeebeStyle.xml). Follow [these instructions](https://www.jetbrains.com/help/idea/copying-code-style-settings.html#c369696a) on how to import code style settings. Then when hacking on Zeebe make sure to use the `ZeebeStyle` scheme.
+
+## Rearranging code and optimizing imports
+
+As formatting in IntelliJ does not automatically rearrange code or optimize imports, there are two options: use the format dialog (`Ctrl+Alt+Shift+L` on Linux) and check `Rearrange Code` and/or `Optimize Imports`. Alternatively, you can use the [save-actions](https://plugins.jetbrains.com/plugin/7642-save-actions) plugin, which can be configured to reformat and rearrange code, as well as optimize imports on every save.
