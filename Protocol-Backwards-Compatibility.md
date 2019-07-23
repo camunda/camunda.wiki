@@ -30,6 +30,10 @@ When changing the primitive service's restore/backup implementation, take care t
 
 In general better to avoid this situation at all.
 
+### Patches to Atomix
+
+If applying any custom patch from our fork that deal with Raft, take care that they do not break how snapshots would be read; this includes changes to raft session serialization, service serialization, primitive serialization, etc.
+
 ## Elasticsearch Index Template
 As we strict typing in our Elasticsearch templates we cannot add new fields to the indices. If a change is required we have to enforce a new index with an updated template in Elasticsearch. This will prevent a rolling upgrade and probably requires user interaction.
 
