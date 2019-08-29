@@ -8,10 +8,8 @@ The Zeebe code style is a fork of the [Google Java Style](https://google.github.
 
 Top-level class/interface/enum contents should be ordered according to a slightly modified version of the [Oracle Java Convention](https://www.oracle.com/technetwork/java/codeconventions-141855.html#1852), that is:
 
-1. Constants (i.e. `public static final ...`) in order of visibility (public, protected, package private, and private)
 1. Static fields, in order of visibility
 1. Static initialization block
-1. Final instance fields, in order of visibility
 1. Instance fields, in order of visibility
 1. Instance initialization block
 1. Constructors
