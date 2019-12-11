@@ -28,6 +28,10 @@ Note that while we don't enforce an ordering for instance methods, it's recommen
 
 Avoid using implicit final variables; local variables which are immutable should always be marked as final.
 
+#### Methods parameters
+
+In order to being consistent and to not allow mutable parameters we should always use final modifier on parameters.
+
 # Integration with IntelliJ
 
 You can find an IntelliJ code style scheme in our [here](https://github.com/zeebe-io/zeebe/blob/develop/build-tools/src/main/resources/intellij/ZeebeStyle.xml). Follow [these instructions](https://www.jetbrains.com/help/idea/copying-code-style-settings.html#c369696a) on how to import code style settings. Then when hacking on Zeebe make sure to use the `ZeebeStyle` scheme.
