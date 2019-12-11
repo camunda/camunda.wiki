@@ -28,9 +28,9 @@ Note that while we don't enforce an ordering for instance methods, it's recommen
 
 Avoid using implicit final variables; local variables which are immutable should always be marked as final.
 
-#### Methods parameters
+#### Method parameters
 
-In order to being consistent and to not allow mutable parameters we should always use final modifier on parameters.
+In order to being consistent and to not allow mutable parameters we should always use the final modifier on parameters.
 
 # Integration with IntelliJ
 
