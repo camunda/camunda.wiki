@@ -2,6 +2,7 @@
 
 Steps:
 - [ ] [Set a calendar appointment](#set-a-calendar-appointment)
+- [ ] [Atomix](#atomix)
 - [ ] [Create release branch](#create-release-branch)
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Trigger the release build](#trigger-the-release-build)
@@ -18,7 +19,11 @@ Zeebe is regularly release on the 1st Tuesday of the month. If this day is a hol
 
 ## Atomix
 
-In case Atomix needs to be released, update the release version and release it from develop. 
+Check if Atomix needs to be released; if unsure, ask the in the #zeebe slack channel if anybody needs any changes from Atomix.
+
+### Atomix Release
+
+To perform an Atomix release, head over to Jenkins, and [start a new Atomix build of the develop branch](https://ci.zeebe.camunda.cloud/job/zeebe-io/job/atomix/job/develop/build?delay=0sec). Make sure to check the `RELEASE` checkbox, and set the versions properly: for now we always do alpha releases, so just increment the number.
 
 ## Create release branch
 
@@ -29,7 +34,7 @@ This allows us to continue the development without adding unstable features to
 the release. If there are still features hitting `develop` which should be part
 of the release cherry-pick them from `develop` onto the release branch.
 
-Change the atomix version in the `parent/pom.xml` to the version that you just released in the previous step.
+Finally, as we build Zeebe against the snapshot version of Atomix, you will need to adjust the version of Atomix in Zeebe's `parent/pom.xml` to be that of the latest Atomix version. You can push that as an extra commit directly on the release branch.
 
 ## Check Preconditions
 
@@ -45,11 +50,10 @@ The parameters should be:
 ```
 RELEASE_VERSION: 0.X.Y the version you want to release
 DEVELOPMENT_VERSION: 0.Z.0-SNAPSHOT the next snapshot version
-IS_LATEST: true if you release the latest release, false if you build a patch release for an old version
 PUSH_CHANGES: true
-USE_LOCAL_CHECKOUT: false
-SKIP_DEPLOY_TO_MAVEN_CENTRAL: false
-SKIP_DEPLOY_TO_CAMUNDA_NEXUS: false
+PUSH_DOCKER: true
+PUSH_DOCS: true if minor release, false for alpha releases or patch releases
+IS_LATEST: true if you release the latest release, false if you build a patch release for an old version
 ```
 
 Click Build and wait for the pipeline to finish.
