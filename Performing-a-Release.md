@@ -38,7 +38,7 @@ Finally, as we build Zeebe against the snapshot version of Atomix, you will need
 
 ## Check Preconditions
 
-- There are no code problems on the release branch ([check ci](https://hq2.camunda.com/jenkins/zeebe/))
+- There are no code problems on the release branch ([check ci](https://ci.zeebe.camunda.cloud/job/zeebe-io/job/zeebe/))
 
 ## Trigger the Release Build
 
