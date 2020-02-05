@@ -75,15 +75,15 @@ for it and push it to the release branch.
 
 If you haven't yet, download and install the [Zeebe Changelog tool](https://github.com/zeebe-io/zeebe-changelog), `zcl`. Additionally, you'll also need a Github 'Personal Access Token' that can be generated in [your Github's settings](https://github.com/settings/tokens). The token needs to have `public_repo` scope. For completeness, we will pass the token into `zcl` as a parameter but you can set it as an environment variable `GITHUB_TOKEN`.
 
-Next, add the release labels to release's issues, specifying the previous and current release in place of ZCL_FROM_REV and ZCL_TARGET_REV, respectively. Run the following from zeebe repository folder:
+Next, add the release labels to release's issues, specifying the previous and current release in place of `ZCL_FROM_REV` and `ZCL_TARGET_REV`, respectively. Run the following from zeebe repository folder:
 
 ```sh
 zcl add-labels --token=GITHUB_TOKEN --from=ZCL_FROM_REV --target=ZCL_TARGET_REV --label='Release: ZCL_TARGET_REV'
 ```
 
-This will add tags to the issues in GitHub. You can verify this topic by looking at closed issues. They should now be tagged with the release.
+This will add labels to the issues in GitHub. You can verify this step by looking at closed issues. They should now be tagged with the release.
 
-After that, generate the changelog entries for the release:
+After that, generate the change log entries for the release:
 
 ```sh
 zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV'
@@ -110,7 +110,7 @@ git pull origin release-XYZ
 
 ... 
   revert the Atomix version back to SNAPSHOT;
-  commit your changes (change log + Atomix version) to the release branch
+  commit your changes to the release branch
 ...
 
 git checkout master
