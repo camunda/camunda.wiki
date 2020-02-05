@@ -7,9 +7,11 @@ Steps:
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
+- [ ] [GitHub Release](#github-release)
 - [ ] [Merge release to master and develop](#merge-release-to-master-and-develop)
 - [ ] [Maven Central Release](#maven-central-release)
 - [ ] [Fill Out GitHub release page](#github-release)
+- [ ] [Spread the word](#spread-the-word)
 - [ ] [Celebrate the release](#celebrate-the-release)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager)
 
