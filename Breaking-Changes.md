@@ -16,7 +16,7 @@ Currently, there are four modules that comprise our public API in Java: zeebe-cl
 
 This would ignore the addition of a method called `newMethod` to the `io.zeebe.client.ZeebeClient` class. The `differenceType` is an error code you can find in clirr's error message. You can see an explanation of each code as well as a larger example of ignoring changes [here](https://www.mojohaus.org/clirr-maven-plugin/examples/ignored-differences.html) and more examples can be found [here](https://github.com/mojohaus/clirr-maven-plugin/blob/master/src/it/MCLIRR-99-skip-ignored/predefined-ignored-differences.xml).
 
-At each release, the `ignore-changes.xml` files will be deleted and the version against which clirr compares the current state will be updated to the release version. If, for some reason, you wish to change the name of the XML file, you must change the `ignored.changes.file` property in `parent/pom.xml` but not in the release scripts.
+At each release, the `ignored-changes.xml` files will be deleted and the version against which clirr compares the current state will be updated to the release version. If, for some reason, you wish to change the name of the XML file, you must change the `ignored.changes.file` property in `parent/pom.xml` but not in the release scripts.
 
 ### Go
 
