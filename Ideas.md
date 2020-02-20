@@ -66,3 +66,8 @@ One of the common complaints about OpenTracing is usually the poor UI/UX of its 
 Zeebe currently only performs very basic integrity checks when starting up - it will scan the log and compare the checksum of each entry to the real checksum. This detects data corruption, but does not detect bugs such as inconsistent log ordering, for example. It would be interesting to add more integrity checks - ideally without slowing down the runtime cost (start up cost is probably okay-ish to increase).
 
 > Interested in: @npepinpe
+
+## Akka
+
+### Links
+- [High performance Akka](https://qconlondon.com/london2018/system/files/presentation-slides/high-performance-akka.pdf): take away is that it's possible to use Aeron as transport for Akka :fire: 
