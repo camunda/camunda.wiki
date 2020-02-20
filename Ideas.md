@@ -52,3 +52,9 @@ One of the common complaints about OpenTracing is usually the poor UI/UX of its 
 ## [Telepresence](https://www.telepresence.io/)
 
 > Interested in: @npepinpe
+
+## Data integrity checks
+
+Zeebe currently only performs very basic integrity checks when starting up - it will scan the log and compare the checksum of each entry to the real checksum. This detects data corruption, but does not detect bugs such as inconsistent log ordering, for example. It would be interesting to add more integrity checks - ideally without slowing down the runtime cost (start up cost is probably okay-ish to increase).
+
+> Interested in: @npepinpe
