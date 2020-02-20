@@ -1,0 +1,54 @@
+The goal here is to have a central page where we can collect ideas that would be interesting to explore for Zeebe. Essentially a collection of topics that are relevant to Zeebe and its development - ranging from feature ideas, development process proposals, tooling changes, etc.
+
+For each idea, there is a list of people interested in exploring it - this does not mean they have to work on it, but simply a way to show interest. That way, for example, if you want to start a proof of concept about one of these ideas, you can contact that person as they may already have some preliminary ideas to share with you.
+
+## Distributed Tracing
+
+> Interested in: @npepinpe
+
+Distributed applications are notoriously more difficult to observe than their more centralized counterparts - tracing the lifetime of an entity (e.g. request) across 1, 5, or even 100 hops, increases the burden on the poor developer when it comes time to diagnose an issue - what caused this particular request to fail? to be slower? to be faster? to go through this service instead of that one?
+
+By capturing context at various boundaries, we can propagate it across those same boundaries, allowing us to effectively capture the causal chain of events that make up the life of a single request through our distributed application.
+
+While the main use case is to help the developers to diagnose issues (especially related to outliers), we can leverage the same tools for distributed profiling, inter-service dependency analysis, capacity planning, etc.
+
+> Proof of concept: https://github.com/zeebe-io/zeebe/pull/3341
+
+### Integration with Stackdriver
+OpenCensus, having originated at Google, has much tighter integration with Stackdriver (and many Google projects, e.g. gRPC), which is a major plus when it comes to our development workflow. As the next official standard, OpenTelemetry, will provide bridge adapters for both OpenCensus and OpenTracing, it's definitely a strong point for us picking OpenCensus (i.e. no need for us to operate an external tracer, e.g. Jaeger).
+
+One of the common complaints about OpenTracing is usually the poor UI/UX of its implementations (at least its FOSS implementations). Here's where Stackdriver can help us with its [Stackdriver Trace](https://cloud.google.com/trace) offering.
+
+![Trace Overview](https://cloud.google.com/trace/images/cloud-trace-trace-list-20171108.png)
+![Trace details](https://cloud.google.com/trace/images/trace_details_20171108.png)
+![Trace Analysis Report](https://cloud.google.com/trace/images/cloud-trace-trace-analysis-report-density-20171108.png)
+
+### Links
+- [Monitoring in the Time of Cloud Native](https://medium.com/@copyconstruct/monitoring-in-the-time-of-cloud-native-c87c7a5bfa3e)
+- [Distributed Tracing Microservices](https://www.infoq.com/articles/distributed-tracing-microservices/)
+- [Distributed Tracing: we've been doing it wrong](https://medium.com/@copyconstruct/distributed-tracing-weve-been-doing-it-wrong-39fc92a857df?_branch_match_id=685410279591068996)
+- [OpenCensus](https://opencensus.io)
+- [OpenTracing](https://opentracing.io)
+- [OpenTelemetry](https://opentelemetry.io/)
+
+## Structured Logging
+
+> Interested in: @npepinpe
+
+### Integration with Stackdriver
+## [MicroMeter](https://micrometer.io)
+
+> Interested in: @npepinpe
+
+### Integration with Stackdriver
+## [Loki](https://grafana.com/oss/loki/)
+
+> Interested in: @npepinpe
+
+## [Garden](https://garden.io)
+
+> Interested in: @npepinpe
+
+## [Telepresence](https://www.telepresence.io/)
+
+> Interested in: @npepinpe
