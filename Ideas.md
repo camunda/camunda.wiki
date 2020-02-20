@@ -69,5 +69,7 @@ Zeebe currently only performs very basic integrity checks when starting up - it 
 
 ## Akka
 
+> Interested in: @npepinpe
+
 ### Links
 - [High performance Akka](https://qconlondon.com/london2018/system/files/presentation-slides/high-performance-akka.pdf): take away is that it's possible to use Aeron as transport for Akka :fire: 
