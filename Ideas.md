@@ -2,6 +2,14 @@ The goal here is to have a central page where we can collect ideas that would be
 
 For each idea, there is a list of people interested in exploring it - this does not mean they have to work on it, but simply a way to show interest. That way, for example, if you want to start a proof of concept about one of these ideas, you can contact that person as they may already have some preliminary ideas to share with you.
 
+- [Distributed Tracing](#distributing-tracing)
+- [Structured Logging](#structured-logging)
+- [MicroMeter](#micrometer)
+- [Loki](#loki)
+- [Garden](#garden)
+- [Telepresence](#telepresence)
+- [Data Integrity Checks](#data-integrity-checks)
+
 ## Distributed Tracing
 
 > Interested in: @npepinpe
