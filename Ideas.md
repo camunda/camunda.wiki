@@ -9,6 +9,10 @@ For each idea, there is a list of people interested in exploring it - this does 
 - [Garden](#garden)
 - [Telepresence](#telepresence)
 - [Data Integrity Checks](#data-integrity-checks)
+- [Quarkus](#quarkus)
+- [Micronaut](#micronaut)
+- [Different VM's and GC's](#different-vms-and-gcs)
+- [Chaostoolkit extension](#chaostoolkit-extension)
 
 ## Distributed Tracing
 
@@ -61,15 +65,40 @@ One of the common complaints about OpenTracing is usually the poor UI/UX of its 
 
 > Interested in: @npepinpe
 
-## Data integrity checks
+## Data integrity checks 
 
 Zeebe currently only performs very basic integrity checks when starting up - it will scan the log and compare the checksum of each entry to the real checksum. This detects data corruption, but does not detect bugs such as inconsistent log ordering, for example. It would be interesting to add more integrity checks - ideally without slowing down the runtime cost (start up cost is probably okay-ish to increase).
 
-> Interested in: @npepinpe
+> Interested in: @npepinpe , @zelldon
 
 ## Akka
 
-> Interested in: @npepinpe
+> Interested in: @npepinpe , @zelldon
 
 ### Links
 - [High performance Akka](https://qconlondon.com/london2018/system/files/presentation-slides/high-performance-akka.pdf): take away is that it's possible to use Aeron as transport for Akka :fire: 
+
+## [Quarkus](https://quarkus.io/)
+
+> Interested in: @zelldon
+
+> Quarkus tailors your application for GraalVM and HotSpot. Amazingly fast boot time, incredibly low RSS memory > (not just heap size!) offering near instant scale up and high density memory utilization in container orchestration platforms like Kubernetes. We use a technique we call compile time boot
+
+## [Micronaut](https://micronaut.io/)
+
+> A modern, JVM-based, full-stack framework for building modular, easily testable microservice and serverless applications.
+
+> Interested in: @zelldon
+
+
+## Different VM's and GC's
+
+Would like to test out different VM's like Graal and GC's like Zulu etc.
+
+> Interested in: @zelldon
+
+## [ChaosToolkit Extension](https://chaostoolkit.org/extensions/)
+
+Build a extension/plugin to chaos test Zeebe easier.
+
+
