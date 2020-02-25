@@ -88,7 +88,7 @@ Zeebe currently only performs very basic integrity checks when starting up - it 
 
 > A modern, JVM-based, full-stack framework for building modular, easily testable microservice and serverless applications.
 
-> Interested in: @zelldon
+> Interested in: @zelldon, @npepinpe
 
 
 ## Different VM's and GC's
