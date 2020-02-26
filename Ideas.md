@@ -13,6 +13,8 @@ For each idea, there is a list of people interested in exploring it - this does 
 - [Micronaut](#micronaut)
 - [Different VM's and GC's](#different-vms-and-gcs)
 - [Chaostoolkit extension](#chaostoolkit-extension)
+- [RocksDB as Log](#rocksdb-as-log)
+- [Google Cloud Profiler](#google-cloud-profiler)
 
 ## Distributed Tracing
 
@@ -101,6 +103,16 @@ Would like to test out different VM's like Graal and GC's like Zulu etc.
 
 Build a extension/plugin to chaos test Zeebe easier.
 
-
 > Interested in: @zelldon
 
+## [RocksDB as Log]
+
+> Interested in: @npepinpe
+
+The motivation here is that many existing Raft implementation delegate management of the persistent log storage to [RocksDB](https://en.wikipedia.org/wiki/RocksDB) or [LMDB](https://en.wikipedia.org/wiki/Lightning_Memory-Mapped_Database). I have a hunch that they will both perform much better than our current journal, and will most likely be more stable, so I would like to test them out.
+
+## [Google Cloud Profiler](https://cloud.google.com/profiler/docs/profiling-java)
+
+> Interested in: @npepinpe
+
+It seems it's possible to profile distributed applications (to what extent?) using Google Cloud Profiler. It would be interesting to get more knowledge in this area.
