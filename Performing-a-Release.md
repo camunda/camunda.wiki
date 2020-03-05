@@ -150,3 +150,4 @@ Should be chosen by round-robin of the candidate list and announced in the slack
 * Nicolas
 * Deepthi
 * Miguel
+* Nico
