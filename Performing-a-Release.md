@@ -36,7 +36,9 @@ This allows us to continue the development without adding unstable features to
 the release. If there are still features hitting `develop` which should be part
 of the release cherry-pick them from `develop` onto the release branch.
 
-Finally, as we build Zeebe against the snapshot version of Atomix, you will need to adjust the version of Atomix in Zeebe's `parent/pom.xml` to be that of the latest Atomix version. You can push that as an extra commit directly on the release branch.
+### Update Atomix dependency
+
+Please look into `parent/pom.xml` for the property `version.atomix` and replace SNAPSHOT with the released version. You can push this change as an extra commit directly on the release branch.
 
 ## Check Preconditions
 
