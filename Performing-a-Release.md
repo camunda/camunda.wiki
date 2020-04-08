@@ -2,7 +2,6 @@
 
 Steps:
 - [ ] [Set a calendar appointment](#set-a-calendar-appointment)
-- [ ] [Atomix](#atomix)
 - [ ] [Create release branch](#create-release-branch)
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Trigger the release build](#trigger-the-release-build)
@@ -19,14 +18,6 @@ Steps:
 
 Zeebe is regularly release on the 1st Tuesday of the month. If this day is a holiday choose the next work day. Send a calendar appointment for the release to zeebe@camunda.com so the whole team is aware of the release date. Optional participants: infra@camunda.com and operate@camunda.com.
 
-## Atomix
-
-Check if Atomix needs to be released; if unsure, ask the in the #zeebe slack channel if anybody needs any changes from Atomix.
-
-### Atomix Release
-
-To perform an Atomix release, head over to Jenkins, and [start a new Atomix build of the develop branch](https://ci.zeebe.camunda.cloud/job/zeebe-io/job/atomix/job/develop/build?delay=0sec). Make sure to check the `RELEASE` checkbox, and set the versions properly: for now we always do alpha releases, so just increment the number.
-
 ## Create release branch
 
 Zeebe uses a git flow process for doing releases. A week before the release
@@ -35,10 +26,6 @@ create a release branch which is named `release-X.Y.Z` based on `develop`.
 This allows us to continue the development without adding unstable features to
 the release. If there are still features hitting `develop` which should be part
 of the release cherry-pick them from `develop` onto the release branch.
-
-### Update Atomix dependency
-
-Please look into `parent/pom.xml` for the property `version.atomix` and replace SNAPSHOT with the released version. You can push this change as an extra commit directly on the release branch.
 
 ## Check Preconditions
 
@@ -96,7 +83,7 @@ This command will print markdown code to the console. You will need to manually 
 
 ## Merge release to master and develop
 
-If the release is done the changes should be merged to `master` (only for major/minor releases) and `develop` (for all releases). However, before doing so please change the Atomix version in `parent/pom.xml` back to SNAPSHOT as it was before the "Create release branch" step.
+If the release is done the changes should be merged to `master` (only for major/minor releases) and `develop` (for all releases). 
 
 You can use the following commands:
 ```sh
