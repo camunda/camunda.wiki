@@ -89,12 +89,13 @@ You can use the following commands:
 ```sh
 git checkout release-XYZ
 git pull origin release-XYZ
+```
+ 
+> In case we disabled the upgrade test suite due to backwards incompatible changes, make sure to re-enable it them here.
 
-... 
-  revert the Atomix version back to SNAPSHOT;
-  commit your changes to the release branch
-...
+Commit any pending changes (e.g. enabling upgrade tests) to the release branch
 
+```sh
 git checkout master
 git pull origin master
 git merge --no-ff release-XYZ
