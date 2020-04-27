@@ -237,9 +237,9 @@ Example message:
 ```
 Hey all,
 
-we will build a new Zeebe release: 0.24.0-alpha1.
+we will build a new Zeebe release: 0.X.0-alphaY.
 
-Release manager is: Chris
+Release manager is: MATE
 
 Have a nice week!
 ```
