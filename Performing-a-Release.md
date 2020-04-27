@@ -1,4 +1,5 @@
 # Release Procedure
+[![Release Process](https://raw.githubusercontent.com/wiki/zeebe-io/zeebe/zeebe-release-process.png)](https://cawemo.com/share/a87f073b-68be-4f02-9806-c8c4d9e4b451)
 
 Steps:
 - [ ] [Check Preconditions](#check-preconditions)
