@@ -217,9 +217,10 @@ Should be chosen by round-robin of the candidate list and announced in the slack
 Announce the release in the Zeebe slack channel and notify Operate team about the release.
 
 ```
-Hey Team :wave: Zeebe 0.X.0 is released :tada:
-Next release manager is: mate :wink:
-Feel free to join the Zoom room and celebrate the release :sunny:
+Hey Team :wave:,
+:zeebe: 0.X.0 is released :tada:
+Next release manager is: mate :construction_worker:
+Feel free to join the Zoom room and celebrate the release :tada:
 ```
 
 ## Celebrate the Release
