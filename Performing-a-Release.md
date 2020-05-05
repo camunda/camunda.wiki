@@ -65,9 +65,9 @@ Run the get started and the quick start guide:
  * https://github.com/zeebe-io/zeebe-get-started-go-client
  * https://docs.zeebe.io/introduction/quickstart.html
 
-## Merge release to master and develop
+## Merge release to develop only
 
-If the release is done the changes should be merged to `master` (only for major/minor releases) and `develop` (for all releases). 
+If the release is done the changes should be merged to `develop` (master only for minor releases). 
 
 You can use the following commands:
 ```sh
@@ -80,11 +80,6 @@ git pull origin release-0.X.0-alphaZ
 Commit any pending changes (e.g. enabling upgrade tests) to the release branch
 
 ```sh
-git checkout master
-git pull origin master
-git merge --no-ff release-0.X.0-alphaZ
-git push origin master
-
 git checkout develop
 git pull origin develop
 git merge --no-ff release-0.X.0-alphaZ
