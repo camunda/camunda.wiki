@@ -4,6 +4,7 @@
 Steps:
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Create release branch](#create-release-branch)
+- [ ] [Setup Benchmark](#setup-benchmark)
 - [ ] [Do the release](#do-the-release)
 - [ ] [Maven Central Release](#maven-central-release)
 - [ ] [Fill Out GitHub release page](#github-release)
@@ -25,6 +26,11 @@ For alpha releases add a `-alphaX` to the release branch name.
 This allows us to continue the development without adding unstable features to
 the release. If there are still features hitting `develop` which should be part
 of the release cherry-pick them from `develop` onto the release branch.
+
+## Setup Benchmark
+Setup a benchmark for the created release branch one week before the actual release. Follow the [instruction's of the Benchmark setup page](https://github.com/zeebe-io/zeebe/tree/develop/benchmarks/setup#how-to-configure-a-benchmark).
+
+Observe over the week the benchmark and create new issues if you see some.
 
 ## Do the release
 <details>
@@ -94,17 +100,10 @@ git push origin :release-0.X.0-alphaZ
 
 ### Minor Release
 
-
 Steps:
-- [ ] [Setup Benchmark](#setup-benchmark)
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
 - [ ] [Merge release to master and develop](#merge-release-to-master-and-develop)
-
-#### Setup Benchmark
-Setup a benchmark for the created release branch one week before the actual release. Follow the [instruction's of the Benchmark setup page](https://github.com/zeebe-io/zeebe/tree/develop/benchmarks/setup#how-to-configure-a-benchmark).
-
-Observe over the week the benchmark and create new issues if you see some.
 
 #### Trigger the Release Build
 
