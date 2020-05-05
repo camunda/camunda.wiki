@@ -51,7 +51,7 @@ DEVELOPMENT_VERSION: 0.X.0-SNAPSHOT the next snapshot version
 PUSH_CHANGES: true
 PUSH_DOCKER: true
 PUSH_DOCS: false for alpha releases or patch releases
-IS_LATEST: true if you release the latest release, false if you build a patch release for an old version
+IS_LATEST: false for alpha releases or patch releases
 ```
 
 Click Build and wait for the pipeline to finish.
