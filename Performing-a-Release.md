@@ -7,9 +7,9 @@ Steps:
 - [ ] [Do the release](#do-the-release)
 - [ ] [Maven Central Release](#maven-central-release)
 - [ ] [Fill Out GitHub release page](#github-release)
+- [ ] [Choose the next release manager](#choose-the-next-release-manager)
 - [ ] [Spread the word](#spread-the-word)
 - [ ] [Celebrate the release](#celebrate-the-release)
-- [ ] [Choose the next release manager](#choose-the-next-release-manager)
 - [ ] [Set a calendar appointment](#set-a-calendar-appointment)
 
 ## Check Preconditions
@@ -188,7 +188,9 @@ git push origin :release-0.X.0
 
 If you haven't yet, download and install the [Zeebe Changelog tool](https://github.com/zeebe-io/zeebe-changelog), `zcl`. Additionally, you'll also need a Github 'Personal Access Token' that can be generated in [your Github's settings](https://github.com/settings/tokens). The token needs to have `public_repo` scope. For completeness, we will pass the token into `zcl` as a parameter but you can set it as an environment variable `GITHUB_TOKEN`.
 
-Next, add the release labels to release's issues, specifying the previous and current release in place of `ZCL_FROM_REV` (the last minor/bug-fix version) and `ZCL_TARGET_REV` (the version that is released), respectively. Run the following from zeebe repository folder:
+Next, add the release labels to release's issues, specifying the previous and current release in place of `ZCL_FROM_REV` (the last minor/bug-fix version) and `ZCL_TARGET_REV` (the version that is released), respectively. `ZCL_FROM_REV` and `ZCL_FROM_REV` should be replaced with the tag name.
+
+Run the following from zeebe repository folder:
 
 ```sh
 zcl add-labels --token=GITHUB_TOKEN --from=ZCL_FROM_REV --target=ZCL_TARGET_REV --label='Release: ZCL_TARGET_REV'
@@ -201,15 +203,7 @@ After that, generate the change log entries for the release:
 ```sh
 zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV'
 ```
-This command will print markdown code to the console. You will need to manually insert this output into the release draft. See: https://github.com/zeebe-io/zeebe/releases
-
-
-## Spread the Word
-Announce the release in the Zeebe slack channel and notify Operate team about the release.
-
-## Celebrate the Release
-
-Make an appointment for the team at the bar around 4/5pm to have a beverage of their choice. Talk about new features and the next steps.
+This command will print markdown code to the console. You will need to manually insert this output into the release **draft**. See: https://github.com/zeebe-io/zeebe/releases
 
 ## Choose the next Release Manager
 
@@ -224,6 +218,19 @@ Should be chosen by round-robin of the candidate list and announced in the slack
 * Nico
 * Peter
 
+
+## Spread the Word
+Announce the release in the Zeebe slack channel and notify Operate team about the release.
+
+```
+Hey Team :wave: Zeebe 0.X.0 is released :tada:
+Next release manager is: mate :wink:
+Feel free to join the Zoom room and celebrate the release :sunny:
+```
+
+## Celebrate the Release
+
+Make an appointment for the team at the bar around 4/5pm or via zoom to have a beverage of their choice. Talk about new features and the next steps.
 
 ## Set a calendar appointment
 
