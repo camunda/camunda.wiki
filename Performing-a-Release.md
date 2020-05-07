@@ -205,7 +205,6 @@ Should be chosen by round-robin of the candidate list and announced in the slack
 
 * Philipp
 * Christopher
-* Sebastian
 * Nicolas
 * Deepthi
 * Miguel
