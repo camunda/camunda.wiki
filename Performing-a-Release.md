@@ -104,6 +104,8 @@ Steps:
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
 - [ ] [Merge release to master and develop](#merge-release-to-master-and-develop)
+- [ ] [Create cloud deployment issue](#create-cloud-deployment-issue)
+- [ ] [Perform dev/int rollout](#perform-devint-rollout)
 
 #### Trigger the Release Build
 
@@ -163,6 +165,92 @@ git push origin develop
 
 git push origin :release-0.X.0 
 ```
+
+#### Create cloud deployment issue
+
+Next step is to create an issue to roll out the new minor version to dev, int, and production.
+
+First, create a new issue in the correct repository, and call it "new generation: Zeebe & Operate <VERSION>"
+
+Use the following issue template when creating it. Make sure to replace `<CURRENT PRODUCTION VERSION>` with the current production version (e.g. `0.23.4`), and `<NEW VERSION>` with the released version (e.g. `0.24.0`).
+
+<details><summary>Template</summary>
+
+```
+this ticket is all about rolling out this new version of zeebe and operate, including upgrading all affected clusters on camunda cloud 
+
+---
+key facts:
+
+  - should be the new default? - yes, for all channels
+  - upgradable existing generations? - yes, upgradeable from <CURRENT PRODUCTION VERSION>
+---
+
+- [ ] phase 0.0: <NEW VERSION> is the default for new clusters _on dev_
+  - [ ] generation created: LINK HERE
+  - [ ] green light from product-team
+  - [ ] create new `<CURRENT PRODUCTION VERSION>` (!) cluster (later used for migration test:):  LINK HERE
+  - [ ] set generation to be default for existing channels
+- [ ] phase 0.1: <CURRENT PRODUCTION VERSION> are migrated to <NEW VERSION> _on dev_
+      - Wait until there are no unhealthy clusters anymore.
+         - [prometheus][prometheus-dev]
+         - ```k get zb -o json | jq -r '.items[]| [.metadata.name, .status.ready, .spec.cloud.clusterPlan.name, .spec.cloud.channel.name, .spec.cloud.internal, .spec.orgId] | @csv' | grep Unhealthy```
+  - Wait until controller reconciled:
+     - ``` k logs -f -n zeebe-controller-k8s-system zeebe-controller-k8s-controller-manager-7bd788b886-27296| grep -E '(Successfully Reconciled|reconciling zeebe)' ```
+  - [ ] upgraded previously created `<CURRENT PRODUCTION VERSION>` cluster to the new generation and waited until it is getting healthy
+  - [ ] upgrade all existing clusters from `<CURRENT PRODUCTION VERSION>` to `<NEW VERSION>`
+
+- [ ] phase 1.0: <NEW VERSION> is the default for new clusters _on int_
+  - [ ] generation created: LINK HERE
+  - [ ] green light from product-team
+  - [ ] create new `<CURRENT PRODUCTION VERSION>` (!) cluster (later used for migration test:):  LINK HERE
+  - [ ] create new `<NEW VERSION>` cluster in e2e org: 
+    - Development - XS: LINK HERE
+    - Production S: LINK HERE
+    - Production M: LINK HERE
+    - Production L: LINK HERE
+  - [ ] confirmation e2e works for created cluster
+  - [ ] set generation to be default for existing channels
+- [ ] phase 1.1: <CURRENT PRODUCTION VERSION> are migrated to <NEW VERSION> _on int_
+      - Wait until there are no unhealthy clusters anymore.
+         - [prometheus][prometheus-int]
+         - ```k get zb -o json | jq -r '.items[]| [.metadata.name, .status.ready, .spec.cloud.clusterPlan.name, .spec.cloud.channel.name, .spec.cloud.internal, .spec.orgId] | @csv' | grep Unhealthy```
+  - Wait until controller reconciled:
+     - ``` k logs -f -n zeebe-controller-k8s-system zeebe-controller-k8s-controller-manager-7bd788b886-27296| grep -E '(Successfully Reconciled|reconciling zeebe)' ```
+  - [ ] upgraded previously created `<CURRENT PRODUCTION VERSION>` cluster to the new generation and waited until it is getting healthy
+  - [ ] upgraded affected cluster in e2e org to `<NEW VERSION>` and confirm the [e2e tests](https://grafana.internal.ultrawombat.com/d/LyetkKRUy/e2e-tests?orgId=1&refresh=30s) work at least as good as previously. ClusterIds:
+      - Development XS: LINK HERE
+      - Production S: LINK HERE
+      - Production M: LINK HERE
+      - Production L: LINK HERE
+  - [ ] upgrade all existing clusters from `<CURRENT PRODUCTION VERSION>` to `<NEW VERSION>`
+
+---
+
+- [ ] phase 2.0: <NEW VERSION> is the default for new clusters _on prod_
+  - [ ] generation created: LINK HERE
+  - [ ] create new `<CURRENT PRODUCTION VERSION>` (!) cluster (later used for migration test:): LINK HERE
+  - [ ] create a new `<NEW VERSION>` cluster: LINK HERE
+  - [ ] set generation to be default for existing channels
+- [ ] phase 2.1: <CURRENT PRODUCTION VERSION> are migrated to <NEW VERSION> _on prod_
+  - [ ] move `cluster for migration test` and confirm it is happy
+  - [ ] move first wave (non paying customers)
+      - Wait until there are no unhealthy clusters anymore.
+         - [prometheus][prometheus]
+         - ```k get zb -o json | jq -r '.items[]| [.metadata.name, .status.ready, .spec.cloud.clusterPlan.name, .spec.cloud.channel.name, .spec.cloud.internal, .spec.orgId] | @csv' | grep Unhealthy```
+  - Wait until controller reconciled:
+     - ``` k logs -f -n zeebe-controller-k8s-system zeebe-controller-k8s-controller-manager-7bd788b886-27296| grep -E '(Successfully Reconciled|reconciling zeebe)' ```
+  - [ ] move second wave (paying customers)
+    - observe them as well
+---
+  - [ ] clean up: remove no longer needed e2e-clusters on int
+```
+
+</details>
+
+#### Perform dev/int rollout
+
+Following the above, perform phase 0 and phase 1. If need be, do pull in people from the different teams to resolve any questions and/or issues.
 
 </details>
 
@@ -242,3 +330,4 @@ Release manager is: MATE
 Have a nice week!
 ```
 
+Set another calendar appointment for the Cloud production roll out, set for the same day as the release announcement.
