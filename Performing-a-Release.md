@@ -296,7 +296,13 @@ git checkout 0.x.0
 git checkout -b stable/0.x
 ```
 
-Next step is to prepare the next release version. Update all project manifests (`pom.xml`) to point to the next micro release. In the previous example, that would mean updating all the project versions to be `0.30.1-SNAPSHOT`. Once done, commit those changes to your new stable branch, e.g.
+Next step is to prepare the next release version. Update all project manifests (`pom.xml`) to point to the next micro release. In the previous example, that would mean updating all the project versions to be `0.30.1-SNAPSHOT`. You can use the release plugin for this:
+
+```shell
+mvn release:update-versions -DdevelopmentVersion=0.x.x-SNAPSHOT
+```
+
+Once done, commit those changes to your new stable branch, e.g.
 
 ```shell
 git commit -am"chore(project): prepare for next release"
