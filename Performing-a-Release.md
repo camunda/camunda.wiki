@@ -287,6 +287,27 @@ zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV'
 ```
 This command will print markdown code to the console. You will need to manually insert this output into the release **draft**. See: https://github.com/zeebe-io/zeebe/releases
 
+## Prepare the next stable branch
+
+If you performed a new minor release, you should create a new `stable/0.x` branch. This branch will be used for patch releases for that particular version. To do that, first checkout the newly created tag. For example, if you just released 0.30.0, run `git checkout 0.30.0`, and create a new stable branch based on this.
+
+```shell
+git checkout 0.x.0
+git checkout -b stable/0.x
+```
+
+Next step is to prepare the next release version. Update all project manifests (`pom.xml`) to point to the next micro release. In the previous example, that would mean updating all the project versions to be `0.30.1-SNAPSHOT`. Once done, commit those changes to your new stable branch, e.g.
+
+```shell
+git commit -am"chore(project): prepare for next release"
+```
+
+Then push the branch to upstream.
+
+```shell
+git push --set-upstream origin stable/0.x
+```
+
 ## Choose the next Release Manager
 
 Should be chosen by round-robin of the candidate list and announced in the slack channel or the daily:
