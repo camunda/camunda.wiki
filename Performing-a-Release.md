@@ -357,4 +357,4 @@ Release manager is: MATE
 Have a nice week!
 ```
 
-Set another calendar appointment for the Cloud production roll out, set for the same day as the release announcement.
+If it is a minor/patch release, set another calendar appointment for the Cloud production roll out. Set for the same day as the release announcement.
