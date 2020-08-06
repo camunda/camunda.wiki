@@ -19,18 +19,19 @@ Steps:
 
 ## Create release branch
 
-Zeebe uses a git flow process for doing releases. On Friday before the release,
+Zeebe uses a git flow process for doing releases. A week before the release,
 create a release branch which is named `release-X.Y.Z` based on `develop`.
-For alpha releases add a `-alphaX` to the release branch name.
+For alpha releases, create the release branch on Friday before the release and add a `-alphaX` to the release branch name.
 
 This allows us to continue the development without adding unstable features to
 the release. If there are still features hitting `develop` which should be part
 of the release cherry-pick them from `develop` onto the release branch.
 
 ## Setup Benchmark
-Setup a benchmark for the created release branch on Friday before the actual release. Follow the [instruction's of the Benchmark setup page](https://github.com/zeebe-io/zeebe/tree/develop/benchmarks/setup#how-to-configure-a-benchmark).
+Setup a benchmark for the created release branch one week before the actual release. Follow the [instruction's of the Benchmark setup page](https://github.com/zeebe-io/zeebe/tree/develop/benchmarks/setup#how-to-configure-a-benchmark).
+Observe over the week the benchmark and create new issues if you see some.
 
-On Monday, observe how the benchmark behaved over the weekend and create new issues if you see some.
+For alpha releases, set up the benchmark on Friday before the release and, on Monday, observe how the benchmark behaved over the weekend.
 
 ## Do the release
 <details>
