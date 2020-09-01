@@ -260,7 +260,7 @@ Following the above, perform phase 0 and phase 1. If need be, do pull in people 
 1. Go to [Maven Central](https://oss.sonatype.org/) and login using the credentials found in our [Confluence](https://app.camunda.com/confluence/display/camBPM/Maven+Central+Release) under 'Maven Central Release'
 2. On the left side, click on the 'Staging Repositories' link.
 3. After it has been loaded, scroll down to the bottom of the list. You should find the relevant Zeebe staging repositories there.
-4. Mark each repository you want to release, which should be one for zeebe and one for atomix.
+4. Mark the repository you want to release, which should be one for zeebe.
 
     >io.zeebe:*
 
@@ -323,9 +323,9 @@ Should be chosen by round-robin of the candidate list and announced in the slack
 * Christopher
 * Nicolas
 * Deepthi
+* Peter
 * Miguel
 * Nico
-* Peter
 
 
 ## Spread the Word
