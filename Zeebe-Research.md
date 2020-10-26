@@ -44,3 +44,13 @@ In this sub-section you can find all issues regarding investigations how we can 
 In this sub-section you can find all issues regarding investigations how we can improve our testing strategy.
 
 [Query: is:issue label:Research label:"Impact: Testing"](https://github.com/zeebe-io/zeebe/issues?q=is%3Aissue+label%3AResearch+label%3A%22Impact%3A+Testing%22)
+
+## Chaos Engineering
+
+### Gamedays
+
+[At this page you can find everything, which is related to game days at Zeebe](https://confluence.camunda.com/display/ZEEBE/Game+Days)
+
+### Chaos Days
+
+[Here you can find all Chaos Days and summaries which we did in the past.](https://github.com/zeebe-io/zeebe-chaos/tree/master/chaos-days) These days are used to experiment with the system, to find weaknesses and build up confidence in our system.
