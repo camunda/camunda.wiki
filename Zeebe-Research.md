@@ -45,6 +45,12 @@ In this sub-section you can find all issues regarding investigations how we can 
 
 [Query: is:issue label:Research label:"Impact: Testing"](https://github.com/zeebe-io/zeebe/issues?q=is%3Aissue+label%3AResearch+label%3A%22Impact%3A+Testing%22)
 
+## Usability
+
+In this sub-section you can find all issues regarding investigations how we can improve our usability or issues to improve the accessibility.
+
+[Query: is:issue label:"Impact: Usability" label:Research](https://github.com/zeebe-io/zeebe/issues?q=is%3Aissue+label%3A%22Impact%3A+Usability%22+label%3AResearch)
+
 ## Chaos Engineering
 
 ### Gamedays
