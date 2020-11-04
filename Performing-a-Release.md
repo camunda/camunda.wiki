@@ -65,7 +65,7 @@ Click Build and wait for the pipeline to finish.
 
 #### Test Release
 
-Test the release.
+Test the release. It should be available for download as a draft release on [GitHub](https://github.com/zeebe-io/zeebe/releases).
 Run the get started and the quick start guide:
 
  * https://github.com/zeebe-io/zeebe-get-started-java-client
@@ -128,7 +128,7 @@ Click Build and wait for the pipeline to finish.
 
 #### Test Release
 
-Test the release.
+Test the release. It should be available for download as a draft release on [GitHub](https://github.com/zeebe-io/zeebe/releases).
 Run the get started and the quick start guide:
 
  * https://github.com/zeebe-io/zeebe-get-started-java-client
