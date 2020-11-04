@@ -43,7 +43,6 @@ Steps:
 
 - [ ] [Trigger the release build](#trigger-the-release-build)
 - [ ] [Test Release](#test-release)
-- [ ] [Merge release to master and develop](#merge-release-to-master-and-develop)
 
 #### Trigger the Release Build
 
@@ -72,28 +71,6 @@ Run the get started and the quick start guide:
  * https://github.com/zeebe-io/zeebe-get-started-go-client
  * https://docs.zeebe.io/introduction/quickstart.html
 
-## Merge release to develop only
-
-If the release is done the changes should be merged to `develop` (master only for minor releases). 
-
-You can use the following commands:
-```sh
-git checkout release-0.X.0-alphaZ
-git pull origin release-0.X.0-alphaZ
-```
- 
-> In case we disabled the upgrade test suite due to backwards incompatible changes, make sure to re-enable it them here.
-
-Commit any pending changes (e.g. enabling upgrade tests) to the release branch
-
-```sh
-git checkout develop
-git pull origin develop
-git merge --no-ff release-0.X.0-alphaZ
-git push origin develop
-
-git push origin :release-0.X.0-alphaZ
-```
 </details>
 
 <details>
@@ -141,31 +118,13 @@ for it and push it to the release branch.
 
 ## Merge release to master and develop
 
-If the release is done the changes should be merged to `master` (only for major/minor releases) and `develop` (for all releases). 
-
-You can use the following commands:
-```sh
-git checkout release-0.X.0
-git pull origin release-0.X.0
-```
+If the release is done the changes should be merged to `master` (only for major/minor releases) and `develop` (for patch releases). 
  
 > In case we disabled the upgrade test suite due to backwards incompatible changes, make sure to re-enable it them here.
 
-Commit any pending changes (e.g. enabling upgrade tests) to the release branch
-
-```sh
-git checkout master
-git pull origin master
-git merge --no-ff release-0.X.0
-git push origin master
-
-git checkout develop
-git pull origin develop
-git merge --no-ff release-0.X.0
-git push origin develop
-
-git push origin :release-0.X.0 
-```
+- [ ] Commit any pending changes (e.g. enabling upgrade tests) to the release branch
+- [ ] Create a PR with `master` as target (only for major/minor releases)
+- [ ] Create a PR with `develop` as target
 
 #### Create cloud deployment issue
 
