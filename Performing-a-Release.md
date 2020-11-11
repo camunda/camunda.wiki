@@ -152,13 +152,10 @@ key facts:
   - [ ] create new `<CURRENT PRODUCTION VERSION>` (!) cluster (later used for migration test:):  LINK HERE
   - [ ] set generation to be default for existing channels
 - [ ] phase 0.1: <CURRENT PRODUCTION VERSION> are migrated to <NEW VERSION> _on dev_
-      - Wait until there are no unhealthy clusters anymore.
-         - [prometheus][prometheus-dev]
-         - ```k get zb -o json | jq -r '.items[]| [.metadata.name, .status.ready, .spec.cloud.clusterPlan.name, .spec.cloud.channel.name, .spec.cloud.internal, .spec.orgId] | @csv' | grep Unhealthy```
-  - Wait until controller reconciled:
-     - ``` k logs -f -n zeebe-controller-k8s-system zeebe-controller-k8s-controller-manager-7bd788b886-27296| grep -E '(Successfully Reconciled|reconciling zeebe)' ```
+  - [ ] [Wait until there are no unhealthy clusters anymore](https://grafana.internal.dev.ultrawombat.com/d/12ht7OvG1/cluster-status?orgId=1&refresh=5s&from=now-30m&to=now)
   - [ ] upgraded previously created `<CURRENT PRODUCTION VERSION>` cluster to the new generation and waited until it is getting healthy
   - [ ] upgrade all existing clusters from `<CURRENT PRODUCTION VERSION>` to `<NEW VERSION>`
+  - [ ] [Wait until there are no unhealthy clusters anymore](https://grafana.internal.dev.ultrawombat.com/d/12ht7OvG1/cluster-status?orgId=1&refresh=5s&from=now-30m&to=now)
 
 - [ ] phase 1.0: <NEW VERSION> is the default for new clusters _on int_
   - [ ] generation created: LINK HERE
@@ -172,11 +169,7 @@ key facts:
   - [ ] confirmation e2e works for created cluster
   - [ ] set generation to be default for existing channels
 - [ ] phase 1.1: <CURRENT PRODUCTION VERSION> are migrated to <NEW VERSION> _on int_
-      - Wait until there are no unhealthy clusters anymore.
-         - [prometheus][prometheus-int]
-         - ```k get zb -o json | jq -r '.items[]| [.metadata.name, .status.ready, .spec.cloud.clusterPlan.name, .spec.cloud.channel.name, .spec.cloud.internal, .spec.orgId] | @csv' | grep Unhealthy```
-  - Wait until controller reconciled:
-     - ``` k logs -f -n zeebe-controller-k8s-system zeebe-controller-k8s-controller-manager-7bd788b886-27296| grep -E '(Successfully Reconciled|reconciling zeebe)' ```
+  - [ ] [Wait until there are no unhealthy clusters anymore](https://grafana.internal.ultrawombat.com/d/12ht7OvG1/cluster-status?orgId=1&refresh=5s&from=now-30m&to=now)
   - [ ] upgraded previously created `<CURRENT PRODUCTION VERSION>` cluster to the new generation and waited until it is getting healthy
   - [ ] upgraded affected cluster in e2e org to `<NEW VERSION>` and confirm the [e2e tests](https://grafana.internal.ultrawombat.com/d/LyetkKRUy/e2e-tests?orgId=1&refresh=30s) work at least as good as previously. ClusterIds:
       - Development XS: LINK HERE
@@ -184,6 +177,7 @@ key facts:
       - Production M: LINK HERE
       - Production L: LINK HERE
   - [ ] upgrade all existing clusters from `<CURRENT PRODUCTION VERSION>` to `<NEW VERSION>`
+  - [ ] [Wait until there are no unhealthy clusters anymore](https://grafana.internal.ultrawombat.com/d/12ht7OvG1/cluster-status?orgId=1&refresh=5s&from=now-30m&to=now)
 
 ---
 
