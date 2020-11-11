@@ -186,16 +186,16 @@ key facts:
   - [ ] create new `<CURRENT PRODUCTION VERSION>` (!) cluster (later used for migration test:): LINK HERE
   - [ ] create a new `<NEW VERSION>` cluster: LINK HERE
   - [ ] set generation to be default for existing channels
-- [ ] phase 2.1: <CURRENT PRODUCTION VERSION> are migrated to <NEW VERSION> _on prod_
+- [ ] phase 2.1: `<CURRENT PRODUCTION VERSION>` are migrated to `<NEW VERSION>` _on prod_
   - [ ] move `cluster for migration test` and confirm it is happy
-  - [ ] move first wave (non paying customers)
-      - Wait until there are no unhealthy clusters anymore.
-         - [prometheus][prometheus]
-         - ```k get zb -o json | jq -r '.items[]| [.metadata.name, .status.ready, .spec.cloud.clusterPlan.name, .spec.cloud.channel.name, .spec.cloud.internal, .spec.orgId] | @csv' | grep Unhealthy```
-  - Wait until controller reconciled:
-     - ``` k logs -f -n zeebe-controller-k8s-system zeebe-controller-k8s-controller-manager-7bd788b886-27296| grep -E '(Successfully Reconciled|reconciling zeebe)' ```
-  - [ ] move second wave (paying customers)
-    - observe them as well
+  - [ ] [Wait until there are no unhealthy clusters anymore](https://grafana.internal.camunda.io/d/12ht7OvG1/cluster-status?orgId=1&refresh=5s&from=now-30m&to=now)
+  - [ ] migrate `Internal` sales plan clusters
+  - [ ] [Wait until there are no unhealthy clusters anymore](https://grafana.internal.camunda.io/d/12ht7OvG1/cluster-status?orgId=1&refresh=5s&from=now-30m&to=now)
+  - [ ] migrate all others exception the `Paid` sales plan
+  - [ ] [Wait until there are no unhealthy clusters anymore](https://grafana.internal.camunda.io/d/12ht7OvG1/cluster-status?orgId=1&refresh=5s&from=now-30m&to=now)
+  - [ ] migrate `Paid` sales plan
+  - [ ] [Wait until there are no unhealthy clusters anymore](https://grafana.internal.camunda.io/d/12ht7OvG1/cluster-status?orgId=1&refresh=5s&from=now-30m&to=now)
+
 ---
   - [ ] clean up: remove no longer needed e2e-clusters on int
 ```
