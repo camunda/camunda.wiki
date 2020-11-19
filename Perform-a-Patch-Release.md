@@ -1,3 +1,15 @@
+
+***
+
+**NOTE: We now have a running workflow instance of the new release process on Camunda cloud.**
+
+_Go to: Int stage > Zeebe and Operate Devs > Zeebe Release Cluster_
+
+**From here you can open Operate to see the status and as a release manager check Tasklist for your first tasks.**
+
+
+***
+
 # Release Procedure
 
 Steps:
