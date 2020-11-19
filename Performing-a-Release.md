@@ -1,6 +1,19 @@
 # Release Procedure
 [![Release Process](https://raw.githubusercontent.com/wiki/zeebe-io/zeebe/zeebe-release-process.png)](https://cawemo.com/share/1c115712-520f-4b9f-be10-e84ee8c56a58)
 
+
+***
+
+**NOTE: We now have a running workflow instance of the new release process on Camunda cloud.**
+
+_Go to: Int stage > Zeebe and Operate Devs > Zeebe Release Cluster_
+
+**From here you can open Operate to see the status and as a release manager check Tasklist for your first tasks.**
+
+
+***
+
+
 Steps:
 - [ ] [Check Preconditions](#check-preconditions)
 - [ ] [Create release branch](#create-release-branch)
