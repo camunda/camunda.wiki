@@ -46,6 +46,14 @@ Observe over the week the benchmark and create new issues if you see some.
 
 For alpha releases, set up the benchmark on Friday before the release and, on Monday, observe how the benchmark behaved over the weekend.
 
+## Run QA Protocol
+Select _Run with parameters_ in Jenkins for the release branch. Select _RUN QA_ and enter the template generation for the QA run to use.
+
+Hints:
+- The template generation is used to set the version of Operate/Elasticsearch for the QA run. This must be a generation which already exists in Cloud on Int stage. It should also fit to the version you release (so if the next release is 0.24.2 the template generation probably is 0.24.1)
+- Jenkins will be notified of the result of the tests. If any test fails, the Jenkins build fails and test reports are available in the Google Sheet and a message is posted to Slack. Both Slack and Google Sheet contain a link to the build that started the QA run.
+- If the build gets stuck, have a look at Operate to see whether any incidents were raised. This is the one missing loophole, because Jenkins has no way of knowing when incidents were created
+
 ## Do the release
 <details>
 <summary>Alpha Release</summary>
