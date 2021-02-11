@@ -32,6 +32,10 @@ Avoid using implicit final variables; local variables which are immutable should
 
 In order to being consistent and to not allow mutable parameters we should always use the final modifier on parameters.
 
+#### Equals/Hashcode implementations
+
+We use the IntelliJ IDEA [default template](https://www.jetbrains.com/help/idea/generating-code.html#generate-equals-hashcode) to generate the `equals()` and `hashcode()` methods.
+
 # Integration with IntelliJ
 
 You can find an IntelliJ code style scheme in our [here](https://github.com/zeebe-io/zeebe/blob/develop/build-tools/src/main/resources/intellij/ZeebeStyle.xml). Follow [these instructions](https://www.jetbrains.com/help/idea/copying-code-style-settings.html#c369696a) on how to import code style settings. Then when hacking on Zeebe make sure to use the `ZeebeStyle` scheme.
