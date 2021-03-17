@@ -258,7 +258,7 @@ This will add labels to the issues in GitHub. You can verify this step by lookin
 After that, generate the change log entries for the release:
 
 ```sh
-zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV'
+zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV' --org camunda-cloud --repo zeebe
 ```
 This command will print markdown code to the console. You will need to manually insert this output into the release **draft**. See: https://github.com/zeebe-io/zeebe/releases
 
