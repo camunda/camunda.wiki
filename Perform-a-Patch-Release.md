@@ -128,7 +128,7 @@ Next, add the release labels to release's issues, specifying the previous and cu
 Run the following from zeebe repository folder:
 
 ```sh
-zcl add-labels --token=GITHUB_TOKEN --from=ZCL_FROM_REV --target=ZCL_TARGET_REV --label='Release: ZCL_TARGET_REV'
+zcl add-labels --token=GITHUB_TOKEN --from=ZCL_FROM_REV --target=ZCL_TARGET_REV --label='Release: ZCL_TARGET_REV' --org camunda-cloud --repo zeebe
 ```
 
 This will add labels to the issues in GitHub. You can verify this step by looking at closed issues. They should now be tagged with the release.
@@ -136,7 +136,7 @@ This will add labels to the issues in GitHub. You can verify this step by lookin
 After that, generate the change log entries for the release:
 
 ```sh
-zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV'
+zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV' --org camunda-cloud --repo zeebe
 ```
 This command will print markdown code to the console. You will need to manually insert this output into the release **draft**. See: https://github.com/zeebe-io/zeebe/releases
 
