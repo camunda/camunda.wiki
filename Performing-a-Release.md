@@ -245,12 +245,12 @@ Following the above, perform phase 0 and phase 1. If need be, do pull in people 
 
 If you haven't yet, download and install the [Zeebe Changelog tool](https://github.com/zeebe-io/zeebe-changelog), `zcl`. Additionally, you'll also need a Github 'Personal Access Token' that can be generated in [your Github's settings](https://github.com/settings/tokens). The token needs to have `public_repo` scope. For completeness, we will pass the token into `zcl` as a parameter but you can set it as an environment variable `GITHUB_TOKEN`.
 
-Next, add the release labels to release's issues, specifying the previous and current release in place of `ZCL_FROM_REV` (the last minor/bug-fix version) and `ZCL_TARGET_REV` (the version that is released), respectively. `ZCL_FROM_REV` and `ZCL_FROM_REV` should be replaced with the tag name.
+Next, add the release labels to release's issues, specifying the previous and current release in place of `ZCL_FROM_REV` (the last minor/bug-fix version) and `ZCL_TARGET_REV` (the version that is released), respectively. `ZCL_FROM_REV` and `ZCL_TARGET_REV` should be replaced with the tag name.
 
 Run the following from zeebe repository folder:
 
 ```sh
-zcl add-labels --token=GITHUB_TOKEN --from=ZCL_FROM_REV --target=ZCL_TARGET_REV --label='Release: ZCL_TARGET_REV'
+zcl add-labels --token=GITHUB_TOKEN --from=ZCL_FROM_REV --target=ZCL_TARGET_REV --label='Release: ZCL_TARGET_REV' --org camunda-cloud --repo zeebe
 ```
 
 This will add labels to the issues in GitHub. You can verify this step by looking at closed issues. They should now be tagged with the release.
