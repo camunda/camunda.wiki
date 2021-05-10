@@ -59,6 +59,12 @@ Try to split commits to help find functional changes:
 Please try to minimize the time between rounds of review.
 The longer you wait to respond to comments, the more time others have to spend to get back into the topic.
 
+## Settle style arguments with a style guide
+We try to settle style arguments as a team. These are generally discussed during a team meeting.
+You can find our style choices in our [Code-Style](https://github.com/camunda-cloud/zeebe/wiki/Code-Style) guide.
+We try to automate these rules if we can. 
+If your style argument is not yet covered, just pick one option now and raise the topic at the next team meeting.
+
 ## How should I review a new feature?
 
 (All, when applicable)
