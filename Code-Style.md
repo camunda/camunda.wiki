@@ -38,6 +38,13 @@ We consider `var` a useful keyword. Use it according to the [recommended guideli
 
 We use the IntelliJ IDEA [default template](https://www.jetbrains.com/help/idea/generating-code.html#generate-equals-hashcode) to generate the `equals()` and `hashcode()` methods.
 
+#### Garbage free
+
+In the beginning of the project, Zeebe followed a garbage-free approach (pre-allocating objects and re-using these).
+With the evolution of Java and garbage-collection, we realized this is no longer necessary.
+Since, we've stepped back from this approach.
+However, we still do this for heavy objects (i.e. it takes a long time to create these objects, e.g. Record objects, big buffers, etc).
+
 ### Module-specific
 
 #### Atomix-style
