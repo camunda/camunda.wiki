@@ -11,7 +11,7 @@ Please help the reviewer as much as possible in understanding your changes.
 Make sure you've considered the following, before requesting a review.
 
 ## I've reviewed my own code
-The best way to help your reviewer in understanding your changes is by standing in their shoos: 
+The best way to help your reviewer in understanding your changes is by standing in their shoes: 
 > "Imagine reading the code for the first time." - Michael Lynch
 
 It really helps to do this self-review on GitHub in the pull request view, to see exactly what the reviewer would. 
