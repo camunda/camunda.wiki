@@ -1,12 +1,12 @@
-# Pull requests
-Pull requests help us write better code by providing a place to discuss code changes.
-Please help the reviewer as much as possible in understanding your changes.
-
 > Many of the the points described in this page are taken from an amazing article series written by Michael Lynch.
 > We highly recommend giving these a read:
 > - [How to make your code reviewer fall in love with you](https://mtlynch.io/code-review-love/) (~15-minute read)
 > - [How to Do Code Reviews Like a Human (Part One)](https://mtlynch.io/human-code-reviews-1/) (~18-minute read)
 > - [How to Do Code Reviews Like a Human (Part Two)](https://mtlynch.io/human-code-reviews-2/) (~15-minute read)
+
+# Pull requests
+Pull requests help us write better code by providing a place to discuss code changes.
+Please help the reviewer as much as possible in understanding your changes.
 
 Make sure you've considered the following, before requesting a review.
 
@@ -54,6 +54,12 @@ Try to split commits to help find functional changes:
 - `fix(x): make baz do y`
 
 # Code reviews
+Critical reviews are necessary to end up with a high quality product, but they can be a medium for volatile debates, lead to frustration or even have negative emotional effects on everyone involved.
+We want to make code reviews a positive experience.
+
+> "Code reviews are an opportunity to share knowledge and make informed engineering decisions.
+> [..]
+> a good code reviewer not only finds bugs but provides conscientious feedback to help their teammates improve." - Michael Lynch
 
 ## Minimize lag
 Please try to minimize the time between rounds of review.
