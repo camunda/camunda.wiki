@@ -24,13 +24,11 @@ Note that while we don't enforce an ordering for instance methods, it's recommen
 
 ### Programming Practices
 
-#### Local variables final
+#### Favor final modifier
 
-Avoid using implicit final variables; local variables which are immutable should always be marked as final.
-
-#### Method parameters
-
-In order to being consistent and to not allow mutable parameters we should always use the final modifier on parameters.
+To be consistent and to make it easy, we decided to mark everything as final, if possible.
+This includes concrete classes, fields, parameters, local variables.
+For classes, we prefer composition over inheritance. For fields/parameters/variables, we prefer immutability over mutability.
 
 #### Equals/Hashcode implementations
 
