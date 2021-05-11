@@ -30,9 +30,25 @@ To be consistent and to make it easy, we decided to mark everything as final, if
 This includes concrete classes, fields, parameters, local variables.
 For classes, we prefer composition over inheritance. For fields/parameters/variables, we prefer immutability over mutability.
 
+#### Var keyword usage
+
+We consider `var` a useful keyword. Use it according to the [recommended guidelines](https://openjdk.java.net/projects/amber/LVTIstyle.html).
+
 #### Equals/Hashcode implementations
 
 We use the IntelliJ IDEA [default template](https://www.jetbrains.com/help/idea/generating-code.html#generate-equals-hashcode) to generate the `equals()` and `hashcode()` methods.
+
+### Module-specific
+
+#### Atomix-style
+
+Since Atomix is a hard fork, the style guide is not applied comprehensively. We try to improve the situation step-by-step.
+
+#### Engine
+
+Favor functional-style in the engine.
+To support this, we implemented our own `Either` type.
+If we need more we can always enhance it, or switch to a library.
 
 # Integration with IntelliJ
 
