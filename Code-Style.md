@@ -53,6 +53,16 @@ Historically, Zeebe tried to be dependency-free.
 This is hard to maintain and takes focus away from what matters.
 When we find well-maintained mature solutions, we deprecate our home grown solution and document how to replace it.
 
+#### Given-When-Then Tests
+
+We structure our tests according to Given-When-Then.
+See: https://martinfowler.com/bliki/GivenWhenThen.html
+
+#### Descriptive tests
+
+Carefully consider assertion failure messages when writing tests.
+AssertJ supports adding custom failure messages to assertion statements to help with this.
+
 #### Module-specific
 
 ##### Atomix-style
