@@ -34,6 +34,10 @@ For classes, we prefer composition over inheritance. For fields/parameters/varia
 
 We consider `var` a useful keyword. Use it according to the [recommended guidelines](https://openjdk.java.net/projects/amber/LVTIstyle.html).
 
+#### This keyword usage
+
+We don't use `this` when it is not required.
+
 #### Equals/Hashcode implementations
 
 We use the IntelliJ IDEA [default template](https://www.jetbrains.com/help/idea/generating-code.html#generate-equals-hashcode) to generate the `equals()` and `hashcode()` methods.
