@@ -61,6 +61,8 @@ We want to make code reviews a positive experience.
 > [..]
 > a good code reviewer not only finds bugs but provides conscientious feedback to help their teammates improve." - Michael Lynch
 
+Please consider the following, when reviewing someones changes.
+
 ## Minimize lag
 Please try to minimize the time between rounds of review.
 The longer you wait to respond to comments, the more time others have to spend to get back into the topic.
