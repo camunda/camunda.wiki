@@ -1,8 +1,8 @@
-> Many of the the points described in this page are taken from an amazing article series written by Michael Lynch.
-> We highly recommend giving these a read:
-> - [How to make your code reviewer fall in love with you](https://mtlynch.io/code-review-love/) (~15-minute read)
-> - [How to Do Code Reviews Like a Human (Part One)](https://mtlynch.io/human-code-reviews-1/) (~18-minute read)
-> - [How to Do Code Reviews Like a Human (Part Two)](https://mtlynch.io/human-code-reviews-2/) (~15-minute read)
+Many of the the points described in this page are taken from an amazing article series written by Michael Lynch.
+We highly recommend giving these a read:
+- [How to make your code reviewer fall in love with you](https://mtlynch.io/code-review-love/) (~15-minute read)
+- [How to Do Code Reviews Like a Human (Part One)](https://mtlynch.io/human-code-reviews-1/) (~18-minute read)
+- [How to Do Code Reviews Like a Human (Part Two)](https://mtlynch.io/human-code-reviews-2/) (~15-minute read)
 
 # Pull requests
 Pull requests help us write better code by providing a place to discuss code changes.
@@ -70,6 +70,17 @@ We try to settle style arguments as a team. These are generally discussed during
 You can find our style choices in our [Code-Style](https://github.com/camunda-cloud/zeebe/wiki/Code-Style) guide.
 We try to automate these rules if we can. 
 If your style argument is not yet covered, just pick one option now and raise the topic at the next team meeting.
+
+## Tie notes to principles, not opinions
+Explain both your suggested change and the reason for the change.
+In the best case, the reason should be based on principles (e.g. Don’t Repeat Yourself, Single Responsibility Principle).
+Try to stay objective to have a constructive discussion.
+
+## Aim to bring the code up a letter grade or two
+Rather than overwhelming the author with too many comments, focus on scoping the change set into a smaller pull request.
+Changes can be postponed to another small pull request.
+
+> "Not perfect, but good enough" - Michael Lynch
 
 ## How should I review a new feature?
 
