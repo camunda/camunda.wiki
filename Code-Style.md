@@ -40,18 +40,26 @@ We use the IntelliJ IDEA [default template](https://www.jetbrains.com/help/idea/
 
 #### Garbage free
 
+Favor maintenance over performance.
 In the beginning of the project, Zeebe followed a garbage-free approach (pre-allocating objects and re-using these).
 With the evolution of Java and garbage-collection, we realized this is no longer necessary.
 Since, we've stepped back from this approach.
 However, we still do this for heavy objects (i.e. it takes a long time to create these objects, e.g. Record objects, big buffers, etc).
 
-### Module-specific
+#### Deprecate home grown solutions
 
-#### Atomix-style
+Favor mature well-maintained solutions over homegrown code.
+Historically, Zeebe tried to be dependency-free.
+This is hard to maintain and takes focus away from what matters.
+When we find well-maintained mature solutions, we deprecate our home grown solution and document how to replace it.
+
+#### Module-specific
+
+##### Atomix-style
 
 Since Atomix is a hard fork, the style guide is not applied comprehensively. We try to improve the situation step-by-step.
 
-#### Engine
+##### Engine
 
 Favor functional-style in the engine.
 To support this, we implemented our own `Either` type.
