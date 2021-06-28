@@ -1,9 +1,9 @@
 
 ***
 
-**NOTE: We now have a running workflow instance of the new release process on Camunda cloud.**
+**NOTE: We now have a running process instance of the new release process on Camunda cloud.**
 
-_Go to: Int stage > Zeebe and Operate Devs > Zeebe Release Cluster_
+_Go to: Int stage > Zeebe and Operate Devs > [Zeebe-Releaser](https://console.cloud.ultrawombat.com/org/6ff582aa-a62e-4a28-aac7-4d2224d8c58a/cluster/96d2f6da-863d-41be-acf0-9669f5489349)_
 
 **From here you can open Operate to see the status and as a release manager check Tasklist for your first tasks.**
 
