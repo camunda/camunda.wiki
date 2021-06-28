@@ -28,7 +28,7 @@ Steps:
 
 ## Check Preconditions
 
-- There are no code problems on the release branch ([check ci](https://ci.zeebe.camunda.cloud/job/zeebe-io/job/zeebe/))
+- There are no code problems on the release branch ([check ci](https://ci.zeebe.camunda.cloud/job/camunda-cloud/job/zeebe/job/develop/))
 
 ## Create release branch
 
