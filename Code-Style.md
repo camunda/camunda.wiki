@@ -38,6 +38,12 @@ We consider `var` a useful keyword. Use it according to the [recommended guideli
 
 We don't use `this` when it is not required.
 
+#### Default/Package-Private visibility
+
+We consider default (package-private) visibility of classes as useful to limit the visibility within a module and from other modules (as long as we find something better like Java's Jigsaw). 
+
+Be careful when using the default visibility for testing purposes. It can couple tests too close to the implementation. 
+
 #### Equals/Hashcode implementations
 
 We use the IntelliJ IDEA [default template](https://www.jetbrains.com/help/idea/generating-code.html#generate-equals-hashcode) to generate the `equals()` and `hashcode()` methods.
