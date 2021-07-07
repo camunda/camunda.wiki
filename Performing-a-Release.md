@@ -236,7 +236,7 @@ Following the above, perform phase 0 and phase 1. If need be, do pull in people 
 3. After it has been loaded, scroll down to the bottom of the list. You should find the relevant Zeebe staging repositories there.
 4. Mark the repository you want to release, which should be one for zeebe.
 
-    >io.zeebe:*
+    >io.camunda:zeebe*
 
 5. Click on 'Release' at the menu on top of the list. A window will pop up were you can enter a description but it is not necessary. Activate 'Drop repository after release automatically'. Then proceed.
 6. Done.
