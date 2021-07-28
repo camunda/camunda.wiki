@@ -47,6 +47,7 @@ Post release tasks:
 - [ ] [Prepare the next stable branch](#prepare-the-next-stable-branch) [MAJOR, MINOR]
 - [ ] [Prepare the release blog post](#prepare-the-release-blog-post) [MAJOR, MINOR]
 - [ ] [Clean up](#clean-up) [ALPHA, MINOR, MAJOR]
+- [ ] [Update benchmarks](#update-benchmarks)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager) [*]
 - [ ] [Set a calendar appointment](#set-a-calendar-appointment) [*]
 - [ ] [Celebrate the release](#celebrate-the-release) [*]
@@ -333,6 +334,13 @@ Switch to the right context, and delete the namespace:
 kubectx gke_zeebe-io_europe-west1-b_zeebe-cluster
 kubectl delete namespace release-xyz
 ```
+
+### Update benchmarks
+
+> TODO: expand on
+> - Patch release: update the existing minor benchmark (rolling update)
+> - Alpha release: delete the previous alpha benchmark, create a new one
+> - Minor release: delete the oldest minor benchmark, create a new one
 
 ### Choose the next release manager
 
