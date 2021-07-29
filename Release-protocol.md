@@ -41,7 +41,7 @@ Release tasks:
 Post release tasks:
 
 - [ ] [Notify the other teams](#notify-the-other-teams) [*]
-- [ ] [Update the getting started guide](#update-the-getting-started-guide) [*]
+- [ ] [Update the getting started guide](#update-the-getting-started-guide) [MAJOR, MINOR, PATCH]
 - [ ] [Generate the changelog](#generate-the-changelog) [*]
 - [ ] [Merge the release branch](#merge-the-release-branch) [*]
 - [ ] [Prepare the next stable branch](#prepare-the-next-stable-branch) [MAJOR, MINOR]
@@ -251,6 +251,8 @@ Hi :wave: team! There is a new Zeebe version MAJOR.MINOR.PATCH-ALPHA available t
 ```
 
 ### Update the getting started guide
+
+> - ALPHA: skip.
 
 Update the [getting started guide](https://github.com/camunda-cloud/camunda-cloud-get-started). At the very least, this means updating the default Zeebe version in POM files and any Docker (or docker-compose) files accordingly. Additionally, for minor and major releases, you may have to update the code such that it builds and all the examples work successfully. Finally, make sure that the examples do not use deprecated code as well.
 
