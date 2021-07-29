@@ -250,15 +250,7 @@ There's a few teams at Camunda that need to be made aware when there is a new Ze
 Hi :wave: team! There is a new Zeebe version MAJOR.MINOR.PATCH-ALPHA available that you can test against.
 ```
 
-### Update the getting started guide
-
-> - ALPHA: skip.
-
-Update the [getting started guide](https://github.com/camunda-cloud/camunda-cloud-get-started). At the very least, this means updating the default Zeebe version in POM files and any Docker (or docker-compose) files accordingly. Additionally, for minor and major releases, you may have to update the code such that it builds and all the examples work successfully. Finally, make sure that the examples do not use deprecated code as well.
-
-To do so, make sure to clone the repository locally. Checkout a new branch, `zeebe-release-MAJOR.MINOR.PATCH-ALPHA`, and commit your changes to it. Then open a new PR for it, and assign it to another Zeebe team member. They will review and merge it.
-
-### Generate the change log
+### Generate the changelog
 
 If you haven't yet, download and install the [Zeebe Changelog tool](https://github.com/zeebe-io/zeebe-changelog), `zcl`. Additionally, you'll also need a Github 'Personal Access Token' that can be generated in [your Github's settings](https://github.com/settings/tokens). The token needs to have `public_repo` scope. For completeness, we will pass the token into `zcl` as a parameter but you can set it as an environment variable `GITHUB_TOKEN`.
 
@@ -278,6 +270,14 @@ After that, generate the change log entries for the release:
 zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV' --org camunda-cloud --repo zeebe
 ```
 This command will print markdown code to the console. You will need to manually insert this output into the release **draft**. See: https://github.com/zeebe-io/zeebe/releases
+
+### Update the getting started guide
+
+> - ALPHA: skip.
+
+Update the [getting started guide](https://github.com/camunda-cloud/camunda-cloud-get-started). At the very least, this means updating the default Zeebe version in POM files and any Docker (or docker-compose) files accordingly. Additionally, for minor and major releases, you may have to update the code such that it builds and all the examples work successfully. Finally, make sure that the examples do not use deprecated code as well.
+
+To do so, make sure to clone the repository locally. Checkout a new branch, `zeebe-release-MAJOR.MINOR.PATCH-ALPHA`, and commit your changes to it. Then open a new PR for it, and assign it to another Zeebe team member. They will review and merge it.
 
 ### Merge the release branch
 
