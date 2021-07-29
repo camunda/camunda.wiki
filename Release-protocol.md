@@ -43,7 +43,7 @@ Post release tasks:
 - [ ] [Notify the other teams](#notify-the-other-teams) [*]
 - [ ] [Update the getting started guide](#update-the-getting-started-guide) [MAJOR, MINOR, PATCH]
 - [ ] [Generate the changelog](#generate-the-changelog) [*]
-- [ ] [Merge the release branch](#merge-the-release-branch) [*]
+- [ ] [Merge the release branch](#merge-the-release-branch) [MAJOR, MINOR, PATCH]
 - [ ] [Prepare the next stable branch](#prepare-the-next-stable-branch) [MAJOR, MINOR]
 - [ ] [Prepare the release blog post](#prepare-the-release-blog-post) [MAJOR, MINOR]
 - [ ] [Clean up](#clean-up) [ALPHA, MINOR, MAJOR]
@@ -280,6 +280,8 @@ zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV' --org camund
 This command will print markdown code to the console. You will need to manually insert this output into the release **draft**. See: https://github.com/zeebe-io/zeebe/releases
 
 ### Merge the release branch
+
+> - ALPHA: skip.
 
 As the release job produces some additional commits, we need to merge them back into our development branch. _This should be the same base branch as the one you used when creating the release branch at the very beginning_. So for alpha, minor, and major releases, this will be `develop`. For patch releases, this will be the appropriate `stable/MAJOR.MINOR` branch.
 
