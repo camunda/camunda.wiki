@@ -41,8 +41,8 @@ Release tasks:
 Post release tasks:
 
 - [ ] [Notify the other teams](#notify-the-other-teams) [*]
-- [ ] [Update the getting started guide](#update-the-getting-started-guide) [MAJOR, MINOR, PATCH]
 - [ ] [Generate the changelog](#generate-the-changelog) [*]
+- [ ] [Update the getting started guide](#update-the-getting-started-guide) [MAJOR, MINOR, PATCH]
 - [ ] [Merge the release branch](#merge-the-release-branch) [MAJOR, MINOR, PATCH]
 - [ ] [Prepare the next stable branch](#prepare-the-next-stable-branch) [MAJOR, MINOR]
 - [ ] [Prepare the release blog post](#prepare-the-release-blog-post) [MAJOR, MINOR]
