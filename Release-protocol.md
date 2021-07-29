@@ -47,6 +47,7 @@ Post release tasks:
 - [ ] [Prepare the next stable branch](#prepare-the-next-stable-branch) [MAJOR, MINOR]
 - [ ] [Prepare the release blog post](#prepare-the-release-blog-post) [MAJOR, MINOR]
 - [ ] [Clean up](#clean-up) [ALPHA, MINOR, MAJOR]
+- [ ] [Build the benchmark images](#build-the-benchmark-images) [*]
 - [ ] [Update benchmarks](#update-benchmarks)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager) [*]
 - [ ] [Set a calendar appointment](#set-a-calendar-appointment) [*]
@@ -92,8 +93,9 @@ This allows us to continue the development without adding unstable features to t
 
 ### Collect blog post input
 
-> ALPHA: skip.
-> PATCH: skip.
+> - ALPHA: skip.
+> - PATCH: skip.
+>
 > This step is only applicable for MAJOR and MINOR releases. We do not write blog posts for patch or alpha releases.
 
 The next step is to prepare a document where you can gather the team's blog post input asynchronously. Create a new document [here](https://drive.google.com/drive/folders/1DTIeswnEEq-NggJ25rm2BsDjcCQpDape?usp=sharing) titled `Zeebe & Operate X.Y.Z Release Notes`. Once done, share it with the team and remind them to add their notes for the upcoming `X.Y.Z` release in there. You will be using this document later in order to write the blog post.
@@ -104,9 +106,9 @@ As release manager, it's your job to ensure that the upcoming release passes our
 
 #### Run the CI pipeline
 
-> ALPHA: release day.
-> PATCH: release day.
-> MINOR: one week before the release, and every time anything new is backported.
+> - ALPHA: release day.
+> - PATCH: release day.
+> - MINOR: one week before the release, and every time anything new is backported.
 
 Our CI pipeline runs in an internal Jenkins, [here](https://ci.zeebe.camunda.cloud/job/camunda-cloud/job/zeebe/). The first thing you want to verify after creating the release branch is to verify that it builds and passes our CI pipeline. While it may take a little bit, eventually there will be a new Jenkins job which is building your branch, typically at the following URL: https://ci.zeebe.camunda.cloud/job/camunda-cloud/job/zeebe/job/release-X.Y.Z/. The job should already be building automatically after you pushed the branch, but if it isn't, you can always start a new build manually by clicking on `Run with parameters` and keeping the defaults.
 
@@ -116,9 +118,9 @@ Another thing to verify is that the number of tests that Jenkins reports it ran 
 
 #### Run the Testbench QA
 
-> ALPHA: release day.
-> PATCH: release day.
-> MINOR: one week before the release, and every time anything new is backported.
+> - ALPHA: release day.
+> - PATCH: release day.
+> - MINOR: one week before the release, and every time anything new is backported.
 
 We make heavy use of [Testbench](https://github.com/zeebe-io/zeebe-cluster-testbench) for our QA as well, and we want to run those tests against the release branch as well. From the Jenkins job, start a new build via `Run with parameters`, but this time check `SKIP_VERIFY` and also check `RUN_QA`. This will start a build which will skip the normal automated tests (which we ran in the previous step), and instead just stage the release artifacts and run the tests in Camunda Cloud. You can then track the tests in [Operate](https://bru-1.operate.ultrawombat.com/383e5e2d-05a9-4feb-9926-02f538aa80ea/) - filter the running instances by businessKey, with the value being the Jenkins build URL. 
 
@@ -131,9 +133,9 @@ Hints:
 
 #### Setup a long running benchmark
 
-> PATCH: skip.
-> ALPHA: Friday before the release.
-> MINOR: one week before the release date. Recreate it if anything new is backported.
+> - PATCH: skip.
+> - ALPHA: Friday before the release.
+> - MINOR: one week before the release date. Recreate it if anything new is backported.
 
 Set up a long running benchmark for the release branch. This lets us observe stability and performance changes over a longer period of time than the tests would typically show. For minor and alpha releases, we can use the medic benchmarks as baseline for comparison.
 
@@ -285,8 +287,8 @@ Before opening a PR, in case we disabled the upgrade test suite due to backwards
 
 ### Prepare the next stable branch
 
-> ALPHA: skip.
-> PATCH: skip.
+> - ALPHA: skip.
+> - PATCH: skip.
 
 If you performed a new minor or major release, you should create a new `stable/0.x` branch. This branch will be used for patch releases for that particular version. To do that, first checkout the newly created tag. For example, if you just released 0.30.0, run `git checkout 0.30.0`, and create a new stable branch based on this.
 
@@ -315,8 +317,8 @@ git push --set-upstream origin stable/0.x
 
 ### Prepare the release blog post
 
-> ALPHA: skip.
-> PATCH: skip.
+> - ALPHA: skip.
+> - PATCH: skip.
 
 From the input you collected previously, you should now create a blog post [here](https://drive.google.com/drive/folders/1fp245v_MuoLCvdoiTGQI2SpOTzgffGMd), titled `Zeebe & Operate MAJOR.MINOR Release` (assuming it doesn't already exist). You can use the previous version's blog post as a starting point, and replace its contents. You should only focus on the Zeebe content, and not the Operate one.
 
@@ -324,7 +326,7 @@ From the input you collected previously, you should now create a blog post [here
 
 ### Clean up
 
-> PATCH: skip.
+> - PATCH: skip.
 
 For ALPHA, MINOR, and MAJOR releases, one of the pre-release tasks was to create a long running benchmark. As the release is finished, we now need to clean up this benchmark. The simplest way is to delete the namespace we created previously.
 
@@ -335,16 +337,138 @@ kubectx gke_zeebe-io_europe-west1-b_zeebe-cluster
 kubectl delete namespace release-xyz
 ```
 
+### Build the benchmark images
+
+Next step is to build the worker and starter images we use for our continuous load tests. First, checkout the tag you just released, then navigate to the benchmark project folder, and from there we can build and push the images.
+
+```sh
+git checkout MAJOR.MINOR.PATCH-ALPHA
+cd benchmarks/project
+DOCKER_BUILDKIT=1 docker build -t "gcr.io/zeebe-io/starter:MAJOR.MINOR.PATCH-ALPHA" --target starter .
+docker push gcr.io/zeebe-io/starter:MAJOR.MINOR.PATCH-ALPHA
+DOCKER_BUILDKIT=1 docker build -t "gcr.io/zeebe-io/worker:MAJOR.MINOR.PATCH-ALPHA" --target worker .
+docker push gcr.io/zeebe-io/worker:MAJOR.MINOR.PATCH-ALPHA
+DOCKER_BUILDKIT=1 docker build -t "gcr.io/zeebe-io/all-in-one:MAJOR.MINOR.PATCH-ALPHA" --target all-in-one .
+docker push gcr.io/zeebe-io/all-in-one:MAJOR.MINOR.PATCH-ALPHA
+```
+
 ### Update benchmarks
 
-> TODO: expand on
-> - Patch release: update the existing minor benchmark (rolling update)
-> - Alpha release: delete the previous alpha benchmark, create a new one
-> - Minor release: delete the oldest minor benchmark, create a new one
+As part of our continuous testing efforts, we also run long running load tests for the various supported versions:
+
+- One benchmark for the latest alpha version
+- One benchmark for each supported minor version (updated to their latest patch release)
+
+Once a new version is released, we need to update all of these benchmarks depending on the release type. _Only execute the steps below for the release type that you are performing!_
+
+Long running benchmark deployments can be found in the main repository by checking out the branch `medic-cw-benchmarks`, under `benchmarks/setup`. There you will find a folder with the name of the benchmark. Each release benchmark is prefixed with `release-`, and then the version _with dashes instead of periods as separator_, e.g. `release-1-0-1` or `release-2-3-1-alpha1`. [See our documentation for more](https://github.com/camunda-cloud/zeebe/tree/develop/benchmarks/setup).
+
+As a first step, checkout this branch and navigate there. Then set the Kubernetes context to the long running cluster, where the long running load tests live.
+
+```sh
+git checkout medic-cw-benchmarks
+cd benchmarks/setup
+kubectx gke_zeebe-io_europe-west1-b_zeebe-long-running
+```
+
+#### ALPHA
+
+If performing an alpha release, the first step is to remove the load test for the previous alpha release. From the `benchmarks/setup` folder, we can use the script `./deleteBenchmark.sh` for this.
+
+```sh
+./deleteBenchmark.sh release-MAJOR-MINOR-ALPHA
+```
+
+For example, if you're releasing `1.2.0-alpha2`, then you would be deleting the previous `1.2.0-alpha1` benchmark, e.g. `./deleteBenchmark release-1-2-alpha1`.
+
+Once done, we need to create a new benchmark for your version.
+
+```sh
+./createBenchmark.sh release-MAJOR-MINOR-ALPHA
+```
+
+Then update the Zeebe, worker, and starter image tags. Navigate to your benchmark folder, and from there:
+
+- Open `zeebe-values.yaml`
+- Set `image.tag` to `MAJOR.MINOR.PATCH-ALPHA`, e.g. `1.1.2`
+- Save and exit
+- Open `worker.yaml`
+- Set `spec.template.spec.containers[0].image` to `gcr.io/zeebe-io/worker:MAJOR.MINOR.PATCH-ALPHA`
+- Save and exit
+- Open `starter.yaml`
+- Set `spec.template.spec.containers[0].image` to `gcr.io/zeebe-io/starter:MAJOR.MINOR.PATCH-ALPHA`
+- Save and exit
+
+Then start the benchmark. Verify that it's running properly by [checking the long-running Grafana](http://35.189.240.202)
+
+```sh
+make zeebe worker starter
+```
+
+#### PATCH
+
+If performing a patch release, simply update the existing benchmark for the same minor version. This means, if you are releasing 1.1.2, then you would update the existing 1.1.1 benchmark. To update a benchmark, navigate to the existing benchmark folder (in our example, you would go to `release-1-1`). From there, update the Zeebe image tag.
+
+- Open `zeebe-values.yaml`
+- Set `image.tag` to `MAJOR.MINOR.PATCH-ALPHA`, e.g. `1.1.2`
+- Save and exit
+- Open `worker.yaml`
+- Set `spec.template.spec.containers[0].image` to `gcr.io/zeebe-io/worker:MAJOR.MINOR.PATCH-ALPHA`
+- Save and exit
+- Open `starter.yaml`
+- Set `spec.template.spec.containers[0].image` to `gcr.io/zeebe-io/starter:MAJOR.MINOR.PATCH-ALPHA`
+- Save and exit
+
+Afterwards, we need to update the Helm release by running the following. Be sure the update the version in the release name, e.g. `release-1-1`.
+
+```sh
+helm upgrade release-MAJOR-MINOR zeebe/zeebe-full --reuse-values -f zeebe-values.yaml --skip-crds
+make worker starter
+```
+
+If you need to update the clients, you will also have to update the `starter.yaml` and `worker.yaml`, updating their image tags as well. Refer to the benchmarks documentation for this. But for patch releases, this shouldn't be necessary in most cases.
+
+Verify that it's running properly by [checking the long-running Grafana](http://35.189.240.202)
+
+#### MINOR
+
+If you're performing a minor release, the first step is to delete the oldest minor load test - that is, for the version which will stop being supported. From the `benchmarks/setup` folder, we can use the script `./deleteBenchmark.sh` for this.
+
+```sh
+./deleteBenchmark.sh release-MAJOR-MINOR
+```
+
+For example, with our current 3 months release cadence, if you're releasing `1.2.0`, then you would be deleting the previous `1.0.0` benchmark, e.g. `./deleteBenchmark release-1-0`.
+
+Once done, we need to create a new benchmark for your version.
+
+```sh
+./createBenchmark.sh release-MAJOR-MINOR
+```
+
+Then update the Zeebe, worker, and starter image tags. Navigate to your benchmark folder, and from there:
+
+- Open `zeebe-values.yaml`
+- Set `image.tag` to `MAJOR.MINOR.0`, e.g. `1.1.0`
+- Save and exit
+- Open `worker.yaml`
+- Set `spec.template.spec.containers[0].image` to `gcr.io/zeebe-io/worker:MAJOR.MINOR.0`
+- Save and exit
+- Open `starter.yaml`
+- Set `spec.template.spec.containers[0].image` to `gcr.io/zeebe-io/starter:MAJOR.MINOR.0`
+- Save and exit
+
+Then start the benchmark.
+
+```sh
+make zeebe worker starter
+```
+
+Verify that it's running properly by [checking the long-running Grafana](http://35.189.240.202)
 
 ### Choose the next release manager
 
-> PATCH: skip.
+> - PATCH: skip.
 
 Should be chosen by round-robin of the candidate list and announced in the slack channel or the daily.
 
@@ -357,7 +481,7 @@ Should be chosen by round-robin of the candidate list and announced in the slack
 
 ### Set a calendar appointment
 
-> PATCH: skip.
+> - PATCH: skip.
 
 Go to Outlook, and create a new calendar appointment for the next applicable release (either ALPHA or MINOR), where X.Y.Z would be the next version:
 
