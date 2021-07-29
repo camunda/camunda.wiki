@@ -20,7 +20,7 @@ Zeebe is part of the Camunda Cloud release train. This means that we do not (bar
 
 ## Overview
 
-[![Release Process](https://raw.githubusercontent.com/wiki/zeebe-io/zeebe/zeebe-release-process.png)](https://cawemo.com/share/1c115712-520f-4b9f-be10-e84ee8c56a58)
+[![Release Process](https://user-images.githubusercontent.com/43373/127461233-e43fd4f3-39cd-438f-8223-c961df354896.png)](https://cawemo.com/share/1c115712-520f-4b9f-be10-e84ee8c56a58)
 
 > NOTE: Each task is followed by a small note in brackets, e.g. `[*]` or `[MAJOR, MINOR]`. This indicates that the step is applicable either to the specific release type, e.g. `[MAJOR, MINOR]` is only for major or minor releases, or to all release types `[*]`. Additionally, at the beginning of each task subsection, there will be a small note specifying release type differences.
 
