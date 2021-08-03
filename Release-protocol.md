@@ -254,7 +254,13 @@ Hi :wave: team! There is a new Zeebe version MAJOR.MINOR.PATCH-ALPHA available t
 
 If you haven't yet, download and install the [Zeebe Changelog tool](https://github.com/zeebe-io/zeebe-changelog), `zcl`. Additionally, you'll also need a Github 'Personal Access Token' that can be generated in [your Github's settings](https://github.com/settings/tokens). The token needs to have `public_repo` scope. For completeness, we will pass the token into `zcl` as a parameter but you can set it as an environment variable `GITHUB_TOKEN`.
 
-Next, add the release labels to release's issues, specifying the previous and current release in place of `ZCL_FROM_REV` (the last minor/bug-fix version) and `ZCL_TARGET_REV` (the version that is released), respectively. `ZCL_FROM_REV` and `ZCL_TARGET_REV` should be replaced with the tag name.
+Next, add the release labels to release's issues, specifying the previous and current release in place of `ZCL_FROM_REV` and `ZCL_TARGET_REV`, respectively. `ZCL_TARGET_REV` should be replaced with the tag name for the version you are releasing, and `ZCL_FROM_REV` should be replaced as the tag name for the previous version, based on the release type:
+
+- ALPHA: the tag for the latest alpha on the current minor version. e.g. if you're releasing 1.2.0-alpha2, then `ZCL_FROM_REV=1.2.0-alpha1`. If there was no alpha version yet, then it would be the previous minor version. e.g. if you're releasing 1.2.0-alpha1, then `ZCL_FROM_REV=1.2.0`
+- PATCH: the tag for the previous patch version on the same minor branch. e.g. if you're releasing 1.2.3, then `ZCL_FROM_REV=1.2.2`.
+- MINOR: the tag for the previous minor version. e.g. if you're releasing 1.3.0, then `ZCL_FROM_REV=1.2.0`.
+
+> As there may be many patch release on a single version, it's simpler for users to take the change log as the list of changes from version X since version X-1, as otherwise they would have to figure out where the versions branched off.
 
 Run the following from zeebe repository folder:
 
