@@ -46,7 +46,7 @@ Post release tasks:
 - [ ] [Merge the release branch](#merge-the-release-branch) [MAJOR, MINOR, PATCH]
 - [ ] [Prepare the next stable branch](#prepare-the-next-stable-branch) [MAJOR, MINOR]
 - [ ] [Prepare the release blog post](#prepare-the-release-blog-post) [MAJOR, MINOR]
-- [ ] [Clean up](#clean-up) [ALPHA, MINOR, MAJOR]
+- [ ] [Clean up](#clean-up) [MAJOR, MINOR, ALPHA]
 - [ ] [Build the benchmark images](#build-the-benchmark-images) [*]
 - [ ] [Update benchmarks](#update-benchmarks)
 - [ ] [Choose the next release manager](#choose-the-next-release-manager) [*]
