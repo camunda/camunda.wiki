@@ -40,8 +40,8 @@ Release tasks:
 
 Post release tasks:
 
-- [ ] [Notify the other teams](#notify-the-other-teams) [*]
 - [ ] [Generate the changelog](#generate-the-changelog) [*]
+- [ ] [Notify the other teams](#notify-the-other-teams) [*]
 - [ ] [Update the getting started guide](#update-the-getting-started-guide) [MAJOR, MINOR, PATCH]
 - [ ] [Merge the release branch](#merge-the-release-branch) [MAJOR, MINOR, PATCH]
 - [ ] [Prepare the next stable branch](#prepare-the-next-stable-branch) [MAJOR, MINOR]
@@ -60,7 +60,7 @@ Post release tasks:
 ### Create release branch
 
 > - PATCH: on the day of the release.
-> - ALPHA: on the day of the release.
+> - ALPHA: Friday before the release.
 > - MINOR: a week before the release.
 
 The first step is to freeze the code that will be used to build the release. In order to do so, first check out the branch against which we will base the new release branch. In the case of an ALPHA or MINOR release, this will be `develop`. In the case of a PATCH release, this will be `stable/MAJOR.MINOR`, where `MAJOR.MINOR` is the version we want to build a patch release for. 
@@ -127,6 +127,7 @@ We make heavy use of [Testbench](https://github.com/zeebe-io/zeebe-cluster-testb
 You will find the final test results [here](https://docs.google.com/spreadsheets/d/1ruQ1zmOj_Wed-WqDOU69wF79hsBHce5CvUAF5UEbC20/edit#gid=0), again tagged with the same business key. Make sure that the tests all pass! If some of them are failing, verify with your tech lead whether or not these are blockers for the release.
 
 Hints:
+- The QA run will use the Zeebe image built by Jenkins from your branch. However, it needs to know the equivalent Operate, Tasklist, Elasticsearch, etc., versions to use in conjunction when spinning up a new cluster in the cloud. To solve this, we specify a _template_ generation which has all these things.
 - The template generation is used to set the version of Operate/Elasticsearch for the QA run. This must be a generation which already exists in Cloud on Int stage. It should also fit to the version you release (so if the next release is 0.24.2 the template generation probably is 0.24.1). You can check which generations exist in the Int stage using the cloud console (check under 'Generations' in the Document of Truth).
 - Jenkins will be notified of the result of the tests. If any test fails, the Jenkins build fails and test reports are available in the Google Sheet and a message is posted to Slack. Both Slack and Google Sheet contain a link to the build that started the QA run.
 - If the build gets stuck, have a look at Operate to see whether any incidents were raised. This is the one missing loophole, because Jenkins has no way of knowing when incidents were created
@@ -154,7 +155,7 @@ This script does the following:
 
 ```sh
 kubectx gke_zeebe-io_europe-west1-b_zeebe-cluster
-./createBenchmark.sh release-MAJORMINORPATCH-ALPHA
+./createBenchmark.sh release-MAJOR-MINOR-PATCH-ALPHA
 ```
 
 The whole thing should take a few minutes to start. Verify that it is started by checking the [Grafana instance](http://34.77.165.228) for your namespace.
@@ -238,18 +239,6 @@ Once the pipeline was successfully finished, the Docker artifacts will already b
 
 > The following tasks should be executed only once the (pre-)release tasks have all been successfully executed, and should be executed on the same day as the release.
 
-### Notify the other teams
-
-There's a few teams at Camunda that need to be made aware when there is a new Zeebe version. You should notify them via Slack:
-
-- [Operate & Tasklist](https://camunda.slack.com/archives/C9B5270DA)
-- [Shared Services](https://camunda.slack.com/archives/CRQAL5A1M)
-- [Optimize](https://camunda.slack.com/archives/C55U06YRG)
-
-```
-Hi :wave: team! There is a new Zeebe version MAJOR.MINOR.PATCH-ALPHA available that you can test against.
-```
-
 ### Generate the changelog
 
 If you haven't yet, download and install the [Zeebe Changelog tool](https://github.com/zeebe-io/zeebe-changelog), `zcl`. Additionally, you'll also need a Github 'Personal Access Token' that can be generated in [your Github's settings](https://github.com/settings/tokens). The token needs to have `public_repo` scope. For completeness, we will pass the token into `zcl` as a parameter but you can set it as an environment variable `GITHUB_TOKEN`.
@@ -275,7 +264,20 @@ After that, generate the change log entries for the release:
 ```sh
 zcl generate --token=GITHUB_TOKEN --label='Release: ZCL_TARGET_REV' --org camunda-cloud --repo zeebe
 ```
-This command will print markdown code to the console. You will need to manually insert this output into the release **draft**. See: https://github.com/zeebe-io/zeebe/releases
+This command will print markdown code to the console. You will need to manually insert this output into the release **draft**. See: https://github.com/camunda-cloud/zeebe/releases
+
+### Notify the other teams
+
+There's a few teams at Camunda that need to be made aware when there is a new Zeebe version. You should notify them via Slack:
+
+- [Zeebe](https://camunda.slack.com/archives/CSQ2E3BT4)
+- [Operate & Tasklist](https://camunda.slack.com/archives/C9B5270DA)
+- [Shared Services](https://camunda.slack.com/archives/CRQAL5A1M)
+- [Optimize](https://camunda.slack.com/archives/C55U06YRG)
+
+```
+Hi :wave: team! There is a new Zeebe version MAJOR.MINOR.PATCH-ALPHA available that you can test against.
+```
 
 ### Update the getting started guide
 
@@ -394,7 +396,7 @@ For example, if you're releasing `1.2.0-alpha2`, then you would be deleting the 
 Once done, we need to create a new benchmark for your version.
 
 ```sh
-./createBenchmark.sh release-MAJOR-MINOR-ALPHA
+./newBenchmark.sh release-MAJOR-MINOR-ALPHA
 ```
 
 Then update the Zeebe, worker, and starter image tags. Navigate to your benchmark folder, and from there:
@@ -453,7 +455,7 @@ For example, with our current 3 months release cadence, if you're releasing `1.2
 Once done, we need to create a new benchmark for your version.
 
 ```sh
-./createBenchmark.sh release-MAJOR-MINOR
+./newBenchmark.sh release-MAJOR-MINOR
 ```
 
 Then update the Zeebe, worker, and starter image tags. Navigate to your benchmark folder, and from there:
