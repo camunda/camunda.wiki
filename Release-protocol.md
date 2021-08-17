@@ -154,7 +154,7 @@ This script does the following:
 
 ```sh
 kubectx gke_zeebe-io_europe-west1-b_zeebe-cluster
-./createBenchmark.sh release-xyz
+./createBenchmark.sh release-MAJORMINORPATCH-ALPHA
 ```
 
 The whole thing should take a few minutes to start. Verify that it is started by checking the [Grafana instance](http://34.77.165.228) for your namespace.
