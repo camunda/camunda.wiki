@@ -1,3 +1,4 @@
+# DEPRECATED: see https://github.com/camunda-cloud/zeebe/wiki/Release-protocol instead
 
 ***
 
