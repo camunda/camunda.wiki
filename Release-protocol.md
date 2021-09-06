@@ -436,7 +436,7 @@ If performing a patch release, simply update the existing benchmark for the same
 Afterwards, we need to update the Helm release by running the following. Be sure the update the version in the release name, e.g. `release-1-1`.
 
 ```sh
-helm upgrade release-MAJOR-MINOR zeebe/zeebe-full --reuse-values -f zeebe-values.yaml --skip-crds
+helm upgrade release-MAJOR-MINOR camundacloud/zeebe-cluster-helm --reuse-values -f zeebe-values.yaml --skip-crds
 make worker starter
 ```
 
