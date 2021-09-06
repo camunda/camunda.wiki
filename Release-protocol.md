@@ -48,10 +48,10 @@ Post release tasks:
 - [ ] [Prepare the release blog post](#prepare-the-release-blog-post) [MAJOR, MINOR]
 - [ ] [Clean up](#clean-up) [MAJOR, MINOR, ALPHA]
 - [ ] [Build the benchmark images](#build-the-benchmark-images) [*]
-- [ ] [Update benchmarks](#update-benchmarks)
-- [ ] [Choose the next release manager](#choose-the-next-release-manager) [*]
-- [ ] [Set a calendar appointment](#set-a-calendar-appointment) [*]
-- [ ] [Celebrate the release](#celebrate-the-release) [*]
+- [ ] [Update benchmarks](#update-benchmarks) [*]
+- [ ] [Choose the next release manager](#choose-the-next-release-manager) [MAJOR, MINOR, ALPHA]
+- [ ] [Set a calendar appointment](#set-a-calendar-appointment) [MAJOR, MINOR, ALPHA]
+- [ ] [Celebrate the release](#celebrate-the-release) [MAJOR, MINOR, ALPHA]
 
 ## Pre-release tasks
 
