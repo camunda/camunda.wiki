@@ -189,6 +189,8 @@ IS_LATEST: false
 
 > NOTE: here the development version is MAJOR.MINOR.PATCH+1-SNAPSHOT. So if you have your release version is `1.2.1`, then the next development version will be `1.2.2-SNAPSHOT`.
 
+> NOTE: if you are release a patch release for the latest minor release, then `IS_LATEST` should be set to `true`.
+
 ```
 RELEASE_VERSION: MAJOR.MINOR.PATCH
 DEVELOPMENT_VERSION: MAJOR.MINOR.PATCH+1-SNAPSHOT
