@@ -538,8 +538,8 @@ In order to avoid forgetting about the release or the code freeze, you should al
 
 Go to Outlook, and create a new calendar appointment for the next applicable release (either ALPHA or MINOR), based on the release type:
 
-- `ALPHA`: if this is an alpha release, schedule the code freeze for the Friday before the release day.
-- `MINOR`: if this is a minor release, schedule the code freeze for the Monday on the week before the release day.
+- `ALPHA`: if the next release is an alpha release, schedule the code freeze for the Friday before the release day.
+- `MINOR`: if the next release is a minor release, schedule the code freeze for the Monday on the week before the release day.
 
 ### Celebrate the release
 
