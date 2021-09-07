@@ -356,14 +356,16 @@ kubectl delete namespace release-xyz
 Next step is to build the worker and starter images we use for our continuous load tests. First, checkout the tag you just released, then navigate to the benchmark project folder, and from there we can build and push the images.
 
 ```sh
-git checkout MAJOR.MINOR.PATCH-ALPHA
+export ZEEBE_VERSION=MAJOR.MINOR.PATCH-ALPHA
+export DOCKER_BUILDKIT=1
+git checkout $ZEEBE_VERSION
 cd benchmarks/project
-DOCKER_BUILDKIT=1 docker build -t "gcr.io/zeebe-io/starter:MAJOR.MINOR.PATCH-ALPHA" --target starter .
-docker push gcr.io/zeebe-io/starter:MAJOR.MINOR.PATCH-ALPHA
-DOCKER_BUILDKIT=1 docker build -t "gcr.io/zeebe-io/worker:MAJOR.MINOR.PATCH-ALPHA" --target worker .
-docker push gcr.io/zeebe-io/worker:MAJOR.MINOR.PATCH-ALPHA
-DOCKER_BUILDKIT=1 docker build -t "gcr.io/zeebe-io/all-in-one:MAJOR.MINOR.PATCH-ALPHA" --target all-in-one .
-docker push gcr.io/zeebe-io/all-in-one:MAJOR.MINOR.PATCH-ALPHA
+docker build -t "gcr.io/zeebe-io/starter:$ZEEBE_VERSION" --target starter .
+docker push "gcr.io/zeebe-io/starter:$ZEEBE_VERSION"
+docker build -t "gcr.io/zeebe-io/worker:$ZEEBE_VERSION" --target worker .
+docker push "gcr.io/zeebe-io/worker:$ZEEBE_VERSION"
+docker build -t "gcr.io/zeebe-io/all-in-one:$ZEEBE_VERSION" --target all-in-one .
+docker push "gcr.io/zeebe-io/all-in-one:$ZEEBE_VERSION"
 ```
 
 ### Update benchmarks
@@ -516,6 +518,18 @@ Make sure to invite the next release manager as required, and the following as o
 - zeebe@camunda.com
 - operate@camunda.com
 - sre@camunda.com
+
+### Schedule the code freeze
+
+> - PATCH: skip.
+> - MAJOR: skip.
+
+In order to avoid forgetting about the release or the code freeze, you should also schedule a calendar appointment for the code freeze. This will also ensure the release manager can start their pre-release tasks on time.
+
+Go to Outlook, and create a new calendar appointment for the next applicable release (either ALPHA or MINOR), based on the release type:
+
+- `ALPHA`: if this is an alpha release, schedule the code freeze for the Friday before the release day.
+- `MINOR`: if this is a minor release, schedule the code freeze for the Monday on the week before the release day.
 
 ### Celebrate the release
 
