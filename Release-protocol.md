@@ -482,6 +482,16 @@ make zeebe worker starter
 
 Verify that it's running properly by [checking the long-running Grafana](http://35.189.240.202)
 
+#### Commit the benchmark files
+
+At the end, when the benchmark is running correctly, remember to commit the benchmark setup files.
+
+```sh
+git add release-MAJOR-MINOR-ALPHA
+git commit -m"test(benchmark): setup MAJOR.MINOR.PATCH.ALPHA benchmark"
+git push
+```
+
 ### Choose the next release manager
 
 > - PATCH: skip.
