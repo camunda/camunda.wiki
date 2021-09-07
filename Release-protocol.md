@@ -245,6 +245,14 @@ Once the pipeline was successfully finished, the Docker artifacts will already b
 
 If you haven't yet, download and install the [Zeebe Changelog tool](https://github.com/zeebe-io/zeebe-changelog), `zcl`. Additionally, you'll also need a Github 'Personal Access Token' that can be generated in [your Github's settings](https://github.com/settings/tokens). The token needs to have `public_repo` scope. For completeness, we will pass the token into `zcl` as a parameter but you can set it as an environment variable `GITHUB_TOKEN`.
 
+Before continuing, make sure to fetch the latest changes from the repository, as otherwise you may not get the right change log.
+
+```sh
+git fetch --all --tags
+git checkout release-MAJOR.MINOR.PATCH-ALPHA
+git rebase
+```
+
 Next, add the release labels to release's issues, specifying the previous and current release in place of `ZCL_FROM_REV` and `ZCL_TARGET_REV`, respectively. `ZCL_TARGET_REV` should be replaced with the tag name for the version you are releasing, and `ZCL_FROM_REV` should be replaced as the tag name for the previous version, based on the release type:
 
 - ALPHA: the tag for the latest alpha on the current minor version. e.g. if you're releasing 1.2.0-alpha2, then `ZCL_FROM_REV=1.2.0-alpha1`. If there was no alpha version yet, then it would be the previous minor version. e.g. if you're releasing 1.2.0-alpha1, then `ZCL_FROM_REV=1.1.0`
