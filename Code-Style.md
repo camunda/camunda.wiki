@@ -2,6 +2,10 @@ The Zeebe code style is a fork of the [Google Java Style](https://google.github.
 
 ## Zeebe Java Code Style
 
+### Logging
+
+Refer to https://github.com/camunda-cloud/zeebe/wiki/Logging for logging guidelines.
+
 ### Source File Structure
 
 #### Ordering of Class Content
