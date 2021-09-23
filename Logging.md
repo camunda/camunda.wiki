@@ -1,6 +1,10 @@
 # Logging
 
-Zeebe uses SLF4J everywhere for logging, with the gateway and the broker using Log4J2 as the default implementation.
+Zeebe uses SLF4J everywhere for logging, with the gateway and the broker using Log4J2 as the default implementation. It's recommended you at least familiarize yourself with SLF4J by reading the [getting started](http://www.slf4j.org/manual.html) and the [FAQ](http://www.slf4j.org/faq.html).
+
+## Formatting
+
+When logging something, use the built-in formatting provided by SLF4J (as opposed to, for example, `String.format`). Not only is this less verbose, but it avoids performing unnecessary string interpolation when logging at a lower level than configured.
 
 ## Levels
 
