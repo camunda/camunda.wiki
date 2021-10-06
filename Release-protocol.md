@@ -45,7 +45,6 @@ Post release tasks:
 - [ ] [Update the getting started guide](#update-the-getting-started-guide) [MAJOR, MINOR, PATCH]
 - [ ] [Merge the release branch](#merge-the-release-branch) [MAJOR, MINOR, PATCH]
 - [ ] [Prepare the next stable branch](#prepare-the-next-stable-branch) [MAJOR, MINOR]
-- [ ] [Prepare the release blog post](#prepare-the-release-blog-post) [MAJOR, MINOR]
 - [ ] [Clean up](#clean-up) [MAJOR, MINOR, ALPHA]
 - [ ] [Build the benchmark images](#build-the-benchmark-images) [*]
 - [ ] [Update benchmarks](#update-benchmarks) [*]
@@ -336,15 +335,6 @@ Then push the branch to upstream.
 ```shell
 git push --set-upstream origin stable/0.x
 ```
-
-### Prepare the release blog post
-
-> - ALPHA: skip.
-> - PATCH: skip.
-
-From the input you collected previously, you should now create a blog post [here](https://drive.google.com/drive/folders/1fp245v_MuoLCvdoiTGQI2SpOTzgffGMd), titled `Zeebe & Operate MAJOR.MINOR Release` (assuming it doesn't already exist). You can use the previous version's blog post as a starting point, and replace its contents. You should only focus on the Zeebe content, and not the Operate one.
-
-> NOTE: the blog post is published once both teams have written their sides; as such, there's nothing else for you to do here. Once Operate has finished with it, Marketing will proof-read and publish it.
 
 ### Clean up
 
