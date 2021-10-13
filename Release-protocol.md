@@ -363,8 +363,6 @@ docker build -t "gcr.io/zeebe-io/starter:$ZEEBE_VERSION" --target starter .
 docker push "gcr.io/zeebe-io/starter:$ZEEBE_VERSION"
 docker build -t "gcr.io/zeebe-io/worker:$ZEEBE_VERSION" --target worker .
 docker push "gcr.io/zeebe-io/worker:$ZEEBE_VERSION"
-docker build -t "gcr.io/zeebe-io/all-in-one:$ZEEBE_VERSION" --target all-in-one .
-docker push "gcr.io/zeebe-io/all-in-one:$ZEEBE_VERSION"
 ```
 
 ### Update benchmarks
