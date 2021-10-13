@@ -291,6 +291,7 @@ Hi :wave: team! There is a new Zeebe version MAJOR.MINOR.PATCH-ALPHA available t
 ### Update the getting started guide
 
 > - ALPHA: skip.
+> - PATCH: only if this is the latest version.
 
 Update the [getting started guide](https://github.com/camunda-cloud/camunda-cloud-get-started). At the very least, this means updating the default Zeebe version in POM files and any Docker (or docker-compose) files accordingly. Additionally, for minor and major releases, you may have to update the code such that it builds and all the examples work successfully. Finally, make sure that the examples do not use deprecated code as well.
 
