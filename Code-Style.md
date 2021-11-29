@@ -89,18 +89,16 @@ Favor functional-style in the engine.
 To support this, we implemented our own `Either` type.
 If we need more we can always enhance it, or switch to a library.
 
-# Integration with IntelliJ
+## Integration with IntelliJ
 
-You can find an IntelliJ code style scheme in our [here](https://github.com/zeebe-io/zeebe/blob/develop/build-tools/src/main/resources/intellij/ZeebeStyle.xml). Follow [these instructions](https://www.jetbrains.com/help/idea/copying-code-style-settings.html#c369696a) on how to import code style settings. Then when hacking on Zeebe make sure to use the `ZeebeStyle` scheme.
-
-## Rearranging code and optimizing imports
-
-As formatting in IntelliJ does not automatically rearrange code or optimize imports, there are two options: use the format dialog (`Ctrl+Alt+Shift+L` on Linux) and check `Rearrange Code` and/or `Optimize Imports`. 
-
-Alternatively, you can use the [save-actions](https://plugins.jetbrains.com/plugin/7642-save-actions) plugin, which can be configured to reformat and rearrange code, as well as optimize imports on every save.
-This tool also allows to automatically apply several of the code style rules:
-- Add final modifier to field
-- Add final modifier to local variable or parameter
-- Add this to field access
-- Add this to method access
-- Remove unnecessary this to field and method
+For IntelliJ-IDEA users, [some configurations](https://github.com/camunda-cloud/zeebe/tree/develop/.idea)
+are tracked in version control to assist in applying a consistent code style:
+- the code style scheme is 
+  [pre-configured](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/codeStyles/Project.xml) 
+  and [enabled](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/codeStyles/codeStyleConfig.xml)
+- [the google-java-format plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format/)
+  is [pre-configured](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/google-java-format.xml) and
+  [required](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/externalDependencies.xml)
+- [the save-actions plugin](https://plugins.jetbrains.com/plugin/7642-save-actions/) is 
+  [pre-configured](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/saveactions_settings.xml) and
+  [required](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/externalDependencies.xml)
