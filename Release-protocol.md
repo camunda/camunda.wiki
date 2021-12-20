@@ -27,6 +27,7 @@ Zeebe is part of the Camunda Cloud release train. This means that we do not (bar
 Pre-release tasks:
 
 - [ ] [Create release branch](#create-release-branch) [*]
+- [ ] [Create backport label for frozen code](#create-backport-label-for-frozen-code) [MAJOR, MINOR]
 - [ ] [Collect blog post input](#collect-blog-post-input) [MAJOR, MINOR]
 - [ ] [Perform quality assurance](#perform-quality-assurance) [*]
   - [ ] [Run the CI pipeline](#run-the-ci-pipeline) [*]
@@ -89,6 +90,16 @@ git push -u origin release-MAJOR.MINOR.PATCH
 </details>
 
 This allows us to continue the development without adding unstable features to the release. While the code is frozen, it's still possible to back port and/or cherry-pick bug fixes into the release branch. For everything else (e.g. refactoring, clean up, features), the rule of thumb is not to do it, but it can be decided on a case-by-case basis with the tech lead.
+
+### Create backport label for frozen code
+
+> This is only required for MAJOR and MINOR releases. Please skip this task for PATCH and ALPHA releases.
+
+Please create add a new `backport <release_branch_name>` label to our [Backport Labels](https://github.com/camunda-cloud/zeebe/labels?q=backport).
+
+Once created, please announce it in Slack:
+
+> You can now backport bugfixes (and flaky test fixes) to the frozen release, by labelling your pull request with `backport <release_branch_name>`.
 
 ### Collect blog post input
 
