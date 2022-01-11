@@ -1,6 +1,6 @@
 # Release protocol
 
-## This page is deprecated. Please refer to [zeebe-releaser](https://github.com/zeebe-io/zeebe-releaser) from now on.
+## :warning: This page is deprecated. Please refer to [zeebe-releaser](https://github.com/zeebe-io/zeebe-releaser) from now on.
 
 This page describes how to perform a release of Zeebe from start to finish, including pre- and post- release tasks. Should you have any questions about the process, ask the Zeebe tech lead and/or engineering manager.
 
