@@ -1,5 +1,7 @@
 # Release protocol
 
+## This page is deprecated. Please refer to [zeebe-releaser](https://github.com/zeebe-io/zeebe-releaser) from now on.
+
 This page describes how to perform a release of Zeebe from start to finish, including pre- and post- release tasks. Should you have any questions about the process, ask the Zeebe tech lead and/or engineering manager.
 
 > Release types are based on the semantic version increment: 1.0.1 to 1.0.2 is called a patch release, whereas 1.0.0 to 1.1.0 is a minor release. Certain tasks will only apply to certain release types: for example, blog posts are only required for major and minor releases, or long-running benchmarks are _not_ required for patch releases. Make sure to read carefully each section to know if a step is required for the version you are trying to release.
