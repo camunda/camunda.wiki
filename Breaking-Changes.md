@@ -7,11 +7,11 @@ Currently, there are four modules that comprise our public API in Java: `zeebe-c
 [
   {
     "extension": "revapi.differences",
+    "id": "differences",
     "configuration": {
-      "justification": "We added a new value, DEAD, which changed the ordinals; however, SBE enums do not/should not rely on ordinals, but rather on the defined value.",
-      "ignore": true,
       "differences": [
         {
+          "justification": "We added a new value, DEAD, which changed the ordinals; however, SBE enums do not/should not rely on ordinals, but rather on the defined value.",
           "code": "java.field.enumConstantOrderChanged",
           "classQualifiedName": "io.camunda.zeebe.protocol.record.PartitionHealthStatus",
           "fieldName": "NULL_VAL",
