@@ -128,5 +128,5 @@ A reviewer should check if the changes contain [breaking changes](https://github
 If there are breaking changes the changes should be changed, or a discussion should occur on whether these are acceptable.
 
 ## Should the changes be backported?
-We support 3 minor versions of Zeebe. If the changes fix a bug they may need to be backported to the previous releases.
+We support 2 minor versions of Zeebe. If the changes fix a bug they may need to be backported to the previous releases.
 A reviewer should remind the contributor to do this when applicable.
