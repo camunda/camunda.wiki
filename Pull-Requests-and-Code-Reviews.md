@@ -96,7 +96,7 @@ Changes can be postponed to another small pull request.
 > "Not perfect, but good enough" - Michael Lynch
 
 ## Are the changes tested properly?
-Make sure the changes covered by unit/integration tests that verify all the acceptance criteria of the issue. But don't 
+Make sure the changes are covered by unit/integration tests that verify all the acceptance criteria of the issue. But don't 
 just check if there are tests. Also verify that they are sensible tests. Are they testing the correct things? Are the tests
 maintainable? Do you see anything that could result in flakiness?
 
@@ -109,7 +109,7 @@ automate these rules where we can, but this is not always possible. A reviewer s
 it in reviews when contributors are not following it correctly.
 If a style argument is not yet covered pick a solution and raise the topic in the next team meeting.
 
-## Are the changed documented properly?
+## Are the changes documented properly?
 It's important we provide good documentation to the user. Reviewers should consider this during a review. Are there any
 changes in user facing interfaces, or does the way a user interacts with the system change, then these changes should be
 documented in [the official documentation](https://github.com/camunda-cloud/camunda-cloud-documentation).
