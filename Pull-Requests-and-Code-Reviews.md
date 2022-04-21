@@ -125,8 +125,8 @@ to the contributor if the logging is lacking, or if there is excessive logging b
 
 ## Are the changes backwards compatible?
 A reviewer should check if the changes contain [breaking changes](https://github.com/camunda/zeebe/wiki/Breaking-Changes).
-If there are breaking changes the changes should be changes, or a discussion should occur on whether these are acceptable.
+If there are breaking changes the changes should be changed, or a discussion should occur on whether these are acceptable.
 
 ## Should the changes be backported?
-We support 2 minor versions of Zeebe. If the changes fix a bug they may need to be backported to the previous releases.
+We support 3 minor versions of Zeebe. If the changes fix a bug they may need to be backported to the previous releases.
 A reviewer should remind the contributor to do this when applicable.
