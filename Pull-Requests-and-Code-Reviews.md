@@ -53,34 +53,80 @@ Try to split commits to help find functional changes:
 - `refactor(x): rename foo to baz`
 - `fix(x): make baz do y`
 
-# Code reviews
-Critical reviews are necessary to end up with a high quality product, but they can be a medium for volatile debates, lead to frustration or even have negative emotional effects on everyone involved.
+# Code review guidelines
+Code reviews are necessary to end up with a high quality product, but they can be a medium for volatile debates, lead to frustration or even have negative emotional effects on everyone involved.
 We want to make code reviews a positive experience.
 
 > "Code reviews are an opportunity to share knowledge and make informed engineering decisions.
 > [..]
 > a good code reviewer not only finds bugs but provides conscientious feedback to help their teammates improve." - Michael Lynch
 
-Please consider the following, when reviewing someones changes.
+Please keep these guidelines in mind, when reviewing someone's changes.
 
 ## Minimize lag
-Please try to minimize the time between rounds of review.
+Please aim to perform a code review within one working day and try to minimize the time between rounds of review.
 The longer you wait to respond to comments, the more time others have to spend to get back into the topic.
 
-## Settle style arguments with a style guide
-We try to settle style arguments as a team. These are generally discussed during a team meeting.
-You can find our style choices in our [Code-Style](https://github.com/camunda-cloud/zeebe/wiki/Code-Style) guide.
-We try to automate these rules if we can. 
-If your style argument is not yet covered, just pick one option now and raise the topic at the next team meeting.
+## Does the design fit the application?
+Ask yourself if the changes fit in the design of the application. Do the changes belong in the application? Are they 
+integrating well with the existing code?
 
-## Tie notes to principles, not opinions
+## Does it do what's intended?
+We expect contributors to test their changes to verify it is working correctly. A reviewer should still think about any
+edge-cases. The contributor might've missed them and by staying aware during reviews we can prevent obvious bugs before 
+they are merged.
+
+## Are the changes too complex?
+A reviewer is a great judge for the complexity of code changes. The contributor might've been working on it for a while 
+and knows exactly how the code works. This makes it harder to notice where the code might be too difficult for readers.  
+A reviewer should be able to quickly understand the changes.
+
+Naming is a part of this complexity. Did the contributor use sensible names that are descriptive enough without being 
+confusing. Feel free to ask for name changes even if you don't know an alternative yourself.
+
+### Tie notes to principles, not opinions
 Explain both your suggested change and the reason for the change.
 In the best case, the reason should be based on principles (e.g. Don’t Repeat Yourself, Single Responsibility Principle).
 Try to stay objective to have a constructive discussion.
 
-## Aim to bring the code up a letter grade or two
+### Aim to bring the code up a letter grade or two
 Rather than overwhelming the author with too many comments, focus on scoping the change set into a smaller pull request.
 Changes can be postponed to another small pull request.
 
 > "Not perfect, but good enough" - Michael Lynch
-    
+
+## Are the changes tested properly?
+Make sure the changes covered by unit/integration tests that verify all the acceptance criteria of the issue. But don't 
+just check if there are tests. Also verify that they are sensible tests. Are they testing the correct things? Are the tests
+maintainable? Do you see anything that could result in flakiness?
+
+Testing is not limited to just unit and integration tests. For some changes it might be preferred to do a QA run, or start
+a benchmark. This is something that needs to be judged based upon the changes. Don't be afraid to ask the contributor for these things.
+
+## Do the changes follow our style-guide?
+Our style choices can be found in our [Code-Style](https://github.com/camunda/zeebe/wiki/Code-Style) guide. We try to
+automate these rules where we can, but this is not always possible. A reviewer should be aware of this guide and reference
+it in reviews when contributors are not following it correctly.
+If a style argument is not yet covered pick a solution and raise the topic in the next team meeting.
+
+## Are the changed documented properly?
+It's important we provide good documentation to the user. Reviewers should consider this during a review. Are there any
+changes in user facing interfaces, or does the way a user interacts with the system change, then these changes should be
+documented in [the official documentation](https://github.com/camunda-cloud/camunda-cloud-documentation).
+
+When a new feature is added we should make sure it is documented in the [release announcement](https://drive.google.com/drive/u/0/folders/1DTIeswnEEq-NggJ25rm2BsDjcCQpDape).
+
+Finally, if there are changes in the way we validate BPMN / DMN the Camunda modeling team should be informed to adjust the linting rules.
+
+## Do we log the correct things?
+To help our users and ourselves in case of bugs we have to make sure we have proper logging. A reviewer should mention it
+to the contributor if the logging is lacking, or if there is excessive logging being done. Please have a look at our 
+[logging guidelines](https://github.com/camunda/zeebe/wiki/Logging) for more information on logging.
+
+## Are the changes backwards compatible?
+A reviewer should check if the changes contain [breaking changes](https://github.com/camunda/zeebe/wiki/Breaking-Changes).
+If there are breaking changes the changes should be changes, or a discussion should occur on whether these are acceptable.
+
+## Should the changes be backported?
+We support 3 minor versions of Zeebe. If the changes fix a bug they may need to be backported to the previous releases.
+A reviewer should remind the contributor to do this when applicable.
