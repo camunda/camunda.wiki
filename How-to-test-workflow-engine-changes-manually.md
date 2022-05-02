@@ -25,5 +25,7 @@ docker build --build-arg DISTBALL=dist/target/camunda-zeebe*.tar.gz -t camunda/z
 ```
 docker-compose -f docker-compose-core.yaml up -d
 ```
-* Open the Operate  Web-App http://localhost:8081/
+* Open the Operate Web-App http://localhost:8081/
+  * Login with `demo/demo`
+* Open the Tasklist Web-App http://localhost:8082
   * Login with `demo/demo`
