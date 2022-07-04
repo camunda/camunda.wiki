@@ -29,3 +29,16 @@ docker-compose -f docker-compose-core.yaml up -d
   * Login with `demo/demo`
 * Open the Tasklist Web-App http://localhost:8082
   * Login with `demo/demo`
+
+# Troubleshooting
+
+## Incompatible version between Zeebe and Operate/Tasklist
+
+It can happen that the default version of Operate/Tasklist is incompatible with your local build Zeebe version.
+
+__How to detect?__ Check the Operate/Tasklist logs (e.g. `docker logs operate`), for `Import is not possible for Zeebe version`
+> 2022-07-04 14:58:34.496 ERROR 7 --- [import_2] i.c.o.z.ImportJob : Import is not possible for Zeebe version: 8.1
+
+__How to solve?__ Look for a newer [Operate release](https://github.com/camunda/operate/tags)/[Tasklist release](https://github.com/camunda/tasklist/tags); or switch to their `SNAPSHOT` docker images:
+- `camunda/operate:SNAPSHOT`
+- `camunda/tasklist:SNAPSHOT`
