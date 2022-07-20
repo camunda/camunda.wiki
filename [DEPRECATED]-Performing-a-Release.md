@@ -1,4 +1,4 @@
-# DEPRECATED: see https://github.com/camunda-cloud/zeebe/wiki/Release-protocol instead
+# DEPRECATED: see https://github.com/zeebe-io/zeebe-releaser instead
 
 # Release Procedure
 [![Release Process](https://raw.githubusercontent.com/wiki/zeebe-io/zeebe/zeebe-release-process.png)](https://cawemo.com/share/1c115712-520f-4b9f-be10-e84ee8c56a58)
