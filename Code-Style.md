@@ -28,6 +28,8 @@ Note that while we don't enforce an ordering for instance methods, it's recommen
 
 ### Programming Practices
 
+Note that Atomix is a hard fork and the style guide is not applied comprehensively to the Atomix modules. We try to improve the situation step-by-step.
+
 #### Favor final modifier
 
 To be consistent and to make it easy, we decided to mark everything as final, if possible.
@@ -77,17 +79,24 @@ See: https://martinfowler.com/bliki/GivenWhenThen.html
 Carefully consider assertion failure messages when writing tests.
 AssertJ supports adding custom failure messages to assertion statements to help with this.
 
-#### Module-specific
+#### Favor functional-style [engine-speficic]
 
-##### Atomix-style
+We favor a functional programming style in the engine. To support this, we implemented our own `Either` type. 
+If we need more operators for the type, we can always enhance it or switch to a library.
 
-Since Atomix is a hard fork, the style guide is not applied comprehensively. We try to improve the situation step-by-step.
+#### Favor text blocks [engine-speficic]
 
-##### Engine
+We favor Java's [text blocks](https://docs.oracle.com/en/java/javase/15/text-blocks/index.html) over string concatenations for multi-line strings or strings that are longer than our usual column length. For example, JSON representations or error/rejection messages. 
 
-Favor functional-style in the engine.
-To support this, we implemented our own `Either` type.
-If we need more we can always enhance it, or switch to a library.
+A new line in the text block results in a string with a new line. The new line can be suppressed by adding a trailing `\` at the end of the line. 
+
+```
+final String message = 
+    """
+    First line \
+    continue on the same line.
+    Second line."""
+```
 
 ## Integration with IntelliJ
 
