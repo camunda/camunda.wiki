@@ -1,8 +1,10 @@
 If you implement an enhancement for the workflow engine or fix a bug then it is recommended to test the changes manually. 
 
-This guide shows you how to test the changes locally using Operate. 
+This guide shows you how to build the Zeebe distribution and how to test the changes locally by using either Operate/Tasklist or Zeebe-Play. 
 
-# Step-By-Step Guide 
+# Step-by-step guide
+
+## Build Zeebe
 
 * Build Zeebe 
   * Run the following Maven command in the project root directory 
@@ -15,6 +17,8 @@ mvn clean install -DskipTests -DskipChecks
 ```
 docker build --build-arg DISTBALL=dist/target/camunda-zeebe*.tar.gz -t camunda/zeebe:8.1.0-issue-9185 --target app .
 ```
+
+## Test with the Camuda Platform
 * Check out the [camunda-platform](https://github.com/camunda/camunda-platform) project
 * Change the version of the Zeebe image to the custom image tag that was used for the Docker image
   * `CAMUNDA_PLATFORM_VERSION` - set the environment variable if a different version is required (e.g. `8.1.0-issue-9185`)
@@ -28,6 +32,27 @@ docker-compose -f docker-compose-core.yaml up -d
   * Login with `demo/demo`
 * Open the Tasklist Web-App http://localhost:8082
   * Login with `demo/demo`
+
+## Test with Zeebe-Play
+:warning: Note that [Zeebe-Play](https://github.com/camunda-community-hub/zeebe-play) is a community project and not offically support by Camunda. However, it can be very useful for manually testing.
+
+* Extract the Zeebe distribution form  `zeebe/dist/target/` (e.g. `camunda-zeebe-8.1.0-SNAPSHOT.tar.gz`)
+* Download the lastest Hazelcast exporter from [GitHub](https://github.com/camunda-community-hub/zeebe-hazelcast-exporter/releases) (e.g. [zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar](https://github.com/camunda-community-hub/zeebe-hazelcast-exporter/releases/download/1.2.1/zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar))
+* Start Zeebe 
+	* Run the following command in the folder of the extracted distribution 
+	* Change the value of the environment variable `ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH` to the path of the exporter
+```
+export ZEEBE_BROKER_EXPORTERS_HAZELCAST_CLASSNAME=io.zeebe.hazelcast.exporter.HazelcastExporter
+export ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH=../../exporters/zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar
+export ZEEBE_CLOCK_CONTROLLED=true
+./bin/broker
+``` 
+ * Start Zeebe-Play
+	 * Run the following Docker command
+```
+docker run --network="host" -e ZEEBE_ENGINE=remote ghcr.io/camunda-community-hub/zeebe-play:1.0.0
+```
+* Open Zeebe-Play http://localhost:8080/
 
 # Troubleshooting
 
