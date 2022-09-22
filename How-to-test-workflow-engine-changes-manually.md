@@ -1,5 +1,3 @@
-:warning: Work-In-Progress :building_construction: 
-
 If you implement an enhancement for the workflow engine or fix a bug then it is recommended to test the changes manually. 
 
 This guide shows you how to test the changes locally using Operate. 
@@ -19,7 +17,8 @@ docker build --build-arg DISTBALL=dist/target/camunda-zeebe*.tar.gz -t camunda/z
 ```
 * Check out the [camunda-platform](https://github.com/camunda/camunda-platform) project
 * Change the version of the Zeebe image to the custom image tag that was used for the Docker image
-  * `CAMUNDA_PLATFORM_VERSION` - set the environment variable if a different version is required
+  * `CAMUNDA_PLATFORM_VERSION` - set the environment variable if a different version is required (e.g. `8.1.0-issue-9185`)
+  * Or, change the version in the `docker-compose` file manually
 * Start Docker containers
   * Run the following `docker-compose` command in the project root directory
 ```
