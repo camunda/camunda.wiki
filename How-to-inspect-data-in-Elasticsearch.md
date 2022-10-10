@@ -11,21 +11,54 @@ mvn clean install -DskipTests
 ```
 * Build a Docker image
   * Run the following Docker build command in the project root directory  
-  * Use a custom image tag to identify the image (e.g. `1.4.0-dmn`)
+  * Use a custom image tag to identify the image (e.g. `8.2.0-custom-version`)
 ```
-docker build --build-arg DISTBALL=dist/target/camunda-zeebe*.tar.gz -t camunda/zeebe:1.4.0-dmn --target app .
+docker build --build-arg DISTBALL='dist/target/camunda-zeebe*.tar.gz' -t camunda/zeebe:8.2.0-custom-version --target app .
 ```
-* Check out the [camunda-cloud-get-started](https://github.com/camunda-cloud/camunda-cloud-get-started) project
+* Check out the [camunda-platform](https://github.com/camunda/camunda-platform) project
+* Add Kibana to `docker-compose-core.yaml`:
+  ```yaml
+  services:
+    #..
+    kibana:
+      image: docker.elastic.co/kibana/kibana:${ELASTIC_VERSION:-7.17.0}
+      container_name: kibana
+      environment:
+        - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      ports:
+        - 5601:5601
+      limits:
+        memlock:
+          soft: -1
+          hard: -1
+      volumes:
+        - kibana:/usr/share/kibana/data
+      networks:
+        - camunda-platform
+      profiles:
+        - dev
+  
+  volumes:
+    #..
+    kibana:
+  ```
 * Set the following environment variables
-  * `CAMUNDA_CLOUD_VERSION` - the custom image tag that was used for the Docker image
+  * `CAMUNDA_PLATFORM_VERSION` - the version of the other platform components
 ```
-export CAMUNDA_CLOUD_VERSION=1.4.0-dmn
+export CAMUNDA_PLATFORM_VERSION=8.1.0
+```
+* Edit the Zeebe version in `docker-compose-core.yaml`:
+```yaml
+services:
+  zeebe:
+    # use our custom docker image for the zeebe service `8.2.0-custom-version`
+    image: camunda/zeebe:${CAMUNDA_PLATFORM_VERSION:-8.2.0-custom-version}
 ```
 * Start Docker containers
   * Run the following `docker-compose` command in the project root directory
   * Select the profile `dev` of `docker-compose.yaml` to start Kibana
 ```
-docker-compose --profile dev up -d
+docker-compose  --profile dev -f docker-compose-core.yaml up -d
 ```
 * Open the Kibana Web-App http://localhost:5601
 * In Kibana, configure the index patterns
