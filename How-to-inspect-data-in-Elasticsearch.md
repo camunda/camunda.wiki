@@ -13,7 +13,7 @@ mvn clean install -DskipTests
   * Run the following Docker build command in the project root directory  
   * Use a custom image tag to identify the image (e.g. `1.4.0-dmn`)
 ```
-docker build --build-arg DISTBALL=dist/target/camunda-cloud-zeebe*.tar.gz -t camunda/zeebe:1.4.0-dmn --target app .
+docker build --build-arg DISTBALL=dist/target/camunda-zeebe*.tar.gz -t camunda/zeebe:1.4.0-dmn --target app .
 ```
 * Check out the [camunda-cloud-get-started](https://github.com/camunda-cloud/camunda-cloud-get-started) project
 * Set the following environment variables
