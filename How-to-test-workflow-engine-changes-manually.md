@@ -36,23 +36,48 @@ docker-compose -f docker-compose-core.yaml up -d
 ## Test with Zeebe-Play
 :warning: Note that [Zeebe-Play](https://github.com/camunda-community-hub/zeebe-play) is a community project and not offically support by Camunda. However, it can be very useful for manually testing.
 
-* Extract the Zeebe distribution form  `zeebe/dist/target/` (e.g. `camunda-zeebe-8.1.0-SNAPSHOT.tar.gz`)
 * Download the lastest Hazelcast exporter from [GitHub](https://github.com/camunda-community-hub/zeebe-hazelcast-exporter/releases) (e.g. [zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar](https://github.com/camunda-community-hub/zeebe-hazelcast-exporter/releases/download/1.2.1/zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar))
-* Start Zeebe 
-	* Run the following command in the folder of the extracted distribution 
-	* Change the value of the environment variable `ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH` to the path of the exporter
+
+### Using the Zeebe distribution
+
+* Extract the Zeebe distribution form  `zeebe/dist/target/` (e.g. `camunda-zeebe-8.1.0-SNAPSHOT.tar.gz`)
+* Run the following command in the folder of the extracted distribution 
+  * Change the value of the environment variable `ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH` to the path of the exporter
 ```
 export ZEEBE_BROKER_EXPORTERS_HAZELCAST_CLASSNAME=io.zeebe.hazelcast.exporter.HazelcastExporter
-export ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH=../../exporters/zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar
+export ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH=/home/philipp/zeebe/exporters/zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar
 export ZEEBE_CLOCK_CONTROLLED=true
 ./bin/broker
 ``` 
- * Start Zeebe-Play
-	 * Run the following Docker command
+
+### Using the StandaloneBroker
+
+* Run the Java class `io.camunda.zeebe.broker.StandaloneBroker` in the Zeebe module `dist`
+  * Configure the Hazelcast exporter, for example, by setting the following environment variables (in IntelliJ IDEA `Run/Debug Configurations > Build and run > Modify options > Environment variables`)
+  * Change the value of the environment variable `ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH` to the path of the exporter
+```
+ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH=/home/philipp/zeebe/exporters/zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar;ZEEBE_BROKER_EXPORTERS_HAZELCAST_CLASSNAME=io.zeebe.hazelcast.exporter.HazelcastExporter;ZEEBE_CLOCK_CONTROLLED=true
+```
+
+### Start Zeebe-Play
+
+For Linux systems and using the distribution, run the following Docker command:
 ```
 docker run --network="host" -e ZEEBE_ENGINE=remote ghcr.io/camunda-community-hub/zeebe-play:1.0.0
 ```
-* Open Zeebe-Play http://localhost:8080/
+
+For other systems or using `StandaloneBroker`, run the following Docker command:
+  * Change the value of `<MY_BROKER_IP>` to the IP of your broker
+```
+docker run -p 8080:8080 \
+-e ZEEBE_ENGINE=remote \
+-e ZEEBE_CLIENT_BROKER_GATEWAYADDRESS=<MY_BROKER_IP>:26500 \
+-e ZEEBE_CLOCK_ENDPOINT=<MY_BROKER_IP>:9600/actuator/clock \
+-e ZEEBE_CLIENT_WORKER_HAZELCAST_CONNECTION=<MY_BROKER_IP>:5701 \
+ghcr.io/camunda-community-hub/zeebe-play:1.0.0
+```
+
+Open Zeebe-Play http://localhost:8080/
 
 # Troubleshooting
 
