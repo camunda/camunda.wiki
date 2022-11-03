@@ -15,7 +15,7 @@ mvn clean install -DskipTests -DskipChecks
   * Run the following Docker build command in the project root directory  
   * Use a custom image tag to identify the image (e.g. `8.1.0-issue-9185`)
 ```
-docker build --build-arg DISTBALL=dist/target/camunda-zeebe*.tar.gz -t camunda/zeebe:8.1.0-issue-9185 --target app .
+docker build --build-arg DISTBALL='dist/target/camunda-zeebe*.tar.gz' -t camunda/zeebe:8.1.0-issue-9185 --target app .
 ```
 
 ## Test with the Camuda Platform
