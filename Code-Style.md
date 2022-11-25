@@ -69,16 +69,6 @@ Historically, Zeebe tried to be dependency-free.
 This is hard to maintain and takes focus away from what matters.
 When we find well-maintained mature solutions, we deprecate our home grown solution and document how to replace it.
 
-#### Given-When-Then Tests
-
-We structure our tests according to Given-When-Then.
-See: https://martinfowler.com/bliki/GivenWhenThen.html
-
-#### Descriptive tests
-
-Carefully consider assertion failure messages when writing tests.
-AssertJ supports adding custom failure messages to assertion statements to help with this.
-
 #### Favor functional-style [engine-speficic]
 
 We favor a functional programming style in the engine. To support this, we implemented our own `Either` type. 
@@ -97,6 +87,33 @@ final String message =
     continue on the same line.
     Second line."""
 ```
+
+### Programming Practices in Tests
+These practices are specific to the tests. The practices above also apply here.
+
+#### Given-When-Then Tests
+
+We structure our tests according to Given-When-Then.
+See: https://martinfowler.com/bliki/GivenWhenThen.html
+
+#### Descriptive tests
+
+Carefully consider assertion failure messages when writing tests.
+AssertJ supports adding custom failure messages to assertion statements to help with this.
+
+#### Favour the BPMN Model API over BPMN files
+
+With the BPMN Model API it's easy to create a process using code. This is preferable over adding BPMN files to the resources. With the model API it's easy to see in a test case what the process under test looks like.
+
+#### Keep processes minimal
+
+Focus on the piece of a process that you want to test. Extract this piece and only include this in the test. This keeps the test cases simple and readable. If there are multiple parts of a process that need to be tested, extract this into separate test cases.
+
+#### Favour JUnit5 over JUnit4
+
+When writing a test write it using JUnit5 where possible. If the test class is using JUnit4, where JUnit5 is supported, refactor the test class to JUnit5 is this is reasonable.
+
+Tests using the (EngineRule)[https://github.com/camunda/zeebe/blob/main/engine/src/test/java/io/camunda/zeebe/engine/util/EngineRule.java] cannot use JUnit5 at this time.
 
 ## Integration with IntelliJ
 
