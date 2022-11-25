@@ -113,7 +113,7 @@ Focus on the piece of a process that you want to test. Extract this piece and on
 
 When writing a test write it using JUnit5 where possible. If the test class is using JUnit4, where JUnit5 is supported, refactor the test class to JUnit5 is this is reasonable.
 
-Tests using the (EngineRule)[https://github.com/camunda/zeebe/blob/main/engine/src/test/java/io/camunda/zeebe/engine/util/EngineRule.java] cannot use JUnit5 at this time.
+Tests using the [EngineRule](https://github.com/camunda/zeebe/blob/main/engine/src/test/java/io/camunda/zeebe/engine/util/EngineRule.java) cannot use JUnit5 at this time.
 
 ## Integration with IntelliJ
 
