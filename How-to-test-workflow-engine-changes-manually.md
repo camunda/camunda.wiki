@@ -67,7 +67,8 @@ docker run --network="host" -e ZEEBE_ENGINE=remote ghcr.io/camunda-community-hub
 ```
 
 For other systems or using `StandaloneBroker`, run the following Docker command:
-  * Change the value of `<MY_BROKER_IP>` to the IP of your broker
+  * Change the value of `<MY_BROKER_IP>` to the IP of your broker 
+  * The IP is printed in the logs when the broker starts the Hazelcast exporter
 ```
 docker run -p 8080:8080 \
 -e ZEEBE_ENGINE=remote \
