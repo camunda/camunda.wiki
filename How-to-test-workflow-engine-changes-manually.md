@@ -25,6 +25,7 @@ docker build --build-arg DISTBALL='dist/target/camunda-zeebe*.tar.gz' -t camunda
   * Or, change the version in the `docker-compose` file manually
 * Start Docker containers
   * Run the following `docker-compose` command in the project root directory
+  * (Optionally) Enable the [profile kibana](https://github.com/camunda/camunda-platform#kibana) `--profile kibana` to include Kibana for inspecting Elasticsearch
 ```
 docker-compose -f docker-compose-core.yaml up -d
 ```
@@ -79,6 +80,30 @@ ghcr.io/camunda-community-hub/zeebe-play:1.1.0
 ```
 
 Open Zeebe-Play http://localhost:8080/
+
+# Inspect data in Elasticsearch
+
+Zeebe has an official exporter for Elasticsearch (ES). It exports data to ES based on the exporter configuration. The inspection of this data in ES can be useful for manual testing of new or updated ES index templates. The inspection is based on [Kibana](https://www.elastic.co/).
+
+* Follow the guide to [Build Zeebe](#build-zeebe) 
+* Follow the guide to [Test with the Camuda Platform](#test-with-the-Camuda-Platform)
+  * Enable the [profile kibana](https://github.com/camunda/camunda-platform#kibana) 
+```
+docker-compose --profile kibana -f docker-compose-core.yaml up -d
+```
+* Open the Kibana Web-App http://localhost:5601
+* In Kibana, configure the index patterns
+  * Go to `Management > Stack Management > Kibana > Index Patters`
+  * Create a new index pattern for `zeebe-record-*`
+  * If you don't see any indexes then make sure to export some data first (e.g. deploy a process). The indexes of the records are created when the first record of this type is exported. 
+* In Kibana, inspect the data
+  * Go to `Analytics > Discover` 
+  * Select the index pattern 
+  * Now, you should see some data
+  * If you don't see any data then you should check the time selector
+  * Check also the filter to limit the data  
+
+:warning: Keep in mind to wipe the ES data before updating the ES index patterns of Zeebe (i.e. or before switching to a new Zeebe version).
 
 # Troubleshooting
 
