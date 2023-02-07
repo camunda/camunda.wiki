@@ -64,7 +64,7 @@ ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH=/home/philipp/zeebe/exporters/zeebe-haz
 
 For Linux systems and using the distribution, run the following Docker command:
 ```
-docker run --network="host" -e ZEEBE_ENGINE=remote ghcr.io/camunda-community-hub/zeebe-play:1.2.0
+docker run --network="host" -e ZEEBE_ENGINE=remote ghcr.io/camunda-community-hub/zeebe-play:1.3.0
 ```
 
 For other systems or using `StandaloneBroker`, run the following Docker command:
@@ -76,7 +76,7 @@ docker run -p 8080:8080 \
 -e ZEEBE_CLIENT_BROKER_GATEWAYADDRESS=<MY_BROKER_IP>:26500 \
 -e ZEEBE_CLOCK_ENDPOINT=<MY_BROKER_IP>:9600/actuator/clock \
 -e ZEEBE_CLIENT_WORKER_HAZELCAST_CONNECTION=<MY_BROKER_IP>:5701 \
-ghcr.io/camunda-community-hub/zeebe-play:1.2.0
+ghcr.io/camunda-community-hub/zeebe-play:1.3.0
 ```
 
 Open Zeebe-Play http://localhost:8080/
