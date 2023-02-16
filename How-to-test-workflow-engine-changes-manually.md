@@ -35,7 +35,7 @@ docker-compose -f docker-compose-core.yaml up -d
   * Login with `demo/demo`
 
 ## Test with Zeebe-Play
-:warning: Note that [Zeebe-Play](https://github.com/camunda-community-hub/zeebe-play) is a community project and not offically support by Camunda. However, it can be very useful for manually testing.
+:warning: Note that [Zeebe-Play](https://github.com/camunda-community-hub/zeebe-play) is a community project and not officially supported by Camunda. However, it can be very useful for manual testing.
 
 * Download the lastest Hazelcast exporter from [GitHub](https://github.com/camunda-community-hub/zeebe-hazelcast-exporter/releases) (e.g. [zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar](https://github.com/camunda-community-hub/zeebe-hazelcast-exporter/releases/download/1.2.1/zeebe-hazelcast-exporter-1.2.1-jar-with-dependencies.jar))
 
@@ -64,7 +64,7 @@ ZEEBE_BROKER_EXPORTERS_HAZELCAST_JARPATH=/home/philipp/zeebe/exporters/zeebe-haz
 
 For Linux systems and using the distribution, run the following Docker command:
 ```
-docker run --network="host" -e ZEEBE_ENGINE=remote ghcr.io/camunda-community-hub/zeebe-play:1.4.0
+docker run --network="host" -e ZEEBE_ENGINE=remote ghcr.io/camunda-community-hub/zeebe-play:latest
 ```
 
 For other systems or using `StandaloneBroker`, run the following Docker command:
@@ -76,7 +76,7 @@ docker run -p 8080:8080 \
 -e ZEEBE_CLIENT_BROKER_GATEWAYADDRESS=<MY_BROKER_IP>:26500 \
 -e ZEEBE_CLOCK_ENDPOINT=<MY_BROKER_IP>:9600/actuator/clock \
 -e ZEEBE_CLIENT_WORKER_HAZELCAST_CONNECTION=<MY_BROKER_IP>:5701 \
-ghcr.io/camunda-community-hub/zeebe-play:1.4.0
+ghcr.io/camunda-community-hub/zeebe-play:latest
 ```
 
 Open Zeebe-Play http://localhost:8080/
