@@ -21,8 +21,7 @@ docker build --build-arg DISTBALL='dist/target/camunda-zeebe*.tar.gz' -t camunda
 ## Test with the Camuda Platform
 * Check out the [camunda-platform](https://github.com/camunda/camunda-platform) project
 * Change the version of the Zeebe image to the custom image tag that was used for the Docker image
-  * `CAMUNDA_PLATFORM_VERSION` - set the environment variable if a different version is required (e.g. `8.1.0-issue-9185`)
-  * Or, change the version in the `docker-compose` file manually
+  * Change the Zeebe docker image version in the `docker-compose` file manually (e.g. `camunda/zeebe:8.1.0-issue-9185`)
 * Start Docker containers
   * Run the following `docker-compose` command in the project root directory
   * (Optionally) Enable the [profile kibana](https://github.com/camunda/camunda-platform#kibana) `--profile kibana` to include Kibana for inspecting Elasticsearch
