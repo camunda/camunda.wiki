@@ -125,6 +125,4 @@ are tracked in version control to assist in applying a consistent code style:
 - [the google-java-format plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format/)
   is [pre-configured](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/google-java-format.xml) and
   [required](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/externalDependencies.xml)
-- [the save-actions plugin](https://plugins.jetbrains.com/plugin/7642-save-actions/) is 
-  [pre-configured](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/saveactions_settings.xml) and
-  [required](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/externalDependencies.xml)
+- [the save-actions plugin](https://plugins.jetbrains.com/plugin/22113-save-actions--xdev-edition) is [pre-configured](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/saveactions_settings.xml) and [required](https://github.com/camunda-cloud/zeebe/blob/develop/.idea/externalDependencies.xml) (requires IntelliJ-IDEA 2023.1+ build 231+)
