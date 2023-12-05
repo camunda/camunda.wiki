@@ -91,13 +91,13 @@ Zeebe has an official exporter for Elasticsearch (ES). It exports data to ES bas
 docker-compose --profile kibana -f docker-compose-core.yaml up -d
 ```
 * Open the Kibana Web-App http://localhost:5601
-* In Kibana, configure the index patterns
-  * Go to `Management > Stack Management > Kibana > Index Patters`
-  * Create a new index pattern for `zeebe-record-*`
+* In Kibana, configure the Data Views (formally index patterns)
+  * Go to `Management > Stack Management > Kibana > Data Views`
+  * Create a new Data View for `zeebe-record-*`
   * If you don't see any indexes then make sure to export some data first (e.g. deploy a process). The indexes of the records are created when the first record of this type is exported. 
 * In Kibana, inspect the data
   * Go to `Analytics > Discover` 
-  * Select the index pattern 
+  * Select the Data View 
   * Now, you should see some data
   * If you don't see any data then you should check the time selector
   * Check also the filter to limit the data  
