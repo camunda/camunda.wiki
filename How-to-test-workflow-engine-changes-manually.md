@@ -24,7 +24,8 @@ docker build --build-arg DISTBALL='dist/target/camunda-zeebe*.tar.gz' -t camunda
   * Change the Zeebe docker image version in the `docker-compose` file manually (e.g. `camunda/zeebe:8.1.0-issue-9185`)
 * Start Docker containers
   * Run the following `docker-compose` command in the project root directory
-  * (Optionally) Enable the [profile kibana](https://github.com/camunda/camunda-platform#kibana) `--profile kibana` to include Kibana for inspecting Elasticsearch
+  * (Optionally) Enable the [profile kibana](https://github.com/camunda/camunda-platform#kibana) `--profile kibana` to include Kibana for inspecting Elasticsearch. 
+* If you are using Colima on Mac then it is better to start Colima with `colima start --memory 8` to give it enough resource (particularly if running with --profile kibana)
 ```
 docker-compose -f docker-compose-core.yaml up -d
 ```
