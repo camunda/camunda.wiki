@@ -52,7 +52,12 @@ Be careful when using the default visibility for testing purposes. It can couple
 
 #### Equals/Hashcode implementations
 
-We use the IntelliJ IDEA [default template](https://www.jetbrains.com/help/idea/generating-code.html#generate-equals-hashcode) to generate the `equals()` and `hashcode()` methods.
+When generating the Equals/Hashcode implementations make sure to choose the `java.util.Objects.equals() and hashcode() (java 7+)` template. This exists in IntelliJ IDEA but also in [Eclipse since 4.9](https://bugs.eclipse.org/bugs/show_bug.cgi?id=424214).
+
+> [!Important]
+>  
+> If you encounter issues with checkstyle, make sure that you have set up the Save actions plugin properly in Intellij IDEA, 
+> such that it generates brackets on safe. There is currently no other way of reformating, until [google-java-format#51](https://github.com/google/google-java-format/issues/51) is implemented.
 
 #### Garbage free
 
