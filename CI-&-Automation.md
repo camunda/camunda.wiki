@@ -1,19 +1,67 @@
-This page has information and answers questions around how the [monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](https://docs.renovatebot.com/) work. It should serve as a knowledge base incl. FAQ for Camundi and external contributors.
+This page has information and answers questions around how the [monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](#renovate work. It should serve as a knowledge base inclduing FAQ for Camundi and external contributors.
 
 ## GitHub Merge Queue
 
-https://github.blog/2023-07-12-github-merge-queue-is-generally-available/
+[GitHub Merge Queue](https://github.blog/2023-07-12-github-merge-queue-is-generally-available/) helps automate the Pull Request (PR) merging process by creating a temporary branch for each batch of PRs, running checks against the latest target branch, and merging changes only if the checks pass, ensuring a more streamlined and error-free workflow.
+
+Merge queues exist per branch (one for `main`, one for `stable/8.5`, etc.) and are configured independently via [branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule). So different branches can have different [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) to control which CI workflows must be green to allow merging.
 
 Related resources:
 
-* [Merge Queue of `main` branch](https://github.com/camunda/camunda/queue/main)
+* [GitHub documentation on merge queues](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
+* [Merge queue of `main` branch (PRs and time estimates)](https://github.com/camunda/camunda/queue/main)
+* [Branch protection rule of `main` branch (admin)](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808)
+
+### FAQ
+
+**Q: Why do we use merge queues instead of manually merging PRs?**
+> A: In repositories like the C8 monorepo with a high number of contributing engineers and high development velocity dozens of Pull Requests can get created and merged each day. Avoiding downtimes like waiting for a window to merge PRs [boosts productivity](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) and allows us to scale.
+
+**Q: Why do we have [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queues?**
+> A: Automated software tests increase our confidence into delivering a working software product. Required status checks are a way to technically ensure that engineers get early feedback about potential problems. This way we only merge Pull Requests to `main` branch that will not fail those automated tests impacting quality or other engineers. This also helps with automerging dependency updates using [Renovate](#renovate).
+
+**Q: My PR had only green checks when I queued it, why was it removed from the merge queue?**
+> A: The merge queue creates a temporary branch from the latest target branch (e.g. `main`) with your PR merged and then runs CI again. Your changes could be incompatible with the target branch or CI failed e.g. due to flakiness. Look up the check results for details on the CI failure.
 
 ## Renovate
 
+[Renovate](https://docs.renovatebot.com/) is a bot and GitHub app that automates dependency updates in software projects by scanning the source code for outdated libraries and applications, then creating Pull Requests to upgrade them to the latest versions, which helps keeping the project secure and up-to-date.
+
+Renovate supports many package ecosystems of which we use e.g. Maven, NPM, Docker and Helm. It can scan multiple branches (e.g. `main`, `stable/8.5`) inside of one repository and raise PRs independently for those.
+
+Renovate is configured via a [JSON configuration file on the `main` branch](https://github.com/camunda/camunda/blob/main/.github/renovate.json). In general we allow Renovate to run and **create PRs at any time** to avoid lagging behind with updates.
+
+We also want Renovate to **automatically merge** dependency updates when CI is green and automated tests are passing. Assuming a nearly complete test coverage the efficiency gains outweight the risks. This is achieved by Renovate requesting to put every Pull Requests into the [GitHub Merge Queue](#github-merge-queue) - GitHub will then ensure that required status checks pass before merging the PR.
+
+We additionally use the [renovate-approve bot](https://github.com/apps/renovate-approve) to circumvent the PR reviewer requirements.
+
 Related resources:
 
+* [Renovate documentation](https://docs.renovatebot.com/)
 * [Dependency Dashboard (GH issue)](https://github.com/camunda/camunda/issues/12605)
 * [Renovate Dashboard](https://developer.mend.io/github/camunda/camunda)
+* [Renovate configuration file on `main` branch](https://github.com/camunda/camunda/blob/main/.github/renovate.json)
+
+### FAQ
+
+**Q: Why do we use Renovate instead of manually looking for dependency updates?**
+> A: We automate repetetive and error-prone tasks as much as possible to save valuable Engineering time for solving problems requiring more creativity, e.g. complex major version upgrades of dependencies.
+
+**Q: Why do we use Renovate instead of Dependabot etc.?**
+> A: Renovate is more flexible, supports more package ecosystems, has a detailed configuration and already used successfully in other places in Camunda so we can reuse existing experience.
+
+**Q: Why does Renovate attempt to merge a PR with failing status checks?**
+> A: Renovate will always try to automerge dependency update PRs since it does not know about CI failures. It is GitHub's task to enforce [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and reject the merge attempt - as long as no PR with failing status check gets actually merged, everything is working as intended.
+
+**Q: Why does Renovate not detect dependency XYZ?**
+> A: Renovate parses and analyzes most well known dependency management files (e.g. `pom.xml`) automatically. Not detecting a dependency can be due to an unrecognized file format, a typo in the name, a bug in Renovate or the dependency being missing from the package ecosystem. This will usually be reported in the Renovate logs.
+
+**Q: How to access the Renovate logs?**
+
+> A: Click on the most recent run in the [Renovate Dashboard](https://developer.mend.io/github/camunda/camunda) and make sure to show debug information.
+
+**Q: Why are updates for dependency XYZ ignored in the [Renovate configuration file](https://github.com/camunda/camunda/blob/main/.github/renovate.json)?**
+> A: The reasons for manually ignoring certain updates should be described in the comments. Using `git annotate` to figure out who put the ignore can also be a way to get more details.
 
 ## CI Health Metrics
 
