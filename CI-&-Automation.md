@@ -1,4 +1,4 @@
-This page has information and answers questions around how the [monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](#renovate work. It should serve as a knowledge base inclduing FAQ for Camundi and external contributors.
+This page has information and answers questions around how the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](#renovate) work. It should serve as a knowledge base inclduing FAQ for Camundi and external contributors.
 
 ## GitHub Merge Queue
 
@@ -65,3 +65,10 @@ Related resources:
 
 ## CI Health Metrics
 
+There are hundreds of CI jobs running each day in the [C8 monorepo CI](https://github.com/camunda/camunda/actions) due to high development activity. This scale makes it challenging to assess whether there are any structural problems related to the "CI health" (e.g. reliability issues) that would impact developer productivity.
+
+To achieve that for CI jobs we can collect metrics like build times, build failures and information about the hardware/runner via the [CI Analytics framework](https://confluence.camunda.com/display/HAN/CI+Analytics). We visualize the collected data using [an internal Grafana dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo) to analyze for high build failure rates in general and broken down per CI job.
+
+Related resources:
+
+* [CI Health Grafana dashboard (internal)](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo)
