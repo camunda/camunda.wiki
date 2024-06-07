@@ -69,6 +69,8 @@ There are hundreds of CI jobs running each day in the [C8 monorepo CI](https://g
 
 To achieve that for CI jobs we can collect metrics like build times, build failures and information about the hardware/runner via the [CI Analytics framework](https://confluence.camunda.com/display/HAN/CI+Analytics). We visualize the collected data using [an internal Grafana dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo) to analyze for high build failure rates in general and broken down per CI job.
 
+This topic is work-in-progress as part of [#18210](https://github.com/camunda/camunda/issues/18210) to achieve better coverage, collect more different metrics for additional insights and establish a process for dealing with the results.
+
 Related resources:
 
 * [CI Health Grafana dashboard (internal)](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo)
