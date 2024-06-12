@@ -1,10 +1,20 @@
 This page has information and answers questions around how the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](#renovate) work. It should serve as a knowledge base inclduing FAQ for Camundi and external contributors.
 
+## Issue Tracking
+
+All problems, bugs and feature requests regarding the CI of the [C8 monorepo CI](https://github.com/camunda/camunda/actions) are tracked using [GitHub Issues](https://github.com/camunda/camunda/issues). For visibility and prioritization there is the [Monorepo CI project board](https://github.com/orgs/camunda/projects/115) that tracks high-level issues.
+
+Related resources:
+
+* [Monorepo CI project board (internal)](https://github.com/orgs/camunda/projects/115)
+* [Issues labelled area/build](https://github.com/camunda/camunda/issues?q=is%3Aissue+label%3Aarea%2Fbuild)
+
+
 ## GitHub Merge Queue
 
 [GitHub Merge Queue](https://github.blog/2023-07-12-github-merge-queue-is-generally-available/) helps automate the Pull Request (PR) merging process by creating a temporary branch for each batch of PRs, running checks against the latest target branch, and merging changes only if the checks pass, ensuring a more streamlined and error-free workflow.
 
-Merge queues exist per branch (one for `main`, one for `stable/8.5`, etc.) and are configured independently via [branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule). So different branches can have different [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) to control which CI workflows must be green to allow merging.
+Merge queues exist per branch (one for `main`, one for `stable/8.5`, etc.) in the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and are configured independently via [branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule). So different branches can have different [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) to control which CI workflows must be green to allow merging.
 
 Related resources:
 
@@ -74,3 +84,15 @@ This topic is work-in-progress as part of [#18210](https://github.com/camunda/ca
 Related resources:
 
 * [CI Health Grafana dashboard (internal)](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo)
+
+## CI Secret Management
+
+All GitHub Action workflows of the [C8 monorepo CI](https://github.com/camunda/camunda/actions) must use [Vault](https://confluence.camunda.com/display/HAN/CI+Secrets+Self-Service#CISecretsSelfService-GitHubActions) to retrieve secrets e.g. with the [Hashicorp Vault action](https://github.com/hashicorp/vault-action) as a best practice. Other approaches like [GitHub Action Secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions) will be [sunset](https://github.com/camunda/camunda/issues/18211) (outside of bootstrapping connection to Vault).
+
+Historically, [different paths](https://github.com/search?q=repo%3Acamunda%2Fcamunda+%22secret%2Fdata%2F%22&type=code) have been used in Vault to store secrets depending on the managing team, e.g. `products/zeebe/ci` or `products/operate/ci`. This scheme can lead to redundancies in a monorepo and should be aligned for more synergy.
+
+Secrets for the [C8 monorepo CI](https://github.com/camunda/camunda/actions) should be stored in Vault under the path `products/camunda/ci/*`. Manually managed secrets should go into `products/camunda/ci/github-actions`.
+
+Related resources:
+
+* [Vault for GitHub Actions (internal)](https://confluence.camunda.com/display/HAN/CI+Secrets+Self-Service#CISecretsSelfService-GitHubActions)
