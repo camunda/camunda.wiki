@@ -1,13 +1,21 @@
 This page has information and answers questions around how the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](#renovate) work. It should serve as a knowledge base inclduing FAQ for Camundi and external contributors.
 
+
 ## Issue Tracking
 
-All problems, bugs and feature requests regarding the CI of the [C8 monorepo CI](https://github.com/camunda/camunda/actions) are tracked using [GitHub Issues](https://github.com/camunda/camunda/issues). For visibility and prioritization there is the [Monorepo CI project board](https://github.com/orgs/camunda/projects/115) that tracks high-level issues.
+All problems, bugs and feature requests regarding the CI of the [C8 monorepo CI](https://github.com/camunda/camunda/actions) are tracked using [GitHub Issues](https://github.com/camunda/camunda/issues).
+
+For visibility and prioritization there is the [Monorepo CI project board](https://github.com/orgs/camunda/projects/115) that tracks high-level issues.
 
 Related resources:
 
 * [Monorepo CI project board (internal)](https://github.com/orgs/camunda/projects/115)
 * [Issues labelled area/build](https://github.com/camunda/camunda/issues?q=is%3Aissue+label%3Aarea%2Fbuild)
+
+### FAQ
+
+**Q: What do I do when I see the CI failing with a seemingly unrelated error?**
+> A: Search the open [GitHub Issues](https://github.com/camunda/camunda/issues) with the failure message to see if the problem is known: If you find an issue for the same problem, leave a comment with the new occurrance. Otherwise raise a new issue to start tracking that CI failure or reach out via Slack.
 
 
 ## GitHub Merge Queue
@@ -32,6 +40,7 @@ Related resources:
 
 **Q: My PR had only green checks when I queued it, why was it removed from the merge queue?**
 > A: The merge queue creates a temporary branch from the latest target branch (e.g. `main`) with your PR merged and then runs CI again. Your changes could be incompatible with the target branch or CI failed e.g. due to flakiness. Look up the check results for details on the CI failure.
+
 
 ## Renovate
 
@@ -73,17 +82,70 @@ Related resources:
 **Q: Why are updates for dependency XYZ ignored in the [Renovate configuration file](https://github.com/camunda/camunda/blob/main/.github/renovate.json)?**
 > A: The reasons for manually ignoring certain updates should be described in the comments. Using `git annotate` to figure out who put the ignore can also be a way to get more details.
 
+
 ## CI Health Metrics
 
 There are hundreds of CI jobs running each day in the [C8 monorepo CI](https://github.com/camunda/camunda/actions) due to high development activity. This scale makes it challenging to assess whether there are any structural problems related to the "CI health" (e.g. reliability issues) that would impact developer productivity.
 
-To achieve that for CI jobs we can collect metrics like build times, build failures and information about the hardware/runner via the [CI Analytics framework](https://confluence.camunda.com/display/HAN/CI+Analytics). We visualize the collected data using [an internal Grafana dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo) to analyze for high build failure rates in general and broken down per CI job.
+To achieve that for CI jobs we can collect metrics like build times, build failures and information about the hardware/runner via the [CI Analytics framework](https://confluence.camunda.com/display/HAN/CI+Analytics). See [how to instrument GHA workflows for metrics collection](#metrics-collection). We use the collected data for [visualizations](#visualization) to get an overview of the CI health.
 
 This topic is work-in-progress as part of [#18210](https://github.com/camunda/camunda/issues/18210) to achieve better coverage, collect more different metrics for additional insights and establish a process for dealing with the results.
+
+### Metrics Collection
+
+Any job in any GitHub Actions workflow can be instrumented to collect information about the build status by adding one step at the end, like the following snippet shows:
+
+```yaml
+jobs:
+  my-solo-job-name:
+    steps:
+      # keep all other steps here, then insert final step:
+      - name: Observe build status
+        if: always()
+        continue-on-error: true
+        uses: ./.github/actions/observe-build-status
+        with:
+          build_status: ${{ job.status }}
+          secret_vault_address: ${{ secrets.VAULT_ADDR }}
+          secret_vault_roleId: ${{ secrets.VAULT_ROLE_ID }}
+          secret_vault_secretId: ${{ secrets.VAULT_SECRET_ID }}
+```
+
+Special handling has to be done [for `matrix` jobs](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) since the job name is not unique among the different matrix builds, see below:
+
+```yaml
+jobs:
+  my-matrix-job-name:
+    strategy:
+      matrix:
+        identifier: [configurationA, configurationB]
+    steps:
+      # keep all other steps here, then insert final step:
+      - name: Observe build status
+        if: always()
+        continue-on-error: true
+        uses: ./.github/actions/observe-build-status
+        with:
+          job_name: "${{ env.GITHUB_JOB }}/${{ matrix.identifier }}"
+          build_status: ${{ job.status }}
+          secret_vault_address: ${{ secrets.VAULT_ADDR }}
+          secret_vault_roleId: ${{ secrets.VAULT_ROLE_ID }}
+          secret_vault_secretId: ${{ secrets.VAULT_SECRET_ID }}
+```
+
+Related resources:
+
+* [other examples using `observe-build-status`](https://github.com/search?q=repo%3Acamunda%2Fcamunda+github%2Factions%2Fobserve-build-status&type=code)
+* `observe-build-status` uses [`submit-build-status` action](https://github.com/camunda/infra-global-github-actions/tree/main/submit-build-status) (documentation) under the hood
+
+### Visualization
+
+We visualize the collected data using [an internal Grafana dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo) to analyze for high build failure rates in general and breakdowns per CI job.
 
 Related resources:
 
 * [CI Health Grafana dashboard (internal)](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo)
+
 
 ## CI Secret Management
 
