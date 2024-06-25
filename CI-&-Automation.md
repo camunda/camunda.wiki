@@ -46,7 +46,7 @@ Related resources:
 >   * never faked
 > * `Tasklist CI test summary` check from [tasklist-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/tasklist-merge-ci.yml#L29)
 >   * never faked
-> * (unified CI) `check-results` check from [ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/ci.yml#L158)
+> * ([Unified CI](#unified-ci)) `check-results` check from [ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/ci.yml#L158)
 >   * never faked
 >   * eventually will be the only required status check left and include the other workflows' functions, see [#17721](https://github.com/camunda/camunda/issues/17721)
 
@@ -54,10 +54,52 @@ Related resources:
 > A: Besides the possibilities of CI implementation bugs, unreliable network, unreliable runners, flaky tests and admin bypass there are a few known edge cases:
 > * [#18796](https://github.com/camunda/camunda/issues/18796)
 >
-> Those will be addressed either individually or implicitly by introducing the unified CI in [#17721](https://github.com/camunda/camunda/issues/17721) after which no edge cases should remain.
+> Those will be addressed either individually or implicitly by introducing the [Unified CI](#unified-ci) in [#17721](https://github.com/camunda/camunda/issues/17721) after which no edge cases should remain.
 
 **Q: My PR had only green checks when I queued it, why was it removed from the merge queue?**
 > A: The merge queue creates a temporary branch from the latest target branch (e.g. `main`) with your PR merged and then runs CI again. Your changes could be incompatible with the target branch or CI failed e.g. due to flakiness. Look up the check results for details on the CI failure.
+
+
+## Unified CI
+
+"Unified CI" is the name of an approach to establish _one_ central CI pipeline that runs checks for code changes of the whole monorepo instead of multiple unrelated, side-by-side pipelines for each component in the monorepo.
+
+### Goals
+
+This central pipeline will use change detection to run checks only when needed thus improving runtime and lowering cost. After migrating, the central CI pipeline will be the only GitHub [required status check](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queue to `main` thus improving UX and preventing edge cases with multiple checks and path filters.
+
+This central pipeline will run on all Pull Requests, the [merge queue](#github-merge-queue) to `main` and on `push` for `main` (and in the future other stable branches). Out of scope are scheduled and release workflows.
+
+This topic is work-in-progress as part of [#17721](https://github.com/camunda/camunda/issues/17721) to migrate remaining workflows once they meet certain criteria (short runtimes under 10 minutes and low flakiness) to the central CI.
+
+A full run of the central CI pipeline should take ideally around 15 minutes with individual jobs only taking 10 minutes of runtime at most.
+
+GitHub Actions pipeline code should should be de-duplicated for the same task and moved out from [ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/ci.yml) into other reusable workflows or composite actions to keep the `ci.yml` short and lean.
+
+### Workflow Inclusion Criteria
+
+Workflows that seek inclusion to the unified CI (and thus GitHub required status checks) need to fulfill the following criteria and best practices:
+
+* runtime of at most 10 minutes
+  * set `timeout-minutes: 10` on the job level
+  * consider parallization of tasks or using bigger runners
+* high stability and low flakiness
+  * consider disabling flaky tests short-term and fix them long-term
+* instrumented to emit [CI health metrics](#ci-health-metrics)
+* use [Vault for secret management](#ci-secret-management)
+
+### Implementation
+
+To include a workflow [fitting the criteria](#workflow-inclusion-criteria) into the unified CI the following steps have to be taken for each job of that workflow:
+
+1. TODO: Define path filter expressions for all code changes that should trigger the job (filters+output+output of detect-changes job+output naming)
+2. TODO: Add the job defintion to the `ci.yml` file (depend on change detection+timeout+refactor too long job defintions into separate files+observability)
+3. TODO: Include job as dependency in check-results
+
+Related resources:
+
+* entrypoint and main file for pipeline code of unified CI: [ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/ci.yml)
+* see for example how [#19423 (actionlint)](https://github.com/camunda/camunda/pull/19423) and [#19436 (Java unit tests)](https://github.com/camunda/camunda/pull/19436) got added to unified CI
 
 
 ## Renovate
