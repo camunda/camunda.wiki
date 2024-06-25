@@ -38,6 +38,24 @@ Related resources:
 **Q: Why do we have [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queues?**
 > A: Automated software tests increase our confidence into delivering a working software product. Required status checks are a way to technically ensure that engineers get early feedback about potential problems. This way we only merge Pull Requests to `main` branch that will not fail those automated tests impacting quality or other engineers. This also helps with automerging dependency updates using [Renovate](#renovate).
 
+**Q: What are the current [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queue to `main`?**
+> A: As an repo admin you can find the up2date list [here](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808):
+> * `Test summary` check from [zeebe-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/zeebe-ci.yml#L575)
+>   * faked by [common-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/common-ci.yml#L22) when Zeebe CI is not running due to path filters
+> * `Operate CI test summary` check from [operate-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/operate-merge-ci.yaml#L22)
+>   * never faked
+> * `Tasklist CI test summary` check from [tasklist-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/tasklist-merge-ci.yml#L29)
+>   * never faked
+> * (unified CI) `check-results` check from [ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/ci.yml#L158)
+>   * never faked
+>   * eventually will be the only required status check left and include the other workflows' functions, see [#17721](https://github.com/camunda/camunda/issues/17721)
+
+**Q: Do those [required status checks](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808) of `main` guarantee that all commits are green?**
+> A: Besides the possibilities of CI implementation bugs, unreliable network, unreliable runners, flaky tests and admin bypass there are a few known edge cases:
+> * [#18796](https://github.com/camunda/camunda/issues/18796)
+>
+> Those will be addressed either individually or implicitly by introducing the unified CI in [#17721](https://github.com/camunda/camunda/issues/17721) after which no edge cases should remain.
+
 **Q: My PR had only green checks when I queued it, why was it removed from the merge queue?**
 > A: The merge queue creates a temporary branch from the latest target branch (e.g. `main`) with your PR merged and then runs CI again. Your changes could be incompatible with the target branch or CI failed e.g. due to flakiness. Look up the check results for details on the CI failure.
 
