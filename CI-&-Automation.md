@@ -82,10 +82,11 @@ Workflows that seek inclusion to the unified CI (and thus GitHub required status
 
 * runtime of at most 10 minutes
   * set `timeout-minutes: 10` on the job level
-  * consider parallization of tasks or using bigger runners
-* high stability and low flakiness
-  * consider disabling flaky tests short-term and fix them long-term
+  * parallize lengthy of tasks and/or use bigger runners for compute intensive tasks
 * instrumented to emit [CI health metrics](#ci-health-metrics)
+* high stability (low flakiness)
+  * no CI failures for 10 consecutive builds ([check via filters here](https://github.com/camunda/camunda/actions) or using CI health metrics)
+  * disable flaky tests and create a ticket to fix them long-term
 * use [Vault for secret management](#ci-secret-management)
 
 If the required short runtime _cannot_ be achieved, consider moving long-running tests into nightly jobs or standalone workflows that are no [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and don't run in the merge queue (to preserve merge velocity).
