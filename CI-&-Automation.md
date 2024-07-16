@@ -21,7 +21,7 @@ Prioritization of issues is done by the Monorepo CI DRI according to severity wh
 1. Impacted functionality:
     * **Highest severity** for issues related to workflows that are:
         * marked as [GitHub required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging)
-        * part of the [GitHub merge queue](#github-merge-queue)
+        * part of the [GitHub merge queue](#github-merge-queue) to `main`
         * run on `main` branch
         * part of release process
     * Lower severity for any other workflows
