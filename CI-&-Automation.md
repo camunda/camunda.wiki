@@ -7,15 +7,41 @@ All problems, bugs and feature requests regarding the CI of the [C8 monorepo CI]
 
 For visibility and prioritization there is the [Monorepo CI project board](https://github.com/orgs/camunda/projects/115) that tracks high-level issues.
 
+New reports of issues need to be checked against the [GitHub Issues](https://github.com/camunda/camunda/issues) to avoid duplication: new occurrences of existing issues need to reported in comments, otherwise raise a new issue labelled `area/build` or reach out via Slack to the Monorepo CI DRI.
+
 Related resources:
 
 * [Monorepo CI project board (internal)](https://github.com/orgs/camunda/projects/115)
 * [Issues labelled area/build](https://github.com/camunda/camunda/issues?q=is%3Aissue+label%3Aarea%2Fbuild)
 
+### Prioritization
+
+Prioritization of issues is done by the Monorepo CI DRI according to severity which follows from these criteria:
+
+1. Impacted functionality:
+    * **Highest severity** for issues related to workflows that are:
+        * marked as [GitHub required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging)
+        * part of the [GitHub merge queue](#github-merge-queue)
+        * run on `main` branch
+        * part of release process
+    * Lower severity for any other workflows
+1. Amount of users impacted:
+    * Generally severity scales with the amount of affected people that interact with the monorepo (Camundi/external contributors)
+    * Can be assessed with [CI health](#ci-health-metrics) or on anecdotal level
+1. Available workarounds:
+    * Severity is lower if a workaround is available, especially if that workaround is easy to use/low effort
+
+Dealing with reported issues that are identified as urgent/**high severity**:
+
+* Communicate the degraded functionality/impact and that there is an ongoing investigation to affected people.
+* Debug problems on GitHub Actions level yourself, involve the stakeholder teams/subject matter experts for advice on technical details.
+* Try to identify a (limited) workaround to unblock users.
+* Communicate any workarounds and resolution of the problem.
+
 ### FAQ
 
 **Q: What do I do when I see the CI failing with a seemingly unrelated error?**
-> A: Search the open [GitHub Issues](https://github.com/camunda/camunda/issues) with the failure message to see if the problem is known: If you find an issue for the same problem, leave a comment with the new occurrance. Otherwise raise a new issue to start tracking that CI failure or reach out via Slack.
+> A: Search the open [GitHub Issues](https://github.com/camunda/camunda/issues) with the failure message to see if the problem is known: If you find an issue for the same problem, leave a comment with the new occurrance. Otherwise raise a new issue labelled `area/build` to start tracking that CI failure or reach out via Slack to the Monorepo CI DRI.
 
 
 ## GitHub Merge Queue
