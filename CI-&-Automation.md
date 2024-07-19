@@ -174,7 +174,7 @@ Renovate supports many package ecosystems of which we use e.g. Maven, NPM, Docke
 
 Renovate is configured via a [JSON configuration file on the `main` branch](https://github.com/camunda/camunda/blob/main/.github/renovate.json). In general we allow Renovate to run and **create PRs at any time** to avoid lagging behind with updates.
 
-We also want Renovate to **automatically merge** dependency updates when CI is green and automated tests are passing. Assuming a nearly complete test coverage the efficiency gains outweight the risks. This is achieved by Renovate requesting to put every Pull Requests into the [GitHub Merge Queue](#github-merge-queue) - GitHub will then ensure that required status checks pass before merging the PR.
+We also want Renovate to **automatically merge** dependency updates when CI is green and automated tests are passing. Assuming a nearly complete test coverage the efficiency gains outweight the risks. This is achieved by Renovate requesting to put every Pull Requests into the [GitHub Merge Queue](#github-merge-queue) - GitHub will then ensure that [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) pass before merging the PR.
 
 We additionally use the [renovate-approve bot](https://github.com/apps/renovate-approve) to circumvent the PR reviewer requirements.
 
