@@ -34,7 +34,7 @@ Prioritization of issues is done by the Monorepo CI DRI according to severity wh
 Dealing with reported issues that are identified as urgent/**high severity**:
 
 * Communicate the degraded functionality/impact and that there is an ongoing investigation to affected people.
-* Debug problems on GitHub Actions level yourself, involve the stakeholder teams/subject matter experts for advice on technical details.
+* Debug problems on GitHub Actions level yourself, involve the stakeholder teams (via their medic) or subject matter experts for advice on technical details.
 * Try to identify a (limited) workaround to unblock users.
 * Communicate any workarounds and resolution of the problem.
 
@@ -42,6 +42,9 @@ Dealing with reported issues that are identified as urgent/**high severity**:
 
 **Q: What do I do when I see the CI failing with a seemingly unrelated error?**
 > A: Search the open [GitHub Issues](https://github.com/camunda/camunda/issues) with the failure message to see if the problem is known: If you find an issue for the same problem, leave a comment with the new occurrance. Otherwise raise a new issue labelled `area/build` to start tracking that CI failure or reach out via Slack to the Monorepo CI DRI.
+
+**Q: How to deal with flaky tests that block CI?**
+> A: Disable the flaky test(s) and comment on existing ticket or create a new one that the flaky test needs to be re-enabled _after_ fixing it. No single test can be more important that the stability of the remaining CI system impacting dozens of developers.
 
 
 ## GitHub Merge Queue
