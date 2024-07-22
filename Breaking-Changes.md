@@ -2,7 +2,7 @@ The following sections describe how backwards compatibility is maintained in our
 
 ### Java
 
-Currently, there are four modules that comprise our public API in Java: `zeebe-client-java`, `zeebe-test`, `zeebe-protocol`, `zeebe-exporter-api`, and `zeebe-bpmn-model`. Breaking changes in any of these modules will be detected by the [Revapi](https://revapi.org/) plugin and fail the build. If these changes are intentional, then you can make `revapi` ignore them by adding the desired ignored change in the specific module's `ignored-changes.json` file. You can find this file in any of these module's root directory - if it does not exist it, simply create it yourself. The following is an example of what it can look like:
+We have several modules that comprise our public API in Java. Breaking changes in any of the modules will be detected by the [Revapi](https://revapi.org/) plugin and fail the build. If these changes are intentional, then you can make `revapi` ignore them by adding the desired ignored change in the specific module's `ignored-changes.json` file. You can find this file in any of these module's root directory - if it does not exist it, simply create it yourself. The following is an example of what it can look like:
 ```json
 [
   {
