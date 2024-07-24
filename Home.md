@@ -2,6 +2,7 @@ Welcome to the Zeebe wiki!
 
 # Topics
 - [Breaking Changes](https://github.com/camunda/zeebe/wiki/Breaking-Changes)
+- [CI & Automation](https://github.com/camunda/camunda/wiki/CI-&-Automation)
 - [Code Style](https://github.com/camunda/zeebe/wiki/Code-Style)
 - [Error Guidelines](https://github.com/camunda/zeebe/wiki/Error-Guidelines)
 - [How to test workflow engine changes manually](https://github.com/camunda/zeebe/wiki/How-to-test-workflow-engine-changes-manually)
