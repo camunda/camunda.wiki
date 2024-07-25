@@ -223,6 +223,8 @@ Any job in any GitHub Actions workflow can be instrumented to collect informatio
 jobs:
   my-solo-job-name:
     steps:
+      # initial checkout is required!
+      - uses: actions/checkout@v4
       # keep all other steps here, then insert final step:
       - name: Observe build status
         if: always()
@@ -244,6 +246,8 @@ jobs:
       matrix:
         identifier: [configurationA, configurationB]
     steps:
+      # initial checkout is required!
+      - uses: actions/checkout@v4
       # keep all other steps here, then insert final step:
       - name: Observe build status
         if: always()
