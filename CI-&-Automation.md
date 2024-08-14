@@ -69,14 +69,11 @@ Related resources:
 
 **Q: What are the current [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queue to `main`?**
 > A: As an repo admin you can find the up2date list [here](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808):
-> * `Test summary` check from [zeebe-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/zeebe-ci.yml#L575)
->   * faked by [common-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/common-ci.yml#L22) when Zeebe CI is not running due to path filters
+> * `Test summary` check from [ci.yml](https://github.com/camunda/camunda/blob/2ec16f62882f477842d8f736ea39563e61ac45f1/.github/workflows/ci.yml#L457-L458)
+>   * for migration from [zeebe-ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/zeebe-ci.yml) being a required status check
 > * `Operate CI test summary` check from [operate-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/operate-merge-ci.yaml#L22)
->   * never faked
 > * `Tasklist CI test summary` check from [tasklist-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/tasklist-merge-ci.yml#L29)
->   * never faked
 > * ([Unified CI](#unified-ci)) `check-results` check from [ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/ci.yml#L158)
->   * never faked
 >   * eventually will be the only required status check left and include the other workflows' functions, see [#17721](https://github.com/camunda/camunda/issues/17721)
 
 **Q: Do those [required status checks](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808) of `main` guarantee that all commits are green?**
