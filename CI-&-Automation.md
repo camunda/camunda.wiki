@@ -283,3 +283,26 @@ Secrets for the [C8 monorepo CI](https://github.com/camunda/camunda/actions) sho
 Related resources:
 
 * [Vault for GitHub Actions (internal)](https://confluence.camunda.com/display/HAN/CI+Secrets+Self-Service#CISecretsSelfService-GitHubActions)
+
+
+## GitHub Actions Cache
+
+Workflows run by GitHub Actions can avoid repeated downloads of tools and dependencies by using [GitHub Actions Cache](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows). This can shorten or avoid download times, make workflow executions faster, more robust and cheaper.
+
+Important facts about the GHA Cache:
+
+* **size**: 10 GiB
+  * this is small for a monorepo usecase with Java, NodeJS, and many open PRs
+* **access restrictions**: [workflow runs can restore caches created in either the current branch or the default branch](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows#restrictions-for-accessing-a-cache)
+  * caches created for `main` are very useful
+  * caches created on other branches/Pull Requests are of very limited use, can only be used on subsequent builds of same PR
+
+* **cleaning policy**: above 10 GiB, GitHub reserves the right to delete old cache entries any time
+  * counter-intuitive: caches from `main` (more useful than those from PRs) are deleted first if they are the oldest
+
+Observations from practice in the monorepo:
+
+* **size**: can grow to multiple 100 GiB
+  * build errors due to rejected uploads happened at ~500 GiB, see [#18750](https://github.com/camunda/camunda/issues/18750)
+  * metrics available in [CI Health Grafana dashboard (internal)](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo)
+* **cleaning policy**: GitHub runs one nightly cleanup around 4 AM UTC
