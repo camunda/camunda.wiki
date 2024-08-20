@@ -69,8 +69,6 @@ Related resources:
 
 **Q: What are the current [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queue to `main`?**
 > A: As an repo admin you can find the up2date list [here](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808):
-> * `Test summary` check from [ci.yml](https://github.com/camunda/camunda/blob/2ec16f62882f477842d8f736ea39563e61ac45f1/.github/workflows/ci.yml#L457-L458)
->   * for migration from [zeebe-ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/zeebe-ci.yml) being a required status check
 > * `Operate CI test summary` check from [operate-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/operate-merge-ci.yaml#L22)
 > * `Tasklist CI test summary` check from [tasklist-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/tasklist-merge-ci.yml#L29)
 > * ([Unified CI](#unified-ci)) `check-results` check from [ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/ci.yml#L158)
@@ -289,7 +287,7 @@ Related resources:
 
 Workflows run by GitHub Actions can avoid repeated downloads of tools and dependencies by using [GitHub Actions Cache](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows). This can shorten or avoid download times, make workflow executions faster, more robust and cheaper.
 
-Important facts about the GHA Cache:
+Important facts about the GHA cache:
 
 * **size**: 10 GiB
   * this is small for a monorepo usecase with Java, NodeJS, and many open PRs
@@ -303,6 +301,14 @@ Important facts about the GHA Cache:
 Observations from practice in the monorepo:
 
 * **size**: can grow to multiple 100 GiB
-  * build errors due to rejected uploads happened at ~500 GiB, see [#18750](https://github.com/camunda/camunda/issues/18750)
+  * build errors due to rejected uploads happened at ~300 to ~500 GiB, see [#18750](https://github.com/camunda/camunda/issues/18750)
   * metrics available in [CI Health Grafana dashboard (internal)](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo)
 * **cleaning policy**: GitHub runs one nightly cleanup around 4 AM UTC
+
+### Caching Strategy
+
+To make the most efficient use of the limited GHA cache resources available in the monorepo and ensure consistency across many GHA workflows, we follow these guidelines:
+
+1. Docker/BuildKit layers: **don't** write to the GHA cache
+2. Maven dependencies: **do** write to the cache **only** `main` and `stable*` branches
+3. NPM dependencies: TBD
