@@ -311,5 +311,11 @@ Observations from practice in the monorepo:
 To make the most efficient use of the limited GHA cache resources available in the monorepo and ensure consistency across many GHA workflows, we follow these guidelines:
 
 1. Docker/BuildKit layers: **don't** write to the GHA cache
-2. Maven dependencies: **do** write to the cache **only** `main` and `stable*` branches
-3. NPM dependencies: TBD
+2. Java/Maven dependencies: **do** write to the GHA cache **only** from `main` and `stable*` branch builds
+3. NPM/Yarn dependencies: **do** write to the GHA cache **only** from `main` and `stable*` branch builds
+
+Implementation:
+
+* avoid using `cache-from: type=gha` and `cache-to: type=gha` parameters of [docker/build-push-action](https://docs.docker.com/build/ci/github-actions/cache/)
+* use [approach from setup-zeebe composite action](https://github.com/camunda/camunda/blob/892dee34da74747bb3903718c708df21fb08c12c/.github/actions/setup-zeebe/action.yml#L159-L180), since [actions/setup-java](https://github.com/actions/setup-java/?tab=readme-ov-file#caching-packages-dependencies) does _not_ support disabling cache saving on PRs
+* [actions/setup-node](https://github.com/actions/setup-node?tab=readme-ov-file#caching-global-packages-data) does not support disabling cache saving on PRs ([issue](https://github.com/actions/setup-node/issues/663)), TODO: document alternative
