@@ -112,6 +112,7 @@ Workflows that seek inclusion to the unified CI (and thus GitHub required status
   * no CI failures for 10 consecutive builds ([check via filters here](https://github.com/camunda/camunda/actions) or using CI health metrics)
   * disable flaky tests and create a ticket to fix them long-term
 * use [Vault for secret management](#ci-secret-management)
+* follow the [GitHub Actions Cache strategy](#caching-strategy) for the monorepo
 
 If the required short runtime _cannot_ be achieved, consider moving long-running tests into nightly jobs or standalone workflows that are no [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and don't run in the merge queue (to preserve merge velocity).
 
