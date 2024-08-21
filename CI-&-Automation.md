@@ -317,5 +317,5 @@ To make the most efficient use of the limited GHA cache resources available in t
 Implementation:
 
 * avoid using `cache-from: type=gha` and `cache-to: type=gha` parameters of [docker/build-push-action](https://docs.docker.com/build/ci/github-actions/cache/)
-* use [approach from setup-zeebe composite action](https://github.com/camunda/camunda/blob/892dee34da74747bb3903718c708df21fb08c12c/.github/actions/setup-zeebe/action.yml#L159-L180), since [actions/setup-java](https://github.com/actions/setup-java/?tab=readme-ov-file#caching-packages-dependencies) does _not_ support disabling cache saving on PRs
-* [actions/setup-node](https://github.com/actions/setup-node?tab=readme-ov-file#caching-global-packages-data) does not support disabling cache saving on PRs ([issue](https://github.com/actions/setup-node/issues/663)), TODO: document alternative
+* use [approach from setup-zeebe composite action](https://github.com/camunda/camunda/blob/892dee34da74747bb3903718c708df21fb08c12c/.github/actions/setup-zeebe/action.yml#L159-L180) (delivered in [#21423](https://github.com/camunda/camunda/issues/21423)), since [actions/setup-java](https://github.com/actions/setup-java/?tab=readme-ov-file#caching-packages-dependencies) does _not_ support disabling cache saving on PRs
+* wait for [#21424](https://github.com/camunda/camunda/issues/21424) to use, since [actions/setup-node](https://github.com/actions/setup-node?tab=readme-ov-file#caching-global-packages-data) does not support disabling cache saving on PRs ([issue](https://github.com/actions/setup-node/issues/663))
