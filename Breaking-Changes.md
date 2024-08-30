@@ -66,3 +66,45 @@ The previous command will compare the current set of exported symbols against th
 ```go
 gocompat save ./...
 ```
+
+### Protobuf
+
+We use the [buf CLI](https://github.com/bufbuild/buf) to guarantee both source and binary compatibility of our protocol buffer files. On each build, if there are changes a `.proto` file in the repository, we run the [bufbuild/buf-action](https://github.com/bufbuild/buf-action) action.
+
+To avoid building the complete repository (for example, certain vendored folders contain .proto files), at the root of the project, there is a `buf.yaml` configuration file ([see here for a complete reference](https://buf.build/docs/configuration/v2/buf-yaml)). There we define the modules which we want to build.
+
+> [!Note]
+> This means if you add a new module with Protobuf files you want to check, you need to add it to the `buf.yaml` file, and define its compatibility rules.
+
+When there are changes to a `.proto` file, we will run [buf to detect breaking changes](https://buf.build/docs/breaking/overview). The comparison is done based on the type of workflow trigger:
+
+- If it's a PR, the changes are compared against the base branch of the PR.
+- If it's a merge queue, the changes are compared against the target merge branch.
+- If it's a push, the changes are compared against the previous commit.
+
+If you want to test locally that your changes are backwards compatible, you can install `buf` locally, or you can use Docker:
+
+```sh
+> buf breaking --against '.git#branch=main'
+> docker run -v "$(pwd):/workspace" --workdir "/workspace" bufbuild/buf breaking --against '.git#branch=main'
+```
+
+If there are breaking changes, you'll see an error like this:
+
+```
+zeebe/dynamic-config/src/main/resources/proto/topology.proto:12:1:Previously present field "1" with name "version" on message "ClusterTopology" was deleted without reserving the number "1".
+```
+
+#### Bypassing the check
+
+If you wish to allow some breaking changes in a PR, _and you are sure that this is acceptable_, then make sure your PR body contains the following: `BREAKING CHANGE: <justification>`. For example:
+
+```
+This is my super PR. There are many like it, but this one is mine.
+
+BREAKING CHANGE: I remove previously deprecated calls.
+```
+
+How it works is that, for a PR, the check is skipped if the PR body contains `BREAKING CHANGE:` anywhere in it. And for merge queues/push, since the PR body ends up being the merge commit message, the check is skipped if the newest commit message contains `BREAKING CHANGE:` in it.
+
+Note that in PRs, while the check always fetches the latest PR body, the CI job is not triggered when you edit your PR body, so you would have to manually re-run the failed job after adding this to the PR body.
