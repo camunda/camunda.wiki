@@ -110,7 +110,9 @@ Workflows that seek inclusion to the unified CI (and thus GitHub required status
 * instrumented to emit [CI health metrics](#ci-health-metrics)
 * high stability (low flakiness)
   * no CI failures for 10 consecutive builds ([check via filters here](https://github.com/camunda/camunda/actions) or using CI health metrics)
-  * disable flaky tests and create a ticket to fix them long-term
+  * handle flaky tests gracefully, options:
+    1. retry them 3-5 times while staying in the timeout and report them via [`user_reason` to CI health metrics](#ci-health-metrics)
+    2. disable them and create a ticket to fix them long-term
 * use [Vault for secret management](#ci-secret-management)
 * follow the [GitHub Actions Cache strategy](#caching-strategy) for the monorepo
 
@@ -313,9 +315,11 @@ To make the most efficient use of the limited GHA cache resources available in t
 1. Docker/BuildKit layers: **don't** write to the GHA cache
 2. Java/Maven dependencies: **do** write to the GHA cache **only** from `main` and `stable*` branch builds
 3. NPM/Yarn dependencies: **do** write to the GHA cache **only** from `main` and `stable*` branch builds
+4. Golang dependencies: **do** write to the GHA cache **only** from `main` and `stable*` branch builds
 
 Implementation:
 
-* avoid using `cache-from: type=gha` and `cache-to: type=gha` parameters of [docker/build-push-action](https://docs.docker.com/build/ci/github-actions/cache/)
-* use [approach from setup-zeebe composite action](https://github.com/camunda/camunda/blob/892dee34da74747bb3903718c708df21fb08c12c/.github/actions/setup-zeebe/action.yml#L159-L180) (delivered in [#21423](https://github.com/camunda/camunda/issues/21423)), since [actions/setup-java](https://github.com/actions/setup-java/?tab=readme-ov-file#caching-packages-dependencies) does _not_ support disabling cache saving on PRs
-* wait for [#21424](https://github.com/camunda/camunda/issues/21424) to use, since [actions/setup-node](https://github.com/actions/setup-node?tab=readme-ov-file#caching-global-packages-data) does not support disabling cache saving on PRs ([issue](https://github.com/actions/setup-node/issues/663))
+1. do not use `cache-from: type=gha` and `cache-to: type=gha` parameters of [docker/build-push-action](https://docs.docker.com/build/ci/github-actions/cache/)
+2. use [approach from setup-zeebe composite action](https://github.com/camunda/camunda/blob/892dee34da74747bb3903718c708df21fb08c12c/.github/actions/setup-zeebe/action.yml#L159-L180) (delivered in [#21423](https://github.com/camunda/camunda/issues/21423)), since [actions/setup-java](https://github.com/actions/setup-java/?tab=readme-ov-file#caching-packages-dependencies) does _not_ support disabling cache saving on PRs
+3. use [setup-yarn-cache](https://github.com/camunda/camunda/tree/main/.github/actions/setup-yarn-cache) action, see [usage example in #21607](https://github.com/camunda/camunda/pull/21607)
+4. wait for [#18750](https://github.com/camunda/camunda/issues/18750) to use
