@@ -334,3 +334,8 @@ Available commands:
 * `/ci-problems` comment on a Pull Request:
   * Synopsis: Triggers a [script](https://github.com/camunda/camunda/blob/main/.ci/chatops-commands/ci-problems-analyze.sh) that analyzes all CI runs related to that PR for CI failures and posts summary as new PR comment.
   * Use case: Can be used by any engineer to get actionable hints on how to address CI problems in a PR.
+  * Capabilities:
+    * detect problems with self-hosted runners (incl links to dashboards + Kubernetes logs)
+    * pipeline timeouts
+    * DockerHub connection problems
+    * deep links to GHA logs for generic job failures
