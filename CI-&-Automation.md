@@ -323,3 +323,14 @@ Implementation:
 2. use [approach from setup-zeebe composite action](https://github.com/camunda/camunda/blob/892dee34da74747bb3903718c708df21fb08c12c/.github/actions/setup-zeebe/action.yml#L159-L180) (delivered in [#21423](https://github.com/camunda/camunda/issues/21423)), since [actions/setup-java](https://github.com/actions/setup-java/?tab=readme-ov-file#caching-packages-dependencies) does _not_ support disabling cache saving on PRs
 3. use [setup-yarn-cache](https://github.com/camunda/camunda/tree/main/.github/actions/setup-yarn-cache) action, see [usage example in #21607](https://github.com/camunda/camunda/pull/21607)
 4. wait for [#18750](https://github.com/camunda/camunda/issues/18750) to use
+
+
+## ChatOps
+
+In the [camunda/camunda monorepo](https://github.com/camunda/camunda) certain automated workflows can be triggered by posting comments with commands on GitHub Issues and/or Pull Requests. Those commands are then processed by a [GitHub Actions workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/chatops-command-dispatch.yml).
+
+Available commands:
+
+* `/ci-problems` comment on a Pull Request:
+  * Synopsis: Triggers a [script](https://github.com/camunda/camunda/blob/main/.ci/chatops-commands/ci-problems-analyze.sh) that analyzes all CI runs related to that PR for CI failures and posts summary as new PR comment.
+  * Use case: Can be used by any engineer to get actionable hints on how to address CI problems in a PR.
