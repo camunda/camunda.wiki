@@ -35,3 +35,20 @@ Check for [GitHub Actions outages](https://www.githubstatus.com/).
 ### Solutions
 
 Depends on the kind of failure.
+
+
+## Selfhosted Runner High Disconnect Rate
+
+Disconnected [self-hosted runners](https://confluence.camunda.com/display/HAN/Github+Actions+Self-Hosted+Runners) mean that GHA jobs could not run until success producing failed builds. A high disconnect rate over the last hours can indicate a general CI instability e.g. with infrastructure.
+
+This can block developers and needs to be investigated quickly.
+
+### Troubleshooting
+
+Verify the high rate of disconnected self-hosted runners over the last hours in the [CI Health dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo). Drill down into the list of recent jobs aborted due to self-hosted runner disconnects, check their GHA logs and correlate with potential Kubernetes pod problems.
+
+The `/ci-problems` [command on PRs](https://github.com/camunda/camunda/wiki/CI-&-Automation#chatops) can be helpful to get links to resources.
+
+### Solutions
+
+Depends on the kind of failure.
