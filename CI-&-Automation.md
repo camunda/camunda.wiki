@@ -324,6 +324,23 @@ Implementation:
 3. use [setup-yarn-cache](https://github.com/camunda/camunda/tree/main/.github/actions/setup-yarn-cache) action, see [usage example in #21607](https://github.com/camunda/camunda/pull/21607)
 4. wait for [#18750](https://github.com/camunda/camunda/issues/18750) to use
 
+## Preview Environments
+
+Engineers can request Preview Environments for specific Pull Requests of the C8 monorepo to be available via a designated URL, to allow more thorough testing and demonstration of the product features before the feature branches are merged into the base branch. For the C8 monorepo the components Identity, Operate, Optimize, Tasklist and Zeebe will get provisioned based on the [camunda-platform](https://github.com/camunda/camunda-platform-helm/) Helm chart.
+
+Assign the [`deploy-preview`](https://github.com/camunda/camunda/labels/deploy-preview) label to any PR targeting the `main` branch to request creation of a Preview Environment. Creation may take a while and a PR comment including an URL and additional info will be sent as notification. The creation/update of a Preview Environment may fail for various reasons including:
+
+* compilation errors on any code in the C8 monorepo
+* Docker image build errors
+* backwards incompatible changes in the upstream [camunda-platform](https://github.com/camunda/camunda-platform-helm/) Helm chart
+* bugs preventing successful startup of any included C8 component
+
+Preview Environments are provisioned on cheap but sometimes less reliable hardware to be cost efficient, and can get automatically stopped after inactivity.
+
+Related resources:
+
+* [internal documentation](https://confluence.camunda.com/display/HAN/Preview+Environments)
+
 
 ## ChatOps
 
