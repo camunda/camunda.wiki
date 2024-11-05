@@ -102,7 +102,7 @@ GitHub Actions pipeline code should should be de-duplicated for the same task an
 
 ### Workflow Inclusion Criteria
 
-Workflows that seek inclusion to the unified CI (and thus GitHub required status checks) need to fulfill the following criteria and best practices:
+Workflows that seek inclusion to the Unified CI (and thus GitHub required status checks) need to fulfill the following criteria and best practices:
 
 * runtime of at most 10 minutes
   * set `timeout-minutes: 10` on the job level
@@ -120,27 +120,30 @@ If the required short runtime _cannot_ be achieved, consider moving long-running
 
 ### Implementation
 
-To include a workflow [fitting the criteria](#workflow-inclusion-criteria) into the unified CI the following steps have to be taken for each job of that workflow:
+This section explains how to achieve including a CI check into the Unified CI as a required status check so that it is executed only when relevant files changed in a PR.
 
-1. Define path filter for all file changes that should trigger the new job in this [composite action](https://github.com/camunda/camunda/blob/main/.github/actions/paths-filter/action.yml), make sure to:
+To include a workflow [fitting the criteria](#workflow-inclusion-criteria) into the Unified CI **all** of the following steps have to be taken for each job of that workflow:
+
+1. **Change Detection:** Define path filter for all file changes that should trigger the new job in this [composite action](https://github.com/camunda/camunda/blob/main/.github/actions/paths-filter/action.yml). This information is relevant for the next step, make sure to:
     * Add a new `output` to the [composite action](https://github.com/camunda/camunda/blob/main/.github/actions/paths-filter/action.yml) representing the condition when the new job should be triggered.
     * The output have the same name as the new job it triggers.
     * The output condition should reuse existing filters and combine them as needed.
     * If no matching existing filter, add a new one in a step.
     * Adjust the [`detect-changes` job](https://github.com/camunda/camunda/blob/b46d8ba974152d7b2cf1f1f5dac9585657fda7cb/.github/workflows/ci.yml#L25) to re-expose the new `output` under the same name.
 
-2. Add the job defintion to the [ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/ci.yml) file, by:
+2. **CI Check:** Relies on the previous step to run the new job only if relevant files changed. Add the new job defintion to the [ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/ci.yml) file, by:
     * Following this pattern:
       ```yaml
       descriptive-job-name:
+        # reuse information from change detection on whether to run this job
         if: needs.detect-changes.outputs.descriptive-job-name == 'true'
         needs: [detect-changes]
         runs-on: ubuntu-latest  # or other
-        timeout-minutes: 10
+        timeout-minutes: 10  # or less
         steps:
           - uses: actions/checkout@v4
           #
-          # ...OTHER STEPS HERE...
+          # ...ACTUAL CI CHECK STEPS HERE...
           #
           - name: Observe build status
             if: always()
@@ -156,7 +159,7 @@ To include a workflow [fitting the criteria](#workflow-inclusion-criteria) into 
     * If the new job has many steps, you need to refactor them into a reusable workflow or composite action to keep `ci.yml` lean.
     * Adding [observability for CI health](#ci-health-metrics) is required.
 
-3. Include the new job as `needs` dependency in [check-results](https://github.com/camunda/camunda/blob/b46d8ba974152d7b2cf1f1f5dac9585657fda7cb/.github/workflows/ci.yml#L166) job (required status check)
+3. **Results Check:** Include the new job as `needs` dependency in [`check-results`](https://github.com/camunda/camunda/blob/b46d8ba974152d7b2cf1f1f5dac9585657fda7cb/.github/workflows/ci.yml#L166) job (required status check). This is needed so that the Unified CI is marked as failure if one of its jobs fails.
 
 Related resources:
 
