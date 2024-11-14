@@ -359,3 +359,18 @@ Available commands:
     * pipeline timeouts
     * DockerHub connection problems
     * deep links to GHA logs for generic job failures
+
+
+## Flaky tests
+
+Some Maven modules in the monorepo rerun failing Java tests multiple times (e.g. 3 times, configurable) when they fail and use the [flaky-test-extractor-maven-plugin](https://github.com/zeebe-io/flaky-test-extractor-maven-plugin):
+
+* if a test succeeds at least once during the retries, it is classified as "flaky" by this plugin
+  * flaky tests get reported via [CI Health metrics](#ci-health-metrics) and can be viewed on [the Flaky tests dashboard](https://dashboard.int.camunda.com/d/ae2j69npxh3b4f/flaky-tests-camunda-camunda-monorepo)
+  * **flaky tests do not cause build failures**
+* if a test fails on all retries, it is classified as "failed"
+  * this will cause the whole build to fail
+
+Related resources:
+
+* [the Flaky tests dashboard (internal)](https://dashboard.int.camunda.com/d/ae2j69npxh3b4f/flaky-tests-camunda-camunda-monorepo)
