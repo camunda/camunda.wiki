@@ -69,7 +69,6 @@ Related resources:
 
 **Q: What are the current [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queue to `main`?**
 > A: As an repo admin you can find the up2date list [here](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808):
-> * `Operate CI test summary` check from [operate-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/operate-merge-ci.yaml#L22)
 > * `Tasklist CI test summary` check from [tasklist-merge-ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/tasklist-merge-ci.yml#L29)
 > * ([Unified CI](#unified-ci)) `check-results` check from [ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/ci.yml#L158)
 >   * eventually will be the only required status check left and include the other workflows' functions, see [#17721](https://github.com/camunda/camunda/issues/17721)
