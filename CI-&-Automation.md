@@ -289,6 +289,22 @@ Related resources:
 * [Vault for GitHub Actions (internal)](https://confluence.camunda.com/display/HAN/CI+Secrets+Self-Service#CISecretsSelfService-GitHubActions)
 
 
+## CI Self-Hosted Runners
+
+GitHub offers customers to use their own machines to execute GitHub Action workflows via [self-hosted runners](https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners). We use this feature in cases when more resources are needed than what GitHub can provide or at a cheaper price. See the [internal documentation](https://confluence.camunda.com/display/HAN/Github+Actions+Self-Hosted+Runners) for what is available.
+
+### Usage Guidelines
+
+How to choose which runner to use for a GHA workflow:
+
+1. Use [GitHub-hosted runners](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners) by default (free for public repositories)
+1. Use self-hosted runners (with `-default` name suffix) when a workflow needs:
+    1. more resources than available on GitHub-hosted runners
+    1. ARM CPU architecture
+
+The `-default` self-hosted runners have no durability guarantees which makes them very cheap and the default choice, if GitHub-hosted runners are not sufficient. **Exceptions:** in case of reliability problems one can use the `-longrunning` suffix after approval by Monorepo CI DRI.
+
+
 ## GitHub Actions Cache
 
 Workflows run by GitHub Actions can avoid repeated downloads of tools and dependencies by using [GitHub Actions Cache](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows). This can shorten or avoid download times, make workflow executions faster, more robust and cheaper.
@@ -326,6 +342,7 @@ Implementation:
 2. use [approach from setup-zeebe composite action](https://github.com/camunda/camunda/blob/892dee34da74747bb3903718c708df21fb08c12c/.github/actions/setup-zeebe/action.yml#L159-L180) (delivered in [#21423](https://github.com/camunda/camunda/issues/21423)), since [actions/setup-java](https://github.com/actions/setup-java/?tab=readme-ov-file#caching-packages-dependencies) does _not_ support disabling cache saving on PRs
 3. use [setup-yarn-cache](https://github.com/camunda/camunda/tree/main/.github/actions/setup-yarn-cache) action, see [usage example in #21607](https://github.com/camunda/camunda/pull/21607)
 4. wait for [#18750](https://github.com/camunda/camunda/issues/18750) to use
+
 
 ## Preview Environments
 
