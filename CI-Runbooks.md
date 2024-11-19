@@ -83,4 +83,4 @@ The `/ci-problems` [command on PRs](https://github.com/camunda/camunda/wiki/CI-&
 
 #### Solutions
 
-Depends on the kind of failure.
+Depends on the kind of failure. One option is to use [self-hosted runners with `-longrunning` suffix](https://github.com/camunda/camunda/wiki/CI-&-Automation#ci-self-hosted-runners) that are more stable but also more expensive.
