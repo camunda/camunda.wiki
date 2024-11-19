@@ -299,7 +299,7 @@ How to choose which runner to use for a GHA workflow:
 
 1. Use [GitHub-hosted runners](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners) by default (free for public repositories)
 1. Use self-hosted runners (with `-default` name suffix) when a workflow needs:
-    1. more resources than available on GitHub-hosted runners
+    1. more resources (memory, CPU) than available on GitHub-hosted runners
     1. ARM CPU architecture
 
 The `-default` self-hosted runners have no durability guarantees which makes them very cheap and the default choice, if GitHub-hosted runners are not sufficient. **Exceptions:** in case of reliability problems one can use the `-longrunning` suffix after approval by Monorepo CI DRI.
