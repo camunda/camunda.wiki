@@ -337,9 +337,9 @@ To make the most efficient use of the limited GHA cache resources available in t
 
 Implementation:
 
-1. do not use `cache-from: type=gha` and `cache-to: type=gha` parameters of [docker/build-push-action](https://docs.docker.com/build/ci/github-actions/cache/)
-2. use [approach from setup-zeebe composite action](https://github.com/camunda/camunda/blob/892dee34da74747bb3903718c708df21fb08c12c/.github/actions/setup-zeebe/action.yml#L159-L180) (delivered in [#21423](https://github.com/camunda/camunda/issues/21423)), since [actions/setup-java](https://github.com/actions/setup-java/?tab=readme-ov-file#caching-packages-dependencies) does _not_ support disabling cache saving on PRs
-3. use [setup-yarn-cache](https://github.com/camunda/camunda/tree/main/.github/actions/setup-yarn-cache) action, see [usage example in #21607](https://github.com/camunda/camunda/pull/21607)
+1. do **not** use `cache-from: type=gha` and `cache-to: type=gha` parameters of [docker/build-push-action](https://docs.docker.com/build/ci/github-actions/cache/)
+2. use [setup-maven-cache](https://github.com/camunda/camunda/tree/main/.github/actions/setup-maven-cache) action
+3. use [setup-yarn-cache](https://github.com/camunda/infra-global-github-actions/tree/main/setup-yarn-cache) action, see [usage example in #21607](https://github.com/camunda/camunda/pull/21607)
 4. wait for [#18750](https://github.com/camunda/camunda/issues/18750) to use
 
 
