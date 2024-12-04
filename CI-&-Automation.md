@@ -1,6 +1,14 @@
 This page has information and answers questions around how the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](#renovate) work. It should serve as a knowledge base inclduing FAQ for Camundi and external contributors.
 
 
+## Git Branches
+
+* `main`: permanent branch for feature development of next C8 minor version (GitHub default branch)
+* `stable/*`: long-lived branches for maintenance of past C8 minor versions (deleted on support end)
+* `release/*`: short-lived branches for release activities (helps to achieve code freeze) created from `main` or `stable/*`
+* _any other branch_: (short-lived) branches for feature development to be merged using Pull Requests, via [merge queues](#github-merge-queue)
+
+
 ## Issue Tracking
 
 All problems, bugs and feature requests regarding the CI of the [C8 monorepo CI](https://github.com/camunda/camunda/actions) are tracked using [GitHub Issues](https://github.com/camunda/camunda/issues).
