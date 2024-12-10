@@ -117,6 +117,8 @@ Workflows that seek inclusion to the Unified CI (and thus GitHub required status
     2. disable them and create a ticket to fix them long-term
 * use [Vault for secret management](#ci-secret-management)
 * follow the [GitHub Actions Cache strategy](#caching-strategy) for the monorepo
+* request only actually required [permissions on `GITHUB_TOKEN`](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token)
+  * set `permissions: {}` by default
 
 If the required short runtime _cannot_ be achieved, consider moving long-running tests into nightly jobs or standalone workflows that are no [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and don't run in the merge queue (to preserve merge velocity).
 
@@ -142,6 +144,7 @@ To include a workflow [fitting the criteria](#workflow-inclusion-criteria) into 
         needs: [detect-changes]
         runs-on: ubuntu-latest  # or other
         timeout-minutes: 10  # or less
+        permissions: {}  # unless GITHUB_TOKEN is needed
         steps:
           - uses: actions/checkout@v4
           #
