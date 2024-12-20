@@ -351,7 +351,8 @@ Implementation:
 ### Disable cache restoration for a Pull Request
 
 You can temporarily turn off cache restore functionality in a pull request by using the `/ci-disable-cache` command as described in the ChatOps section. This could be useful to test GHA workflows without the caching mechanism. To restore standard functionality, you need to issue the `/ci-enable-cache` command
-*Note*: disabling cache restore mechanism is only possible on pull requests.
+
+**Note**: disabling cache restore mechanism is only possible on pull requests.
 
 ## Preview Environments
 
