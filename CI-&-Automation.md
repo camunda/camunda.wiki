@@ -382,6 +382,14 @@ Available commands:
     * DockerHub connection problems
     * deep links to GHA logs for generic job failures
 
+* `/ci-disable-cache` comment on a Pull Request:
+  * Synopsis: Adds a new label `ci:no-cache` to the list of labels of the Pull Request and creates a new empty commit to trigger a new CI run without cache restoration.
+  * Use case: Can be used by any engineer to test workflows run from scratch without cache restoration.
+
+* `/ci-enable-cache` comment on a Pull Request:
+  * Synopsis: Removes the `ci:no-cache` label from the list of labels of the Pull Request and creates a new empty commit to trigger a new CI run.
+  * Use case: Complements the `/ci-disable-cache` commands and can be used to restore CI regular cache restoration step.
+
 
 ## Flaky tests
 
