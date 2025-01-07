@@ -117,8 +117,7 @@ Workflows that seek inclusion to the Unified CI (and thus GitHub required status
     2. disable them and create a ticket to fix them long-term
 * use [Vault for secret management](#ci-secret-management)
 * follow the [GitHub Actions Cache strategy](#caching-strategy) for the monorepo
-* request only actually required [permissions on `GITHUB_TOKEN`](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token)
-  * set `permissions: {}` by default
+* follow all [CI Security best practices](#ci-security) for the monorepo
 
 If the required short runtime _cannot_ be achieved, consider moving long-running tests into nightly jobs or standalone workflows that are no [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and don't run in the merge queue (to preserve merge velocity).
 
@@ -353,6 +352,70 @@ Implementation:
 You can temporarily turn off cache restore functionality in a PR by using the `/ci-disable-cache` command as described under [ChatOps](#chatops). This could be useful to test GHA workflows without the caching mechanism. To restore standard functionality, you need to issue the `/ci-enable-cache` command or drop the empty commit.
 
 **Note**: Disabling cache restore mechanism is only possible on PRs.
+
+
+## CI Security
+
+### Permissions of `GITHUB_TOKEN`
+
+Every GHA workflow job is given a `GITHUB_TOKEN` environment variable with a valid GitHub API token by default. This token can have wide permissions which are unnecessary but open up _attack surface_, reducing security.
+
+**Best Practice:** All GHA workflow jobs must request only actually required [permissions on the `GITHUB_TOKEN`](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token). Set `permissions: {}` by default and add what is needed.
+
+### Usage of Third Party GitHub Actions
+
+GitHub Actions has a [large ecosystem of existing useful actions](https://github.com/marketplace) from GitHub and third parties such as other companies and individuals. While reusing existing actions avoids code duplication and maintenance effort for Camunda, it increases the _attack surface_ should any of those actions be hacked to perform malicious tasks.
+
+**Best Practice:** To balance utility with risk, all GHA workflows must follow this policy:
+
+* Use the same action for the same (or similar) automation task.
+* Use actions only from trusted sources (GitHub or small set of select 3rd parties).
+* Move actions from Camundi personal accounts to `camunda` for long-term maintenance, or find replacement.
+
+For `camunda/camunda` GHA workflows we use a GitHub feature to [technically limit which actions can be used](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#allowing-select-actions-and-reusable-workflows-to-run) to:
+
+* Allow actions created by GitHub in the `actions` and `github` organizations.
+* Allow actions in any [Camunda GitHub Enterprise organization](https://github.com/enterprises/camunda/organizations) like `camunda`, `bpmn-io`, etc.
+* Allow specific actions from 3rd parties that we need (full list see below).
+
+If you need to use a 3rd party action not on the list, [create an issue](#issue-tracking) explaining the motivation and tag the Monorepo CI DRI for further discussion.
+
+<details>
+<summary>List of allowed 3rd party actions and reusable workflows</summary>
+YunaBraska/java-info-action,
+aws-actions/configure-aws-credentials,
+blombard/move-to-next-iteration,
+bufbuild/buf-action,
+dlavrenuek/conventional-changelog-action,
+docker/build-push-action,
+docker/login-action,
+docker/metadata-action,
+docker/setup-buildx-action,
+docker/setup-qemu-action,
+dorny/paths-filter,
+google-github-actions/auth,
+google-github-actions/get-gke-credentials,
+hadolint/hadolint-action,
+hashicorp/vault-action,
+hoverkraft-tech/compose-action,
+jwalton/gh-docker-logs,
+korthout/backport-action,
+mavrosxristoforos/get-xml-info,
+misiekhardcore/infra-report-action,
+ncipollo/release-action,
+octokit/*,
+peter-evans/create-or-update-comment,
+peter-evans/slash-command-dispatch,
+s4u/maven-settings-action,
+slackapi/slack-github-action,
+snyk/actions/setup,
+stefanzweifel/git-auto-commit-action,
+test-summary/action,
+tibdex/github-app-token,
+vsgoulart/write-file-action,
+wagoid/commitlint-github-action
+</details>
+
 
 ## Preview Environments
 
