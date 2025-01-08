@@ -368,8 +368,8 @@ GitHub Actions has a [large ecosystem of existing useful actions](https://github
 
 **Best Practice:** To balance utility with risk, all GHA workflows must follow this policy:
 
-* Use the same action for the same (or similar) automation task.
-* Use actions only from trusted sources (GitHub or small set of select 3rd parties).
+* Use the same action for the same (or similar) automation task, see [recipes](https://github.com/camunda/github-actions-recipes).
+* Use actions only from trusted sources (GitHub or small set of select 3rd parties, [settings](https://github.com/camunda/camunda/settings/actions)).
 * Move actions from Camundi personal accounts to `camunda` for long-term maintenance, or find replacement.
 
 For `camunda/camunda` GHA workflows we use a GitHub feature to [technically limit which actions can be used](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#allowing-select-actions-and-reusable-workflows-to-run) to:
