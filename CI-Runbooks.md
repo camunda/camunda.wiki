@@ -60,7 +60,7 @@ This can prevent artifact uploads and needs to be investigated.
 
 #### Troubleshooting
 
-Verify the high rate of unsuccessful GHA jobs (for push to `main`) over the last hours in the [CI Health dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo). Drill down into the list of recent unsuccessful jobs and check their GHA logs for common symptoms and correlate [known issues](https://github.com/camunda/camunda/wiki/CI-&-Automation#issue-tracking).
+Verify the high rate of unsuccessful GHA jobs (for push to `main`) over the last hours in the [CI Health dashboard](htt://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo). Drill down into the list of recent unsuccessful jobs and check their GHA logs for common symptoms and correlate [known issues](https://github.com/camunda/camunda/wiki/CI-&-Automation#issue-tracking).
 
 Check for [GitHub Actions outages](https://www.githubstatus.com/).
 
@@ -71,13 +71,23 @@ Depends on the kind of failure.
 
 ### Selfhosted Runner High Disconnect Rate
 
-Disconnected [self-hosted runners](https://confluence.camunda.com/display/HAN/Github+Actions+Self-Hosted+Runners) mean that GHA jobs could not run until success producing failed builds. A high disconnect rate over the last hours can indicate a general CI instability e.g. with infrastructure.
+Disconnected [self-hosted runners](https://confluence.camunda.com/display/HAN/Github+Actions+Self-Hosted+Runners) mean that GHA jobs could not run until success producing failed builds. A high disconnect rate over the last hours can indicate a general CI instability e.g. with infrastructure or a specific job.
 
 This can block developers and needs to be investigated quickly.
 
 #### Troubleshooting
 
-Verify the high rate of disconnected self-hosted runners over the last hours in the [CI Health dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo). Drill down into the list of recent jobs aborted due to self-hosted runner disconnects, check their GHA logs and correlate with potential Kubernetes pod problems.
+Verify the high rate of disconnected self-hosted runners over the last hours in the [CI Health dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo).
+
+Drill down into the list of recent jobs aborted due to self-hosted runner disconnects. For those jobs check the following:
+
+* the jobs' GHA logs for errors/problems/last command before the disconnect
+* do the jobs have anything in common? Always same branch or same job etc?
+  * If always same job, likely related to the job and not the infrastructure.
+* correlate the job with potential Kubernetes pod or node (`Out of memory: killed ...`) problems, e.g. via GKE logs or K8s events
+  * If node getting shut down, likely related to infrastructure.
+  * If node has Out Of Memory (OOM) kills, likely related to the job needing more resources, e.g. [INC-2230](https://app.incident.io/camunda/incidents/2230).
+
 
 The `/ci-problems` [command on PRs](https://github.com/camunda/camunda/wiki/CI-&-Automation#chatops) can be helpful to get links to resources.
 
