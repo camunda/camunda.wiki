@@ -113,7 +113,7 @@ Workflows that seek inclusion to the Unified CI (and thus GitHub required status
 * high stability (low flakiness)
   * no CI failures for 10 consecutive builds ([check via filters here](https://github.com/camunda/camunda/actions) or using CI health metrics)
   * handle flaky tests gracefully, options:
-    1. retry them 3-5 times while staying in the timeout and report them via [`user_reason` to CI health metrics](#ci-health-metrics)
+    1. retry them 3-5 times while staying in the timeout and report them via [detailed test statistics API](https://github.com/camunda/camunda/pull/26715) to [CI health](#ci-health-metrics)
     2. disable them and create a ticket to fix them long-term
 * use [Vault for secret management](#ci-secret-management)
 * follow the [GitHub Actions Cache strategy](#caching-strategy) for the monorepo
@@ -342,10 +342,10 @@ To make the most efficient use of the limited GHA cache resources available in t
 
 Implementation:
 
-1. do **not** use `cache-from: type=gha` and `cache-to: type=gha` parameters of [docker/build-push-action](https://docs.docker.com/build/ci/github-actions/cache/)
-2. use [setup-maven-cache](https://github.com/camunda/camunda/tree/main/.github/actions/setup-maven-cache) action
-3. use [setup-yarn-cache](https://github.com/camunda/infra-global-github-actions/tree/main/setup-yarn-cache) action, see [usage example in #21607](https://github.com/camunda/camunda/pull/21607)
-4. wait for [#18750](https://github.com/camunda/camunda/issues/18750) to use
+1. Do **not** use `cache-from: type=gha` and `cache-to: type=gha` parameters of [docker/build-push-action](https://docs.docker.com/build/ci/github-actions/cache/).
+2. Use [setup-maven-cache](https://github.com/camunda/camunda/tree/main/.github/actions/setup-maven-cache) action.
+3. Use [setup-yarn-cache](https://github.com/camunda/infra-global-github-actions/tree/main/setup-yarn-cache) action, see [usage example in #21607](https://github.com/camunda/camunda/pull/21607).
+4. No implementation since Golang usage is low.
 
 ### Disable cache restoration for a Pull Request
 
