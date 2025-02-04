@@ -5,8 +5,28 @@ This page has information and answers questions around how the [C8 monorepo CI](
 
 * `main`: permanent branch for feature development of next C8 minor version (GitHub default branch)
 * `stable/*`: long-lived branches for maintenance of past C8 minor versions (deleted on support end)
+  * `stable/8.7` will also receive select new features until April 2025
 * `release/*`: short-lived branches for release activities (helps to achieve code freeze) created from `main` or `stable/*`
 * _any other branch_: (short-lived) branches for feature development to be merged using Pull Requests, via [merge queues](#github-merge-queue)
+
+### Available SNAPSHOT Artifacts
+
+Maven artifacts are available on [Artifactory](https://artifacts.camunda.com/). Docker images are available on [DockerHub](https://hub.docker.com/u/camunda/).
+
+Between [February and April 2025](https://github.com/camunda/camunda/issues/27193):
+
+* Pushed commits to `main` branch produce:
+  * Maven artifacts with version `8.8.0-SNAPSHOT` for all C8 components
+  * Docker images with tag `SNAPSHOT` for [Operate](https://hub.docker.com/r/camunda/operate/tags?name=SNAPSHOT), [Tasklist](https://hub.docker.com/r/camunda/tasklist/tags?name=SNAPSHOT), [Zeebe](https://hub.docker.com/r/camunda/zeebe/tags?name=SNAPSHOT)
+  * Docker images with tag `8-SNAPSHOT` for [Optimize](https://hub.docker.com/r/camunda/optimize/tags?name=8-SNAPSHOT)
+
+* Pushed commits to `stable/8.7` branch produce:
+  * Maven artifacts with version `8.7.0-SNAPSHOT` for Operate, Tasklist, Zeebe
+  * Docker images with tag `8.7.0-SNAPSHOT` for [Operate](https://hub.docker.com/r/camunda/operate/tags?name=8.7.0-SNAPSHOT), [Tasklist](https://hub.docker.com/r/camunda/tasklist/tags?name=8.7.0-SNAPSHOT), [Zeebe](https://hub.docker.com/r/camunda/zeebe/tags?name=8.7.0-SNAPSHOT)
+
+* Pushed commits to `stable/optimize-8.7` branch produce:
+  * Maven artifacts with version `8.7.0-SNAPSHOT` for **Optimize**
+  * Docker images with tag `8.7.0-SNAPSHOT` for **[Optimize](https://hub.docker.com/r/camunda/operate/tags?name=8.7.0-SNAPSHOT)**
 
 
 ## Issue Tracking
