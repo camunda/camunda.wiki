@@ -88,6 +88,10 @@ Drill down into the list of recent jobs aborted due to self-hosted runner discon
   * If node getting shut down, likely related to infrastructure.
   * If node has Out Of Memory (OOM) kills, likely related to the job needing more resources, e.g. [INC-2230](https://app.incident.io/camunda/incidents/2230).
 
+Useful GKE log explorer links where time frame/scale set/runner name should be changed:
+
+* [Last 3h of all workload logs for the `camunda-gcp-perf-core-8-default` scale set](https://console.cloud.google.com/logs/query;query=resource.labels.cluster_name%3D%22camunda-ci%22%0Aresource.labels.namespace_name%3D%22actions-runner-controller%22%0Alabels.%22k8s-pod%2Factions_github_com%2Fscale-set-name%22%3D%22camunda-gcp-perf-core-8-default%22;cursorTimestamp=2025-02-05T11:26:22.209274192Z;duration=PT3H?project=ci-30-162810&inv=1&invt=Abovxw) (runner name can be added in quotes as well)
+* [Last 3h of all control plane logs affecting the `camunda-gcp-perf-core-8-default-t6mr7-runner-c5qwf` runner](https://console.cloud.google.com/logs/query;query=resource.type%3D%22k8s_cluster%22%0Aresource.labels.project_id%3D%22ci-30-162810%22%0Aresource.labels.location%3D%22europe-west1%22%0Aresource.labels.cluster_name%3D%22camunda-ci%22%0A%22camunda-gcp-perf-core-8-default-t6mr7-runner-c5qwf%22%0A;cursorTimestamp=2025-02-04T20:45:26.437021Z;duration=PT3H?project=ci-30-162810&inv=1&invt=Abovvw)
 
 The `/ci-problems` [command on PRs](https://github.com/camunda/camunda/wiki/CI-&-Automation#chatops) can be helpful to get links to resources.
 
