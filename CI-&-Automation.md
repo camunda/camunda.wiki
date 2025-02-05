@@ -473,6 +473,34 @@ Related resources:
 * [internal documentation](https://confluence.camunda.com/display/HAN/Preview+Environments)
 
 
+## Backporting Guidelines
+
+We want crucial security, stability, cost, and other CI improvements applied to all [long-living Git branches](#git-branches) in the C8 monorepo.
+
+### Why we need CI backports
+
+Changes affecting the CI such as introducing new jobs, new observability features or stability fixes are usually developed first on the `main` [branch](#git-branches). We also have several `stable/*` [branches](#git-branches) living for multiple years to release maintenance updates.
+
+Due to how Git branches work, every `stable/*` branch has its own copy of all GHA workflows at the time of forking. Those GHA workflows receive automated [Renovate updates](#renovate) for actions. But every human-made CI change  needs to be at least [considered for manual backporting](#when-to-backport-ci-changes) to ensure that crucial improvements are on all relevant branches.
+
+### How to backport CI changes
+
+Follow [these instructions](https://github.com/camunda/camunda/blob/main/CONTRIBUTING.md#backporting-changes) to backport PRs with CI changes.
+
+It may be required to resolve Git conflicts when backporting CI changes.
+
+### When to backport CI changes
+
+If the CI change matches one of the following:
+
+* is security-related (incl dependency updates, permissions): **MUST** backport to all `stable/*` branches
+* is related to cost reduction, increased reliability or observability like [CI health](#ci-health-metrics): **SHOULD** backport to all `stable/*` branches
+* is a new CI job for new product feature or test cases: backport **only if** the product feature is backported
+* is a new CI feature: backport **only if** required in the ticket
+* is related to an `on: schedule` GHA workflow: **no need** to backport, only works on `main`
+* is related to [Preview Environments](#preview-environments): **no need** to backport, only supported on `main`
+
+
 ## ChatOps
 
 In the [camunda/camunda monorepo](https://github.com/camunda/camunda) certain automated workflows can be triggered by posting comments with commands on GitHub Issues and/or Pull Requests. Those commands are then processed by a [GitHub Actions workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/chatops-command-dispatch.yml).
