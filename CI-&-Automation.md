@@ -494,7 +494,9 @@ It may be required to resolve Git conflicts when backporting CI changes.
 If the CI change matches one of the following:
 
 * is security-related (incl dependency updates, permissions): **MUST** backport to all `stable/*` branches
-* is related to cost reduction, increased reliability or observability like [CI health](#ci-health-metrics): **SHOULD** backport to all `stable/*` branches
+  * e.g. related are [CI Security](#ci-security), [secrets](#ci-secret-management)
+* is related to cost reduction, increased reliability or observability: **SHOULD** backport to all `stable/*` branches
+  * e.g. related are [CI health](#ci-health-metrics), [GHA caching](#caching-strategy), [self-hosted runners](#ci-self-hosted-runners)
 * is a new CI job for new product feature or test cases: backport **only if** the product feature is backported
 * is a new CI feature: backport **only if** required in the ticket
 * is related to an `on: schedule` GHA workflow: **no need** to backport, only works on `main`
