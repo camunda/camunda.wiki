@@ -503,6 +503,46 @@ If the CI change matches one of the following:
 * is related to [Preview Environments](#preview-environments): **no need** to backport, only supported on `main`
 
 
+## Slack Notifications
+
+All CI workflows in the [camunda/camunda monorepo](https://github.com/camunda/camunda) must use the ["C8 Monorepo Notifications" Slack app](https://api.slack.com/apps/A086JM3CTB7/incoming-webhooks). Messages to Slack should be send via webhooks. The webhook URLs are [secrets](#ci-secret-management) and stored in [Vault](https://vault.int.camunda.com/ui/vault/secrets/secret/kv/products%2Fcamunda%2Fci%2Fgithub-actions) for each Slack channel.
+
+If you need to send Slack messages to a channel for which no webhook URL exists yet, reach out via Slack to the Monorepo CI DRI to request one. They then will generate a new webhook URL for the ["C8 Monorepo Notifications" Slack app](https://api.slack.com/apps/A086JM3CTB7/incoming-webhooks) and store it in [Vault](https://vault.int.camunda.com/ui/vault/secrets/secret/kv/products%2Fcamunda%2Fci%2Fgithub-actions).
+
+Webhook URL secrets can be retrieved from [Vault](https://vault.int.camunda.com/ui/vault/secrets/secret/kv/products%2Fcamunda%2Fci%2Fgithub-actions) in GitHub Actions workflows like this:
+
+```yaml
+job-with-notification:
+  steps:
+    - uses: actions/checkout@v4
+
+    - name: Import Secrets
+      id: secrets
+      uses: hashicorp/vault-action@v3
+      with:
+        url: ${{ secrets.VAULT_ADDR }}
+        method: approle
+        roleId: ${{ secrets.VAULT_ROLE_ID }}
+        secretId: ${{ secrets.VAULT_SECRET_ID }}
+        exportEnv: false # we rely on step outputs, no need for environment variables
+        secrets: |
+          secret/data/products/camunda/ci/github-actions SLACK_MYCHANNELNAME_WEBHOOK_URL;
+
+    - name: Send notification
+      uses: slackapi/slack-github-action@v2
+      with:
+        webhook: ${{ steps.secrets.outputs.SLACK_MYCHANNELNAME_WEBHOOK_URL }}
+        webhook-type: webhook-trigger
+        # For posting a rich message using Block Kit
+        payload: |
+          blocks:
+            - type: "section"
+              text:
+                type: "mrkdwn"
+                text: "Hello World"
+```
+
+
 ## ChatOps
 
 In the [camunda/camunda monorepo](https://github.com/camunda/camunda) certain automated workflows can be triggered by posting comments with commands on GitHub Issues and/or Pull Requests. Those commands are then processed by a [GitHub Actions workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/chatops-command-dispatch.yml).
