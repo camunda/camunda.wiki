@@ -576,6 +576,7 @@ Some Maven modules in the monorepo rerun failing Java tests multiple times (e.g.
   * **flaky tests do not cause build failures**
 * if a test fails on all retries, it is classified as "failed"
   * this will cause the whole build to fail
+  * see [the FAQ](#faq) on how to deal with such cases
 
 Related resources:
 
