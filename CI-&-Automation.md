@@ -569,7 +569,7 @@ Available commands:
 
 ## Flaky tests
 
-Some Maven modules in the monorepo rerun failing Java tests multiple times (e.g. 3 times, configurable) when they fail and use the [flaky-test-extractor-maven-plugin](https://github.com/zeebe-io/flaky-test-extractor-maven-plugin):
+Some Maven modules in the monorepo [rerun failing Java tests multiple times](https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html) (e.g. 3 times, configurable) when they fail and use the [flaky-test-extractor-maven-plugin](https://github.com/zeebe-io/flaky-test-extractor-maven-plugin):
 
 * if a test succeeds at least once during the retries, it is classified as "flaky" by this plugin
   * flaky tests get reported via [CI Health metrics](#ci-health-metrics) and can be viewed on [the Flaky tests dashboard](https://dashboard.int.camunda.com/d/ae2j69npxh3b4f/flaky-tests-camunda-camunda-monorepo)
