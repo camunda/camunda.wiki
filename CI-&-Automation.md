@@ -6,7 +6,7 @@ This page has information and answers questions around how the [C8 monorepo CI](
 * `main`: permanent branch for feature development of next C8 minor version (GitHub default branch)
 * `stable/*`: long-lived branches for maintenance of past C8 minor versions (deleted on support end)
   * `stable/8.7` will also receive select new features until April 2025
-* `release/*`: short-lived branches for release activities (helps to achieve code freeze) created from `main` or `stable/*`
+* `release*`: short-lived branches for release activities (helps to achieve code freeze) created from `main` or `stable/*`
 * _any other branch_: (short-lived) branches for feature development to be merged using Pull Requests, via [merge queues](#github-merge-queue)
 
 ### Available SNAPSHOT Artifacts
