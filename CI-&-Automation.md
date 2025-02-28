@@ -138,6 +138,7 @@ Workflows that seek inclusion to the Unified CI (and thus GitHub required status
 * use [Vault for secret management](#ci-secret-management)
 * follow the [GitHub Actions Cache strategy](#caching-strategy) for the monorepo
 * follow all [CI Security best practices](#ci-security) for the monorepo
+* follow the [best practices to handle flaky tests](#flaky-tests)
 
 If the required short runtime _cannot_ be achieved, consider moving long-running tests into nightly jobs or standalone workflows that are no [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and don't run in the merge queue (to preserve merge velocity).
 
@@ -439,6 +440,7 @@ mshick/add-pr-comment@*,
 ncipollo/release-action@*,
 octokit/*@*,
 peter-evans/create-or-update-comment@*,
+peter-evans/find-comment@*,
 peter-evans/slash-command-dispatch@*,
 redhat-actions/oc-login@*,
 rodrigo-lourenco-lopes/move-to-current-iteration@*,
@@ -569,6 +571,18 @@ Available commands:
 
 ## Flaky tests
 
+Tests can be viewed as "flaky" when they are not consistenly passing although neither the source code, nor the test code, nor the environment has been meaningfully changed.
+
+We should aim to have all tests consistently passing, avoid introducing new flaky tests and implement our [observability tooling](#ci-health-metrics) to detect and improve existing flaky tests. This allows for better developer experience and smoother processes like [automated dependency updates](#renovate).
+
+GitHub Action workflows with Maven testing Java code should use the [flaky-test-extractor-maven-plugin](#flaky-test-extractor-maven-plugin) and report the resulting [detailed flaky test statistics](https://github.com/camunda/camunda/issues/26930) to our [CI health](#ci-health-metrics) database.
+
+Related resources:
+
+* [the Flaky tests dashboard (internal)](https://dashboard.int.camunda.com/d/ae2j69npxh3b4f/flaky-tests-camunda-camunda-monorepo)
+
+### flaky-test-extractor-maven-plugin
+
 Some Maven modules in the monorepo [rerun failing Java tests multiple times](https://maven.apache.org/surefire/maven-surefire-plugin/examples/rerun-failing-tests.html) (e.g. 3 times, configurable) when they fail and use the [flaky-test-extractor-maven-plugin](https://github.com/zeebe-io/flaky-test-extractor-maven-plugin):
 
 * if a test succeeds at least once during the retries, it is classified as "flaky" by this plugin
@@ -577,7 +591,3 @@ Some Maven modules in the monorepo [rerun failing Java tests multiple times](htt
 * if a test fails on all retries, it is classified as "failed"
   * this will cause the whole build to fail
   * see [the FAQ](#faq) on how to deal with such cases
-
-Related resources:
-
-* [the Flaky tests dashboard (internal)](https://dashboard.int.camunda.com/d/ae2j69npxh3b4f/flaky-tests-camunda-camunda-monorepo)
