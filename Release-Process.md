@@ -24,7 +24,7 @@ Not in scope of this process are [SNAPSHOT releases](https://github.com/camunda/
   * usually released every 1 month
 * Patch (version format 8.x.y):
   * includes security updates and bug fixes, for production use
-  * usually released every 1 month
+  * usually released every 1 month (or on demand, e.g. if critical CVE needs to be fixed sooner)
 
 ### Artifacts
 
@@ -48,7 +48,9 @@ The C8 monorepo release process is implemented using [BPMN](https://en.wikipedia
 The BPMN models are developed, versioned and tested in [this (internal) repository](https://github.com/camunda/zeebe-engineering-processes/tree/main?tab=readme-ov-file#release-process). BPMN models for noteworthy processes are:
 
 * [Camunda Release Orchestrator](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release_orchestrator.bpmn): starts “Camunda Release” process for different versions based on schedule
+  * is run only for next alpha or minor release
 * [Camunda Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release.bpmn): gathers the required inputs from the [release manager](#dris) and performs the release process including artifact generation, uploads and QA, for a specific version
+* [Camunda Patch Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/patch_release.bpmn): is run for performing patch releases
 
 _Caveat: Some places still refer to those BPMN models as “Zeebe Release (Orchestrator)” although with 8.6+ the processes are responsible for multiple components including Zeebe and C8 webapps._
 
