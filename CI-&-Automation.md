@@ -96,6 +96,7 @@ Related resources:
 **Q: What are the current [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queue to `main`?**
 > A: As an repo admin you can find the up2date list [here](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808):
 > * `check-results` check from [ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/ci.yml#L158) ([Unified CI](#unified-ci))
+> * `CodeQL` check from the [default CodeQL](https://github.com/camunda/camunda/settings/code-scanning/default-setup) setup checking Java, Kotlin, Javascript and Typescript code.
 
 **Q: Do those [required status checks](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808) of `main` guarantee that all commits are green?**
 > A: Yes, for the scope of the [Unified CI](#unified-ci) except for an admin bypass of the merge queue in case of incidents.
