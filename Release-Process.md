@@ -3,9 +3,9 @@ This document will become a knowledge base around the [C8 monorepo](https://gith
 
 ## Scope & Goal
 
-The goal of the C8 monorepo release process is to produce artifacts for patch, alpha and minor version releases of Camunda 8 components like Zeebe and (on 8.6+) most C8 webapps for SaaS and Self-Managed usage in a timely fashion. Optimize is released separately for now.
+The goal of the C8 monorepo release process is to produce artifacts for patch, alpha and minor version releases of Camunda 8 components like Zeebe and (on 8.6+) most C8 webapps for SaaS and Self-Managed usage in a timely fashion. This includes [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-process-test). Optimize is released separately for 8.6 to 8.8 (at least).
 
-It also involves QA activities on release candidate builds to ensure bug-free artifacts on the final artifacts.
+It also involves automated and manual QA activities on release candidate builds to ensure bug-free artifacts on the final artifacts, e.g. certain benchmarks for Zeebe and interactive tests for C8 webapps.
 
 Produced artifacts include Maven artifacts on Maven Central, Docker images on DockerHub, GitHub releases with release notes and announcements.
 
@@ -19,12 +19,15 @@ Not in scope of this process are [SNAPSHOT releases](https://github.com/camunda/
   * includes new features, for production use
   * usually released every 6 months
   * supported for certain time with new patch releases after the minor release
+  * code freeze before the release, to allow QA on a release candidate build
 * [Alpha](https://confluence.camunda.com/display/HAN/Alpha+Releases) (version format 8.x.0-alphaN)
   * includes new features to get early customer feedback, not for production use
   * usually released every 1 month
+  * code freeze before the release, to allow QA on a release candidate build
 * Patch (version format 8.x.y):
   * includes security updates and bug fixes, for production use
   * usually released every 1 month (or on demand, e.g. if critical CVE needs to be fixed sooner)
+  * no code freeze and no release candidate build
 
 ### Artifacts
 
@@ -36,7 +39,6 @@ Not in scope of this process are [SNAPSHOT releases](https://github.com/camunda/
   * <https://hub.docker.com/r/camunda/optimize/>
   * <https://hub.docker.com/r/camunda/camunda/> (future “Single Application” Docker image, not yet used in production)
 * [GitHub releases](https://github.com/camunda/camunda/releases)
-* **TODO: any other artifacts? changelogs? docs?**
 
 
 ## Implementation
@@ -47,10 +49,10 @@ The C8 monorepo release process is implemented using [BPMN](https://en.wikipedia
 
 The BPMN models are developed, versioned and tested in [this (internal) repository](https://github.com/camunda/zeebe-engineering-processes/tree/main?tab=readme-ov-file#release-process). BPMN models for noteworthy processes are:
 
-* [Camunda Release Orchestrator](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release_orchestrator.bpmn): starts “Camunda Release” process for different versions based on schedule
-  * is run only for next alpha or minor release
-* [Camunda Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release.bpmn): gathers the required inputs from the [release manager](#dris) and performs the release process including artifact generation, uploads and QA, for a specific version
-* [Camunda Patch Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/patch_release.bpmn): is run for performing patch releases
+* [Camunda Release Orchestrator](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release_orchestrator.bpmn): gathers the required inputs from the [release manager](#dris), waits for code freeze time and then starts “Camunda Release” process
+  * is run for performing alpha and minor releases
+* [Camunda Patch Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/patch_release.bpmn): is run for performing patch releases, gathers the required inputs from the [release manager](#dris) and then starts “Camunda Release” process
+* [Camunda Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release.bpmn): performs the release process including artifact generation, uploads and QA, for a specific version
 
 _Caveat: Some places still refer to those BPMN models as “Zeebe Release (Orchestrator)” although with 8.6+ the processes are responsible for multiple components including Zeebe and C8 webapps._
 
@@ -75,7 +77,9 @@ Those BPMN models are [tested and deployed from `main` via GitHub Actions](https
 
 ### GitHub Action workflows
 
-Centerpiece is a [reusable workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/camunda-platform-release.yml) on `main` and each `stable/*` branch. That workflow is called e.g. by scheduled jobs for dry runs and also by the actual release process via webhook events, via [dispatch workflows](https://github.com/camunda/camunda/blob/main/.github/workflows/dispatch-release-8-8.yaml).
+Centerpiece for the `camunda/camunda` monorepo is a [reusable workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/camunda-platform-release.yml) on `main` and each `stable/*` branch. That workflow is called e.g. by scheduled jobs for dry runs and also by the actual release process via webhook events, via [dispatch workflows](https://github.com/camunda/camunda/blob/main/.github/workflows/dispatch-release-8-8.yaml).
+
+For [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-process-test) there is automation to build and upload the Maven artifacts, but other steps like creating and merging a release branch are manual.
 
 
 ## Change Management & Testing
@@ -85,7 +89,7 @@ Changes to the release process are done in these steps:
 * Implementation:
   * Check out [this (internal) repository](https://github.com/camunda/zeebe-engineering-processes/tree/main?tab=readme-ov-file#release-process) locally
   * Use the [Desktop Modeler](https://camunda.com/download/modeler/) locally to modify the BPMN models
-  * Adjust/extend the Java unit tests covering the relevant BPMN models
+  * Adjust/extend the Java/Kotlin unit tests covering the relevant BPMN models
   * Create a Pull Request against `main` including screenshots + description to explain the change
 
 * Testing:
@@ -113,7 +117,7 @@ _This section is subject to change in_ [_#28528_](https://github.com/camunda/cam
 
 ### Release Manager
 
-There is one DRI called the (monorepo) “release manager” who oversees all running and newly launched release process instances end-to-end and is responsible for successfully finishing the releases according to their timelines. This DRI rotates every month (Slack groups etc. are manually updated) at the start of the month. Handover notes are [documented in tabs here](https://docs.google.com/document/d/1PYOMGEW5vcIhgDBY_BIe62s4sE26C2EbDqjgSM30URE/edit?tab=t.7bl3xug6y4a3).
+There is one DRI called the “monorepo release manager” who oversees all running and newly launched release process instances end-to-end and is responsible for successfully finishing the releases (8.6+) according to their timelines. This DRI rotates every month (Slack groups etc. are manually updated) at the start of the month. Handover notes are [documented in tabs here](https://docs.google.com/document/d/1PYOMGEW5vcIhgDBY_BIe62s4sE26C2EbDqjgSM30URE/edit?tab=t.7bl3xug6y4a3).
 
 Some tasks during the release process are also taking care of other DRIs. The release manager can also rely on help from medics.
 
@@ -136,6 +140,36 @@ For CI-related changes [these guidelines apply](https://github.com/camunda/camun
 
 
 ## Troubleshooting
+
+### How to correlate [Git commits](https://github.com/camunda/zeebe-engineering-processes/commits) with deployed process version in C8 Operate?
+
+There is currently no way to see metadata (e.g. deploy timestamp) in or [download BPMN XML for a certain version](https://github.com/camunda/camunda/issues/22005 ) from Operate UI.
+
+Workaround: Open a process instance in the Operate UI and use network tab of browser and look at `/xml` endpoint response after a page refresh.
+
+### I lack permissions in the (internal) [Camunda 8 SaaS cluster](https://console.cloud.camunda.io/org/9061128c-7381-4caa-abbe-e97057e0e1eb/cluster/689a796f-7efa-487f-9e44-76ca3a98c77b)?
+
+Reach out via Slack to ask for the permissions.
+
+### How to retry a [camunda-platform-release.yml](camunda-platform-release.yml) job that failed mid-build?
+
+The [camunda-platform-release.yml](camunda-platform-release.yml) GHA workflow uploads artifacts (Maven, Docker) to certain 3rd party services. If it fails unexpectedly after having already uploaded some, but not all artifacts, there is some cleanup needed. Only after the cleanup you can retry safely:
+
+Procedure:
+
+* remove new info on GitHub (reset branch to before new Git commits, delete new Git tag)
+* drop staged Maven artifacts from Maven Central
+* do _nothing_ re Artifactory (artifacts will be overwritten)
+* do _nothing_ re DockerHub (artifacts will be overwritten)
+* retrigger the failing [camunda-platform-release.yml](camunda-platform-release.yml) job
+
+### I want/need to retry/skip certain parts of a BPMN process?
+
+In C8 Operate, you can use [process instance modification](https://docs.camunda.io/docs/components/operate/userguide/process-instance-modification/) to change variables of the process or move to a different activity. If that activity is earlier in the process, it will be retried. If it is later, it will skip intermediate steps.
+
+All of the above operations can be dangerous and lead to unexpected behavior or inconsistencies (outdated/lacking variables, lacking preconditions for later steps, duplicate effects that are visible externally). Proceed with caution and ask another engineer to review beforehand!
+
+### I have another problem?
 
 There is a document with [known problems](https://docs.google.com/document/d/1PYOMGEW5vcIhgDBY_BIe62s4sE26C2EbDqjgSM30URE/edit?tab=t.0) and workarounds (if available) that should be consulted first, alongside with open issues from [Issue Tracking](#issue-tracking). The user tasks of the release process have documentation attached that gives guidance.
 
