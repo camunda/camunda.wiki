@@ -98,3 +98,33 @@ The `/ci-problems` [command on PRs](https://github.com/camunda/camunda/wiki/CI-&
 #### Solutions
 
 Depends on the kind of failure. One option is to use [self-hosted runners with `-longrunning` suffix](https://github.com/camunda/camunda/wiki/CI-&-Automation#ci-self-hosted-runners) that are more stable but also more expensive.
+
+### Merge Queue High Length
+
+A high number of PRs in the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) for the [`main` branch](https://github.com/camunda/camunda/queue/main) means that developers must wait more time to have their PR merged. This increases the chance of the PR becoming outdated, leading to a poor developer experience. It may also indicate congestion and/or CI problems.
+Such a situation can block progress in the monorepo and should be investigated.
+
+#### Troubleshooting
+
+Verify the high number of queued PRs over the last hours in the [CI Health dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo). Drill down into the list of PRs and check their GHA logs for common symptoms and correlate [known issues](https://github.com/camunda/camunda/wiki/CI-&-Automation#issue-tracking).
+
+Check for [GitHub Actions outages](https://www.githubstatus.com/).
+
+#### Solutions
+
+Depends on the kind of failure. In general, quick mitigations/workarounds are preferred to unblock developers before going into root cause detection.
+
+### Merge Queue Eviction Rate
+
+A high number of PR evictions from the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue)  (while waiting to be merge to [`main` branch](https://github.com/camunda/camunda/queue/main)) leads to longer wait times for developers. This increases the chance of PRs becoming outdated and creates frustration due to CI failures.
+It can slow down development in the monorepo and should be addressed promptly.
+
+#### Troubleshooting
+
+Verify the [CI Health dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo) for a high eviction rate over the last few hours. Identify affected PRs and check their GHA logs for common symptoms and correlate [known issues](https://github.com/camunda/camunda/wiki/CI-&-Automation#issue-tracking).
+
+Check for [GitHub Actions outages](https://www.githubstatus.com/).
+
+#### Solutions
+
+Depends on the kind of failure. In general, quick mitigations/workarounds are preferred to unblock developers before going into root cause detection.
