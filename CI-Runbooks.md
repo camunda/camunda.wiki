@@ -116,7 +116,7 @@ Depends on the kind of failure. In general, quick mitigations/workarounds are pr
 
 ### Merge Queue Eviction Rate
 
-A high number of PR evictions from the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue)  (while waiting to be merge to [`main` branch](https://github.com/camunda/camunda/queue/main)) leads to longer wait times for developers. This increases the chance of PRs becoming outdated and creates frustration due to CI failures.
+A high number of PR evictions from the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) (while waiting to be merged into the [main branch](https://github.com/camunda/camunda/queue/main)) typically occurs due to CI failures during the merge queue process. This results in longer wait times for developers, increases the risk of PRs becoming outdated, and contributes to developer frustration.
 It can slow down development in the monorepo and should be addressed promptly.
 
 #### Troubleshooting
