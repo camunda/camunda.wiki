@@ -54,6 +54,8 @@ Try to split commits to help find functional changes:
 - `fix(x): make baz do y`
 
 # Code review guidelines
+In general, reviewers should approve changes once they definitely improve the code, even when those changes are imperfect. This implies that the code does not introduce functionality that isn't agreed upon, doesn't break things, or introduces unacceptable bugs knowingly. At the same time, missed imperfections can be improved upon in future PRs. This way, we add value fast.
+
 Code reviews are necessary to end up with a high quality product, but they can be a medium for volatile debates, lead to frustration or even have negative emotional effects on everyone involved.
 We want to make code reviews a positive experience.
 
