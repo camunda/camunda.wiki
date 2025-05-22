@@ -174,3 +174,15 @@ All of the above operations can be dangerous and lead to unexpected behavior or 
 There is a document with [known problems](https://docs.google.com/document/d/1PYOMGEW5vcIhgDBY_BIe62s4sE26C2EbDqjgSM30URE/edit?tab=t.0) and workarounds (if available) that should be consulted first, alongside with open issues from [Issue Tracking](#issue-tracking). The user tasks of the release process have documentation attached that gives guidance.
 
 If there is still questions, reach out via Slack.
+
+Consider opening an incident for serious issues (see below).
+
+# Incident Process
+
+If you discover serious issues during the Monorepo Release process (while working on any of its subtasks), you can start the incident (per usual process with `/inc` command). 
+
+Please select incident type: `C8 Monorepo CI/Release incident`.
+
+Who can start the incident:
+- Anyone participating in the current release process (Release Manager, QA Engineers, etc.)
+- Anyone from the Orchestration cluster teams
