@@ -7,6 +7,11 @@ The goal of the C8 monorepo release process is to produce artifacts for patch, a
 
 It also involves automated and manual QA activities on release candidate builds to ensure bug-free artifacts on the final artifacts, e.g. certain benchmarks for Zeebe and interactive tests for C8 webapps.
 
+Required inputs:
+
+* version of Identity component to use for any given C8 monorepo release
+* whether a release candidate build and manual QA is necessary for patch releases
+
 Produced artifacts include Maven artifacts on Maven Central, Docker images on DockerHub, GitHub releases with release notes and announcements.
 
 _Caveat: Many places still refer to this process as “Zeebe release process” although with 8.6+ it is the monorepo release process also involving other components like C8 webapps._
@@ -80,6 +85,29 @@ Those BPMN models are [tested and deployed from `main` via GitHub Actions](https
 Centerpiece for the `camunda/camunda` monorepo is a [reusable workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/camunda-platform-release.yml) on `main` and each `stable/*` branch. That workflow is called e.g. by scheduled jobs for dry runs and also by the actual release process via webhook events, via [dispatch workflows](https://github.com/camunda/camunda/blob/main/.github/workflows/dispatch-release-8-8.yaml).
 
 For [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-process-test) there is automation to build and upload the Maven artifacts, but other steps like creating and merging a release branch are manual.
+
+### Best Practices
+
+For BPMN User Tasks:
+
+* [**Assign on creation** automatically](https://docs.camunda.io/docs/components/modeler/bpmn/user-tasks/#assignments) to the correct person for better UX and ownership
+
+For BPMN activities using REST connector:
+
+* Configure **retries** with appropriate interval for idempotent requests, to workaround network problems/short service interruption
+  * e.g. use 3 retries with 10 seconds interval on `GET` requests
+* HTTP **error handling** of the remote API via [escalation events](https://docs.camunda.io/docs/components/modeler/bpmn/escalation-events/)
+  * Also consider using retries for transient errors
+  * e.g. send a notification via Slack in #top-monorepo-release
+* Use **authentication** to avoid API ratelimits of [GitHub](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) and [DockerHub](https://docs.docker.com/docker-hub/usage/) for increased reliability
+
+Calling and integrating with GitHub Actions workflows:
+
+* Use [C8 REST connector](https://docs.camunda.io/docs/components/connectors/protocol/rest/) to [call GitHub REST API to dispatch workflows](https://docs.github.com/en/rest/actions/workflows?apiVersion=2022-11-28#create-a-workflow-dispatch-event)
+* Use GHA `workflow_dispatch` inputs to give custom data as parameters like release branch names or versions
+* Avoid release managers polling for GHA workflow completion either by:
+  * Create 2nd BPMN activity that queries completion in a loop and makes the process wait for GHA
+  * Send a Slack notification from GHA workflow in #top-monorepo-release to notify the release manager
 
 
 ## Change Management & Testing
