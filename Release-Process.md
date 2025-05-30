@@ -239,7 +239,7 @@ Consider opening an incident for serious issues (see below).
 
 If you discover serious issues during the Monorepo Release process (while working on any of its subtasks), you can start the incident (per usual process with `/inc` command in Slack).
 
-Please select incident type: `C8 Monorepo CI/Release incident`.
+Please select incident type: `C8 Monorepo Release incident`.
 
 Who can start the incident:
 - Anyone participating in the current release process (Release Manager, QA Engineers, etc.)
