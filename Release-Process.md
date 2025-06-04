@@ -14,6 +14,8 @@ Required inputs:
 
 Produced artifacts include Maven artifacts on Maven Central, Docker images on DockerHub, GitHub releases with release notes and announcements.
 
+There must not be 2 concurrent releases ongoing with the same major and minor version (e.g. no 8.99.1 and 8.99.2 patch releases at the same time).
+
 _Caveat: Many places still refer to this process as “Zeebe release process” although with 8.6+ it is the monorepo release process also involving other components like C8 webapps._
 
 Not in scope of this process are [SNAPSHOT releases](https://github.com/camunda/camunda/wiki/CI-&-Automation#available-snapshot-artifacts).
