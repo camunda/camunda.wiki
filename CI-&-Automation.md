@@ -647,14 +647,22 @@ There can be many factors influencing that and it is sometimes hard to find the 
 
 ### How to verify that a CI check is robust and stable, not flaky?
 
-Create a dedicated branch `YOURBRANCHNAME` which can be used as a reference for running the CI check later.
+First, create a dedicated branch `YOURBRANCHNAME` which can be used as a reference for running the CI check later.
 
 If you are working on fixing a [flaky test](#flaky-tests), push the code or build pipeline change(s) that you believe remove the flakiness onto that branch.
 
-For CI checks that are part of the [Unified CI's](#unified-ci) `ci.yml`, you can use the [GitHub CLI tool](https://cli.github.com/) (install it first locally) to start repeated runs. Open a new terminal that you can let run in the background, go to your checkout of `camunda/camunda` and execute in `bash` shell:
+Is your CI heck part of the [Unified CI's](#unified-ci) `ci.yml`?
 
-```bash
-for i in {1..10}; do gh workflow run ci.yml --ref YOURBRANCHNAME; done
-```
+1. No, but it runs on Pull Requests. Then you have to create a draft PR for `YOURBRANCHNAME` and manually trigger reruns of the check in question.
 
-After this loop finished, visit https://github.com/camunda/camunda/actions/workflows/ci.yml?query=branch%3AYOURBRANCHNAME and see if there are any failures (indicates lack of robustness.
+2. Yes! Then you can use the [GitHub CLI tool](https://cli.github.com/) to start repeated runs.
+
+    _Optional: remove CI checks you are not interested in from the `ci.yml` on `YOURBRANCHNAME` to speed up the execution and save resources._
+
+    Open a new terminal, go to your checkout of `camunda/camunda` and execute in `bash` shell:
+
+    ```bash
+    for i in {1..10}; do gh workflow run ci.yml --ref YOURBRANCHNAME; done
+    ```
+
+    This loop will take a while (1 hour or more depending on the CI check) so let it run in the background. After it finished, visit https://github.com/camunda/camunda/actions/workflows/ci.yml?query=branch%3AYOURBRANCHNAME and see if there are any failures (indicates lack of robustness).
