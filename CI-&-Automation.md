@@ -129,7 +129,7 @@ Workflows that seek inclusion to the Unified CI (and thus GitHub required status
   * parallize lengthy of tasks and/or use bigger runners for compute intensive tasks
 * instrumented to emit [CI health metrics](#ci-health-metrics)
 * high stability (low flakiness)
-  * no CI failures for 10 consecutive builds ([check via filters here](https://github.com/camunda/camunda/actions) or using CI health metrics)
+  * no CI failures for 10 consecutive builds, see [here how to check it](#how-to-verify-that-a-ci-check-is-robust-and-stable-not-flaky)
   * handle flaky tests gracefully, options:
     1. retry them 3-5 times while staying in the timeout and report them via [detailed test statistics API](https://github.com/camunda/camunda/pull/26715) to [CI health](#ci-health-metrics)
     2. disable them and create a ticket to fix them long-term
@@ -189,9 +189,11 @@ Related resources:
 * entrypoint and main file for pipeline code of unified CI: [ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/ci.yml)
 * see for example how [#19423 (actionlint)](https://github.com/camunda/camunda/pull/19423) and [#19436 (Java unit tests)](https://github.com/camunda/camunda/pull/19436) got added to unified CI
 
+
 ## CI Test Files
 
 ### Ownership
+
 Each CI test file has an owning team. The owning team can be found either through the `CODEOWNERS` file or on the metadata in the file itself. The `CODEOWNERS` file is organized and broken down by team, any additions to the file should follow that convention. The metadata on a GHA workflow file is used by a scraping tool so that it is easy to gather information about the current state of CI. You can look at the metadata for a quick overview of the owning team, where the tests live, how the test is called, and a description of what the file is actually testing
 
 Metadata follows this structure and is placed at the beginning of a GHA workflow file
@@ -203,6 +205,7 @@ Metadata follows this structure and is placed at the beginning of a GHA workflow
 ```
 
 ### Legacy CI
+
 "Legacy CI" is a name for CI tests that has not been migrated to the Unified CI. Legacy tests do not meet the [inclusion criteria for Unified CI](https://github.com/camunda/camunda/wiki/CI-&-Automation#workflow-inclusion-criteria), such as running under 10 minutes.
 
 Tests that are marked as Legacy are to be migrated to Unified CI by the owning team in the future. Once migrated, the test should live inside the `ci.yml` file, or be part of a workflow file that is called by it. The label of "Legacy" should be removed as well
@@ -214,6 +217,7 @@ Names for Legacy tests should be prefixed with `[Legacy] <componentName>` so tha
 The Consolidated Unit Test job in the Unified CI runs unit tests by team and component. (For example, Operate tests owned by the Data Layer team). These tests are run by JUnit5 Suites. Each suite selects which tests to run by package. This enables the CI job to run a sub-set of all tests in a module, so that the tests being run are relevant to the owning team. Any new package for tests should be added to the relevant suite.
 
 Suite names must follow a naming convention of `{componentName}{team}TestSuite`. The composite of the component and and the team is used by the CI job to select which component and team to run the tests for. For example, `OperateCoreFeaturesTestSuite` is used to run Core Features tests on Operate
+
 
 ## Renovate
 
@@ -616,3 +620,41 @@ Some Maven modules in the monorepo [rerun failing Java tests multiple times](htt
 * if a test fails on all retries, it is classified as "failed"
   * this will cause the whole build to fail
   * see [the FAQ](#faq) on how to deal with such cases
+
+
+## Troubleshooting
+
+### How to deal with CI alerts that fire?
+
+Follow the Monorepo CI medic routines and check out the available [CI runbooks](https://github.com/camunda/camunda/wiki/CI-Runbooks) for each alert.
+
+### Why is my CI check failing?
+
+There can be many factors influencing that and it is sometimes hard to find the root caues. Below list should provide guidance:
+
+1. Try to rerun the failing CI check(s) at least to overcome transient problems.
+1. If on a Pull Request, consider whether the code changes on that Pull Request might cause the CI check failure.
+1. Check if there is an [open issue](#issue-tracking) about that failing CI check, e.g. by searching for the error message.
+1. [Ask Copilot about the failure](https://github.blog/changelog/2025-01-15-copilot-users-can-ask-about-a-failed-actions-job-ga/) using the `Explain error` button
+    * If this doesn't work, find and google the error message.
+1. If the failing CI checks are **not** part of the [Unified CI](#unified-ci), contact their [owner](#ci-test-files) and see if those CI checks are known to be unstable or flaky.
+    * Technically, failing CI checks **outside** the Unified CI do not prevent merging a PR. If the owners of those failing CI checks agree, you can still merge.
+1. If your PR is removed from the merge queue, check if concurrently there was another PR merged that changes code which your code depends on (e.g. leading to compilation errors in the merge queue).
+1. If a check from the Unified CI is failing on `main` or a stable branch, try to find the [first build](https://github.com/camunda/camunda/actions/workflows/ci.yml?query=branch%3Amain) with that failing check and investigate the recently merged code changes.
+    * Experience shows that most CI check failures are (indirectly) caused by `camunda/camunda` code changes, and not by external factors like 3rd party services or infrastructure.
+    * [CI Health metrics](#ci-health-metrics) can also be used to narrow down the time range, less precise.
+1. Reach out on Slack for help!
+
+### How to verify that a CI check is robust and stable, not flaky?
+
+Create a dedicated branch `YOURBRANCHNAME` which can be used as a reference for running the CI check later.
+
+If you are working on fixing a [flaky test](#flaky-tests), push the code or build pipeline change(s) that you believe remove the flakiness onto that branch.
+
+For CI checks that are part of the [Unified CI's](#unified-ci) `ci.yml`, you can use the [GitHub CLI tool](https://cli.github.com/) (install it first locally) to start repeated runs. Open a new terminal that you can let run in the background, go to your checkout of `camunda/camunda` and execute in `bash` shell:
+
+```bash
+for i in {1..10}; do gh workflow run ci.yml --ref YOURBRANCHNAME; done
+```
+
+After this loop finished, visit https://github.com/camunda/camunda/actions/workflows/ci.yml?query=branch%3AYOURBRANCHNAME and see if there are any failures (indicates lack of robustness.
