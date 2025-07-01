@@ -251,16 +251,21 @@ Who can start the incident:
 
 ## 1. Should I request a patch release or a customer-specific (hotfix) Docker image?
 
-****🔧 Request a customer-specific Docker image (hotfix) when:****
-- The fix has ****not yet been merged**** into main or a stable branch
-- You want to ****test the fix early**** with a specific customer or in an internal environment (e.g., Camunda SaaS dev)
+**🔧 Request a customer-specific Docker image (hotfix) when:**
+
+- The fix has **not yet been merged** into main or a stable branch
+- You want to **test the fix early** with a specific customer or in an internal environment (e.g., Camunda SaaS dev)
 - You are not yet sure if the fix is correct or complete
 
-Note: Hotfixes are ****not part of the official release process**** and ****should not be used as a substitute for patch releases****. Hotfixes should be used by teams to validate a solution without impacting the general release flow.
+➡️ How to: [follow these instructions](https://confluence.camunda.com/x/dwMNE).
 
-****📦 Request a general patch release when:****
+Note: Hotfixes are **not part of the official release process** and **should not be used as a substitute for patch releases**. Hotfixes should be used by teams to validate a solution without impacting the general release flow.
+
+
+**📦 Request a general patch release when:**
+
 - The fix has been merged and verified
 - It’s relevant to all users or addresses a broad issue, not just one customer
-- You’re ready to make the change available in an ****official release****
+- You’re ready to make the change available in an **official release**
 
-The data required to perform a release request and its flow should be addressed on [33736](https://github.com/camunda/camunda/issues/33736)
+➡️ How to: use the `Request Monorepo Patch release` Slack workflow in [this channel](https://camunda.slack.com/archives/C06UWQNCU7M) and fill the form.
