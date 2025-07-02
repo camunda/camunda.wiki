@@ -9,7 +9,7 @@ It also involves automated and manual QA activities on release candidate builds 
 
 Required inputs:
 
-* version of Identity component to use for any given C8 monorepo release
+* version of [camunda-cloud/identity](https://github.com/camunda-cloud/identity) to use for any given C8 monorepo release
 * whether a release candidate build and manual QA is necessary for patch releases
 
 Produced artifacts include Maven artifacts on Maven Central, Docker images on DockerHub, GitHub releases with release notes and announcements.
