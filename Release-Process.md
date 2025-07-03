@@ -56,10 +56,11 @@ The C8 monorepo release process is implemented using [BPMN](https://en.wikipedia
 
 The BPMN models are developed, versioned and tested in [this (internal) repository](https://github.com/camunda/zeebe-engineering-processes/tree/main?tab=readme-ov-file#release-process). BPMN models for noteworthy processes are:
 
-* [Camunda Release Orchestrator](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release_orchestrator.bpmn): gathers the required inputs from the [release manager](#dris), waits for code freeze time and then starts “Camunda Release” process
-  * is run for performing alpha and minor releases
-* [Camunda Patch Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/patch_release.bpmn): is run for performing patch releases, gathers the required inputs from the [release manager](#dris) and then starts “Camunda Release” process
-* [Camunda Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release.bpmn): performs the release process including artifact generation, uploads and QA, for a specific version
+* [Camunda Patch Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/patch_release.bpmn): is run for performing patch releases for versions 8.5 and older. Gathers the required inputs from the [release manager](#dris) and then starts “Camunda Release” process
+* [Camunda Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release.bpmn): Implements a unified release process for all release type since version 8.6:
+- is started by the [release manager](#dris) with all the required inputs. 
+- for non-patch releases waits for code freeze time.
+- performs the release process including artifact generation, uploads and QA, for a specific version
 
 _Caveat: Some places still refer to those BPMN models as “Zeebe Release (Orchestrator)” although with 8.6+ the processes are responsible for multiple components including Zeebe and C8 webapps._
 
@@ -72,7 +73,6 @@ Resources:
 
 Those BPMN models are [tested and deployed from `main` via GitHub Actions](https://github.com/camunda/zeebe-engineering-processes/actions) into an (internal) [Camunda 8 SaaS cluster](https://console.cloud.camunda.io/org/9061128c-7381-4caa-abbe-e97057e0e1eb/cluster/689a796f-7efa-487f-9e44-76ca3a98c77b). Resources:
 
-* [Camunda Release Orchestrator in Operate](https://bru-2.operate.camunda.io/689a796f-7efa-487f-9e44-76ca3a98c77b/operate/processes?process=zeebe-release-orchestrator\&version=all\&active=true\&incidents=true)
 * [Camunda Release process in Operate](https://bru-2.operate.camunda.io/689a796f-7efa-487f-9e44-76ca3a98c77b/operate/processes?process=camunda-release\&version=all\&active=true\&incidents=true)
 * [User tasks in Tasklist](https://bru-2.tasklist.camunda.io/689a796f-7efa-487f-9e44-76ca3a98c77b/tasklist/4503599741306020?filter=all-open) (also included other non-release tasks by Zeebe team)
 
