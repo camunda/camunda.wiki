@@ -20,11 +20,11 @@ Maven artifacts are available on [Artifactory](https://artifacts.camunda.com/) a
 
 * Pushed commits to `stable/8.7` branch produce:
   * Maven artifacts with version `8.7.0-SNAPSHOT` for Operate, Tasklist, Zeebe
-  * Docker images with tag `8.7.0-SNAPSHOT` for [Operate](https://hub.docker.com/r/camunda/operate/tags?name=8.7.0-SNAPSHOT), [Tasklist](https://hub.docker.com/r/camunda/tasklist/tags?name=8.7.0-SNAPSHOT), [Zeebe](https://hub.docker.com/r/camunda/zeebe/tags?name=8.7.0-SNAPSHOT)
+  * Docker images with tag `8.7-SNAPSHOT` for [Operate](https://hub.docker.com/r/camunda/operate/tags?name=8.7-SNAPSHOT), [Tasklist](https://hub.docker.com/r/camunda/tasklist/tags?name=8.7-SNAPSHOT), [Zeebe](https://hub.docker.com/r/camunda/zeebe/tags?name=8.7-SNAPSHOT)
 
 * Pushed commits to `stable/optimize-8.7` branch produce:
   * Maven artifacts with version `8.7.0-SNAPSHOT` for **Optimize**
-  * Docker images with tag `8.7.0-SNAPSHOT` for **[Optimize](https://hub.docker.com/r/camunda/optimize/tags?name=8.7.0-SNAPSHOT)**
+  * Docker images with tag `8.7-SNAPSHOT` for **[Optimize](https://hub.docker.com/r/camunda/optimize/tags?name=8.7-SNAPSHOT)**
 
 
 ## Issue Tracking
