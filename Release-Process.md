@@ -84,7 +84,21 @@ Those BPMN models are [tested and deployed from `main` via GitHub Actions](https
 
 ### GitHub Action workflows
 
-Centerpiece for the `camunda/camunda` monorepo is a [reusable workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/camunda-platform-release.yml) on `main` and each `stable/*` branch. That workflow is called e.g. by scheduled jobs for dry runs and also by the actual release process via webhook events, via [dispatch workflows](https://github.com/camunda/camunda/blob/main/.github/workflows/dispatch-release-8-8.yaml).
+Centerpiece for the `camunda/camunda` monorepo is a [reusable workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/camunda-platform-release.yml) on `main` and each `stable/*` branch. This workflow handles the full release pipeline: building, scanning, publishing artifacts and Docker images, and notifying teams via Slack.
+
+**🔧 How It's Triggered**
+
+Releases are triggered in two ways:
+1. Automatically, for dry runs, using scheduled triggers defined in the workflow itself (no Slack noise here).
+2. Manually, for real releases, by calling the GitHub Actions API directly with a `workflow_dispatch` request.
+
+```
+curl -X POST https://api.github.com/repos/camunda/camunda/actions/workflows/camunda-platform-release.yml/dispatches \
+  -H "Authorization: token $TOKEN" \
+  -d '{"ref": "stable/8.7", "inputs": {"releaseVersion": "8.7.x", "nextDevelopmentVersion": "8.7.y-SNAPSHOT", ...}}'
+```
+
+:memo: This replaces the older `dispatch-release-*` workflows, which have now been removed.
 
 For [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-process-test) there is automation to build and upload the Maven artifacts, but other steps like creating and merging a release branch are manual.
 
