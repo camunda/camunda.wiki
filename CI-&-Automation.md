@@ -624,6 +624,17 @@ Some Maven modules in the monorepo [rerun failing Java tests multiple times](htt
   * see [the FAQ](#faq) on how to deal with such cases
 
 
+## License Checks
+
+We use [FOSSA](https://app.fossa.com/) to check dependencies for license compliance with Camunda's policies in order to detect risks early and be aware of licenses of our BOM.
+
+The scan is performed by a GitHub Actions workflows for:
+
+* each tag
+* each commit pushed to `main` and `stable*` (8.6+) branches
+* each Pull Request opened against the above branches
+
+
 ## Troubleshooting
 
 ### How to deal with CI alerts that fire?
