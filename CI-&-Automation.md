@@ -388,6 +388,7 @@ To make the most efficient use of the limited GHA cache resources available in t
 2. Java/Maven dependencies: **do** write to the GHA cache **only** from `main` and `stable*` branch builds
 3. NPM/Yarn dependencies: **do** write to the GHA cache **only** from `main` and `stable*` branch builds
 4. Golang dependencies: **do** write to the GHA cache **only** from `main` and `stable*` branch builds
+5. CodeQL automation by GitHub: writes to the GHA cache from Pull Requests (speeds up analysis)
 
 Implementation:
 
