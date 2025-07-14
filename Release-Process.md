@@ -295,5 +295,5 @@ Release process roughly looks like this:
   - commit 2 ([example](https://github.com/camunda/camunda/commit/d8cd12a8fd73c3bf5237c33a9c5fb1ed0c4f9bab)): bumping pom.xml files for the next development version (e.g. `8.8.0-alpha6` -> `8.8.0-SNAPSHOT`)
 
 If one needs to retry the failed release (assuming no need to clear the released artifacts), need to do:
-- delete these two commits from the git history, and the release of the same version repeated
+- delete these two commits from the git history
 - delete the GitHub release and git tag from GitHub
