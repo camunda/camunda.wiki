@@ -283,3 +283,15 @@ Note: Hotfixes are **not part of the official release process** and **should not
 - You’re ready to make the change available in an **official release**
 
 ➡️ How to: use the `Request Monorepo Patch release` Slack workflow in [this channel](https://camunda.slack.com/archives/C06UWQNCU7M) and fill the form.
+
+## 2. What's the git commit mechanics of the maven-release-plugin?
+
+Release process roughly looks like this:
+- release branch is created (forked from `main` or `stable/x.y`)
+- on the release branch, as a part of the release process, maven-release-plugin creates 2 commits sequentially:
+  - commit 1 ([example](https://github.com/camunda/camunda/commit/472b0d32a15e25c6f494169b10ca4f799b55766c)): bumping pom.xml files to the version we want to release
+    - A git tag for the release (e.g. `8.8.0-alpha6`) is created from this commit
+    - The release is built from this commit.
+  - commit 2 ([example](https://github.com/camunda/camunda/commit/d8cd12a8fd73c3bf5237c33a9c5fb1ed0c4f9bab)): bumping pom.xml files for the next development version
+
+If one needs to revert the failed release (assuming no need to clear the released artifacts), these two commits can be deleted from git history, and the release of the same version repeated.
