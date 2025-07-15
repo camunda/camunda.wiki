@@ -36,6 +36,20 @@ Not in scope of this process are [SNAPSHOT releases](https://github.com/camunda/
   * usually released every 1 month (or on demand, e.g. if critical CVE needs to be fixed sooner)
   * no code freeze and no release candidate build
 
+### Release Dependencies
+
+_Caveat: While Optimize is part of the C8 monorepo, it has its own release process separate from the C8 monorepo release process (covers only Operate/Tasklist/Zeebe)._
+
+Component releases that the C8 monorepo releases depend on:
+
+* [camunda-cloud/identity](https://github.com/camunda-cloud/identity)
+
+Components that depend on the C8 monorepo releases:
+
+* C8 SaaS
+* [Helm Chart](https://github.com/camunda/camunda-platform-helm)
+* C8 Optimize
+
 ### Artifacts
 
 * [Maven Central](https://mvnrepository.com/artifact/io.camunda)
@@ -44,7 +58,7 @@ Not in scope of this process are [SNAPSHOT releases](https://github.com/camunda/
   * <https://hub.docker.com/r/camunda/operate/>
   * <https://hub.docker.com/r/camunda/tasklist/>
   * <https://hub.docker.com/r/camunda/optimize/>
-  * <https://hub.docker.com/r/camunda/camunda/> (future “Single Application” Docker image, not yet used in production)
+  * <https://hub.docker.com/r/camunda/camunda/> (future “Single Application” Docker image)
 * [GitHub releases](https://github.com/camunda/camunda/releases)
 
 
@@ -58,7 +72,7 @@ The BPMN models are developed, versioned and tested in [this (internal) reposito
 
 * [Camunda Patch Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/patch_release.bpmn): is run for performing patch releases for versions 8.5 and older. Gathers the required inputs from the [release manager](#dris) and then starts “Camunda Release” process
 * [Camunda Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release.bpmn): Implements a unified release process for all release type since version 8.6:
-  - is started by the [release manager](#dris) with all the required inputs. 
+  - is started by the [release manager](#dris) with all the required inputs.
   - for non-patch releases waits for code freeze time.
   - performs the release process including artifact generation, uploads and QA, for a specific version
 
@@ -89,18 +103,18 @@ Centerpiece for the `camunda/camunda` monorepo is a [reusable workflow](https://
 **🔧 How It's Triggered**
 
 Releases are triggered in two ways:
-1. Automatically, for dry runs, using scheduled triggers defined in the workflow itself (no Slack noise here).
-2. Manually, for real releases, by calling the GitHub Actions API directly with a `workflow_dispatch` request.
 
-```
-curl -X POST https://api.github.com/repos/camunda/camunda/actions/workflows/camunda-platform-release.yml/dispatches \
-  -H "Authorization: token $TOKEN" \
-  -d '{"ref": "stable/8.7", "inputs": {"releaseVersion": "8.7.x", "nextDevelopmentVersion": "8.7.y-SNAPSHOT", ...}}'
-```
+1. For dry runs, by using `on: schedule` triggers defined in the workflow itself (no Slack noise here).
+2. For real releases, by calling the GitHub Actions REST API directly with a `workflow_dispatch` request:
+    ```bash
+    curl -X POST https://api.github.com/repos/camunda/camunda/actions/workflows/camunda-platform-release.yml/dispatches \
+      -H "Authorization: token $TOKEN" \
+      -d '{"ref": "stable/8.7", "inputs": {"releaseVersion": "8.7.x", "nextDevelopmentVersion": "8.7.y-SNAPSHOT", ...}}'
+    ```
 
-:memo: This replaces the older `dispatch-release-*` workflows, which have now been removed.
+📝 This replaces the older `dispatch-release-*` workflows, which have now been removed.
 
-For [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-process-test) there is automation to build and upload the Maven artifacts, but other steps like creating and merging a release branch are manual.
+For [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-process-test) there is automation to create the release branch, build and upload the Maven artifacts, only merging a release branch is manual.
 
 ### Best Practices
 
@@ -171,14 +185,16 @@ _Caveat: Some places still refer to this as “Zeebe release manager” although
 
 ### Others
 
-DRIs from QA: **TODO**
+QA Release Manager: can help with questions around steps the QA team performs.
 
-DRIs from specific components: **TODO: scope of Operate + Tasklist release managers?**
+_Caveat: Not all steps with "QA" in the name mean that the QA team is actually involved, so check twice_
+
+Zeebe Release Manager: can help with Zeebe-specific questions and tasks.
 
 
 ## Backporting Guidelines
 
-**TODO: definition needed**
+We want the release process for all supported versions 8.6+ to be as similar as possible, to reduce maintenance effort, surprises and mental load. Improvements and fixes to the release process should always apply to all supported versions, if possible.
 
 For CI-related changes [these guidelines apply](https://github.com/camunda/camunda/wiki/CI-&-Automation#backporting-guidelines).
 
