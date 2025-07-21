@@ -93,6 +93,10 @@ final String message =
     Second line."""
 ```
 
+#### Avoid unbounded recursion
+
+Often times when we've had a case of unbounded recursion it inevitably results in a support case with a `StackOverflowException`. As a result we avoid unbounded recursion entirely and rely on iterative approaches instead. Recursion is fine, as long as you are 100% sure that there's some reasonable limit to it.
+
 ### Programming Practices in Tests
 These practices are specific to the tests. The practices above also apply here.
 
