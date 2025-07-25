@@ -116,6 +116,48 @@ Releases are triggered in two ways:
 
 For [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-process-test) there is automation to create the release branch, build and upload the Maven artifacts, only merging a release branch is manual.
 
+### Benchmark Tests
+
+**:thinking:  What are the benchmarks**
+
+* There’s a GKE Kubernetes cluster to run the benchmarks:
+    * GCP project: `zeebe-io`, cluster name: `zeebe-cluster`
+    * Run by the Zeebe team
+* This Kubernetes cluster has a monitoring stack installed (Prometheus, Grafana)
+    * There’s a [dashboard](https://grafana.dev.zeebe.io/d/zeebe-medic-benchmark/zeebe-medic-benchmarks?orgId=1&refresh=1m&from=now-24h&to=now&timezone=browser&var-DS_PROMETHEUS=prometheus&var-cluster=$__all&var-namespace=$__all&var-pod=$__all&var-partition=$__all) to observe the status of the benchmarks
+* Every created benchmark has a dedicated namespace in the Kubernetes cluster (e.g. `release-8-7-x`)
+* There's a benchmark for every currently supported ([maintained](https://docs.camunda.io/docs/next/reference/announcements-release-notes/overview/#announcements--release-notes)) version + previously released alpha version.
+* A benchmark is installed/upgraded by this [GHA workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/zeebe-benchmark.yml)
+    * Under the hood, it’s running a `helm install --upgrade` command for a benchmark creation/update
+    * Helm installs a special [Helm chart](https://github.com/camunda/zeebe-benchmark-helm) that is a thin wrapper around the standard Camunda 8 [Helm chart](https://github.com/camunda/camunda-platform-helm), with additional components for benchmark testing (workload generators)
+
+**:leaves: Benchmark flow**
+
+* A benchmark is automatically created via GitHub Action call after a release candidate (RC) is triggered ([GHA workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/zeebe-benchmark.yml))
+    * Benchmark creation applies only to alpha, minor, and major releases.
+    * Patches don't require a new benchmark creation. What is required is to re-use the same namespace + the recently released patch version, and update the the applicable benchmark with the newest patch version.
+* If during the release, new commits are merged into the release branch (major, minor, alpha), the corresponding benchmark needs to be updated to run the code from latest commit of the release branch. 
+* At end end of the release process:
+    * For the alpha/minor/major release, a benchmark for this version is to be updated to its latest image (i.e. no RC running in the benchmark)
+        * E.g. if a version 8.8.0 is released, the benchmark should be running 8.8.0 not 8.8.0-RC1
+        * Additionally, for alpha releases, previous alpha for the current version is to be removed
+            * E.g. if 8.8.0-alpha6 is released, a benchmark for 8.8.0-alpha5 is be removed, for 8.8.0-alpha6 running
+    * For the patch releases, a benchmark for this minor version is to be update to this version)
+        * E.g. if a version 8.7.10 is released, the benchmark for 8.7 (`release-8-7-x`) will be updated to use this version as a part of the 8.7.10 patch release.
+
+**:file_folder: Example**
+
+| Release Version | Benchmark Namespace in Kubernetes | Patch Release | Alpha Release |
+|-----------------|-----------------------------------|---------------|---------------|
+| 8.5.x | release-8-5-x | • Update benchmark to use newly released image version via GHA workflow<br>• Other benchmarks are untouched | (does not happen) |
+| 8.6.x | release-8-6-x | • Update benchmark to use newly released image version via GHA workflow<br>• Other benchmarks are untouched | (does not happen) |
+| 8.7.x | release-8-7-x | • Update benchmark to use newly released image version via GHA workflow<br>• Other benchmarks are untouched | (does not happen) |
+| 8.8.0-alphaN | release-8-8-0-alphaN | (does not happen) | • `release-8.8.0-alphaN` and `release-8.8.0-alpha(N+1)` benchmarks coexist during the release of `release-8.8.0-alpha(N+1)`<br>• after `8.8.0-alpha(N+1)` release → `release-8-8-0-alphaN` is deleted<br>• Other benchmarks are untouched |
+
+More details on how benchmark tests work can be found at:
+https://github.com/camunda/camunda/blob/main/docs/testing/reliability-testing.md
+
+
 ### Best Practices
 
 For BPMN User Tasks:
