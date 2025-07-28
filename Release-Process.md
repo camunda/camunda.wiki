@@ -70,7 +70,7 @@ The C8 monorepo release process is implemented using [BPMN](https://en.wikipedia
 
 The BPMN models are developed, versioned and tested in [this (internal) repository](https://github.com/camunda/zeebe-engineering-processes/tree/main?tab=readme-ov-file#release-process). BPMN models for noteworthy processes are:
 
-* [Camunda Patch Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/patch_release.bpmn): is run for performing patch releases for versions 8.5 and older. Gathers the required inputs from the [release manager](#dris) and then starts “Camunda Release” process
+* [Camunda Patch Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/patch_release.bpmn): is run for performing patch releases for versions 8.6+. Gathers the required inputs from the [release manager](#dris) and then starts “Camunda Release” process
 * [Camunda Release](https://github.com/camunda/zeebe-engineering-processes/blob/main/src/main/resources/release/camunda_release.bpmn): Implements a unified release process for all release type since version 8.6:
   - is started by the [release manager](#dris) with all the required inputs.
   - for non-patch releases waits for code freeze time.
