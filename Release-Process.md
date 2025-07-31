@@ -355,3 +355,21 @@ Release process roughly looks like this:
 If one needs to retry the failed release (assuming no need to clear the released artifacts), need to do:
 - delete these two commits from the git history
 - delete the GitHub release and git tag from GitHub
+
+## 3. How do Monorepo releases relate to the Big Release Train?
+
+The Monorepo release produces core backend artifacts, while the Big Release Train bundles downstream services and UI components. The train can only depart once the Monorepo artifacts are confirmed as released.
+
+While Monorepo (camunda/camunda) releases artifacts for:
+* Operate
+* Tasklist
+* Zeebe
+* Camunda
+
+The big release train releases:
+* Identity Management Component (camunda-cloud/identity)
+* Connectors (camunda/connectors)
+* Web Modeler (camunda/web-modeler)
+* Monorepo ⭐ ← _can only be done once monorepo artifacts are released (information gathered by `confirm-success-release-train` form)_
+* Optimize (camunda/camunda)
+* Console (camunda/camunda-cloud-management-apps)
