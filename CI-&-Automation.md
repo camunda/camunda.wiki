@@ -508,7 +508,13 @@ wagoid/commitlint-github-action@*,
 
 Engineers can request Preview Environments for specific Pull Requests of the C8 monorepo to be available via a designated URL, to allow more thorough testing and demonstration of the product features before the feature branches are merged into the base branch. For the C8 monorepo the components Identity, Operate, Optimize, Tasklist and Zeebe will get provisioned based on the [camunda-platform](https://github.com/camunda/camunda-platform-helm/) Helm chart.
 
-Assign the [`deploy-preview`](https://github.com/camunda/camunda/labels/deploy-preview) label to any PR targeting the `main` branch to request creation of a Preview Environment. Creation may take a while and a PR comment including an URL and additional info will be sent as notification. The creation/update of a Preview Environment may fail for various reasons including:
+Assign the [`deploy-preview`](https://github.com/camunda/camunda/labels/deploy-preview) label to any PR to request creation of a Preview Environment. The following base branches are supported, with their corresponding Helm chart versions:
+
+- `main` (uses Helm chart version camunda-platform-8.8-13.x)
+- `stable/8.7` (uses Helm chart version camunda-platform-8.7-12.x)
+- `stable/optimize-8.7` (uses Helm chart version camunda-platform-8.7-12.x)
+
+Creation may take a while and a PR comment including an URL and additional info will be sent as notification. The creation/update of a Preview Environment may fail for various reasons including:
 
 * compilation errors on any code in the C8 monorepo
 * Docker image build errors
