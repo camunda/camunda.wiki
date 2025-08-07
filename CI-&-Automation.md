@@ -499,7 +499,6 @@ teleport-actions/setup@*,
 teleport-actions/auth-k8s@*,
 test-summary/action@*,
 tibdex/github-app-token@*,
-vsgoulart/write-file-action@*,
 wagoid/commitlint-github-action@*,
 </details>
 
