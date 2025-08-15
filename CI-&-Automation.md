@@ -77,13 +77,13 @@ Dealing with reported issues that are identified as urgent/**high severity**:
 
 [GitHub Merge Queue](https://github.blog/2023-07-12-github-merge-queue-is-generally-available/) helps automate the Pull Request (PR) merging process by creating a temporary branch for each batch of PRs, running checks against the latest target branch, and merging changes only if the checks pass, ensuring a more streamlined and error-free workflow.
 
-Merge queues exist per branch (one for `main`, one for `stable/8.5`, etc.) in the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and are configured independently via [branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule). So different branches can have different [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) to control which CI workflows must be green to allow merging.
+Merge queues exist per branch (one for `main`, one for `stable/8.7`, etc.) in the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and are configured independently via [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets). So different branches can have different [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) to control which CI workflows must be green to allow merging.
 
 Related resources:
 
 * [GitHub documentation on merge queues](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
 * [Merge queue of `main` branch (PRs and time estimates)](https://github.com/camunda/camunda/queue/main)
-* [Branch protection rule of `main` branch (admin)](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808)
+* [Ruleset for `main` branch](https://github.com/camunda/camunda/rules?ref=refs%2Fheads%2Fmain)
 
 ### FAQ
 
@@ -94,10 +94,10 @@ Related resources:
 > A: Automated software tests increase our confidence into delivering a working software product. Required status checks are a way to technically ensure that engineers get early feedback about potential problems. This way we only merge Pull Requests to `main` branch that will not fail those automated tests impacting quality or other engineers. This also helps with automerging dependency updates using [Renovate](#renovate).
 
 **Q: What are the current [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) for PRs and merge queue to `main`?**
-> A: As an repo admin you can find the up2date list [here](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808):
+> A: You can find the up2date list [here](https://github.com/camunda/camunda/rules?ref=refs%2Fheads%2Fmain):
 > * `check-results` check from [ci.yml](https://github.com/camunda/camunda/blob/df3a8296085cb7bbc1065d86e43f2b77bd02b017/.github/workflows/ci.yml#L158) ([Unified CI](#unified-ci))
 
-**Q: Do those [required status checks](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808) of `main` guarantee that all commits are green?**
+**Q: Do those [required status checks](https://github.com/camunda/camunda/rules?ref=refs%2Fheads%2Fmain) of `main` guarantee that all commits are green?**
 > A: Yes, for the scope of the [Unified CI](#unified-ci) except for an admin bypass of the merge queue in case of incidents.
 
 **Q: My PR had only green checks when I queued it, why was it removed from the merge queue?**
@@ -106,7 +106,7 @@ Related resources:
 
 ## Unified CI
 
-"Unified CI" is the name of an approach to establish _one_ central CI pipeline that runs checks for code changes of the whole monorepo instead of multiple unrelated, side-by-side pipelines for each component in the monorepo.
+"Unified CI" is the name of an approach to establish _one_ central CI pipeline that runs checks for _code changes_ of the whole monorepo instead of multiple unrelated, side-by-side pipelines for each component in the monorepo.
 
 ### Goals
 
@@ -118,7 +118,9 @@ This topic is work-in-progress as part of [#17721](https://github.com/camunda/ca
 
 A full run of the central CI pipeline should take ideally around 15 minutes with individual jobs only taking 10 minutes of runtime at most.
 
-GitHub Actions pipeline code should should be de-duplicated for the same task and moved out from [ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/ci.yml) into other reusable workflows or composite actions to keep the `ci.yml` short and lean.
+GitHub Actions pipeline code should should be de-duplicated for the same task and moved out from [ci.yml](https://github.com/camunda/camunda/blob/main/.github/workflows/ci.yml) into other reusable workflows named `ci-<subtask>.yml` or composite actions to keep the `ci.yml` short and lean.
+
+**Non-goal:** Workflows that don't trigger on code changes will not be part of the Unified CI, like scheduled workflows.
 
 ### Workflow Inclusion Criteria
 
