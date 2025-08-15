@@ -377,13 +377,15 @@ The `-default` self-hosted runners have no durability guarantees which makes the
 
 ## GitHub Actions Cache
 
-Workflows run by GitHub Actions can avoid repeated downloads of tools and dependencies by using [GitHub Actions Cache](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows). This can shorten or avoid download times, make workflow executions faster, more robust and cheaper.
+Workflows run by GitHub Actions can avoid repeated downloads of tools and dependencies by using [GitHub Actions Cache](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching). This can shorten or avoid download times, make workflow executions faster, more robust and cheaper.
+
+There is a [web UI available and a CLI which can be used to view, analyze and delete corrupted cache entries](https://github.blog/changelog/2023-04-10-manage-caches-in-your-actions-workflows-from-web-interface/).
 
 Important facts about the GHA cache:
 
 * **size**: 10 GiB
   * this is small for a monorepo usecase with Java, NodeJS, and many open PRs
-* **access restrictions**: [workflow runs can restore caches created in either the current branch or the default branch](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows#restrictions-for-accessing-a-cache)
+* **access restrictions**: [workflow runs can restore caches created in either the current branch or the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache)
   * caches created for `main` are very useful
   * caches created on other branches/Pull Requests are of very limited use, can only be used on subsequent builds of same PR
 
