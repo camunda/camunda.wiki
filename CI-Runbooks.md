@@ -128,3 +128,30 @@ Check for [GitHub Actions outages](https://www.githubstatus.com/).
 #### Solutions
 
 Depends on the kind of failure. In general, quick mitigations/workarounds are preferred to unblock developers before going into root cause detection.
+
+### Snapshot Artifacts Stale
+
+Snapshot artifacts in DockerHub and Artifactory have not been updated for more than 3 days, indicating potential CI pipeline issues that could block development teams from accessing latest development versions.
+
+#### Troubleshooting
+Check which specific artifacts are stale and investigate any recent CI failures.
+
+#### Solutions
+
+Fix and rerun failing artifact publishing workflows.
+
+### Snapshot Artifacts Missing
+
+Expected snapshot artifacts are completely missing from registries or the artifact-metadata-exporter cannot retrieve metrics, indicating CI infrastructure failures or monitoring issues.
+
+#### Troubleshooting
+
+Check if this is a publishing issue by reviewing recent CI workflow failures, or a monitoring issue by verifying artifact-metadata-exporter service status.
+
+#### Solutions
+
+Fix any CI pipeline publishing issues. You may need to contact Infra team for monitoring issues.
+
+
+
+
