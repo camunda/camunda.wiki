@@ -522,6 +522,7 @@ Engineers can request Preview Environments for specific Pull Requests of the C8 
 Assign the [`deploy-preview`](https://github.com/camunda/camunda/labels/deploy-preview) label to any PR to request creation of a Preview Environment. The following base branches are supported, with their corresponding Helm chart versions:
 
 - `main` (uses Helm chart version camunda-platform-8.8-13.x)
+- `stable/8.8` (uses Helm chart version camunda-platform-8.8-13.x)
 - `stable/8.7` (uses Helm chart version camunda-platform-8.7-12.x)
 - `stable/optimize-8.7` (uses Helm chart version camunda-platform-8.7-12.x)
 
