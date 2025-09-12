@@ -252,6 +252,13 @@ We also want Renovate to **automatically merge** dependency updates when CI is g
 
 We additionally use the [renovate-approve bot](https://github.com/apps/renovate-approve) to circumvent the PR reviewer requirements.
 
+Pull Request labels that have a special meaning for Renovate:
+
+* `dependencies`: added by our Renovate configuration to designate dependency PRs
+* `automerge`: added by our Renovate configuration to designate dependency PRs that should get automatically merged
+* `area/security`: added by our Renovate configuration to designate dependency PRs that fix a security vulnerability
+* `stop-updating`: can be added by humans to tell Renovate to not rebase an open PR anymore (if the change is breaking anyways)
+
 Related resources:
 
 * [Renovate documentation](https://docs.renovatebot.com/)
