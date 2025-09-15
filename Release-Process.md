@@ -136,7 +136,7 @@ For [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-proc
 * A benchmark is automatically created via GitHub Action call after a release candidate (RC) is triggered ([GHA workflow](https://github.com/camunda/camunda/blob/main/.github/workflows/zeebe-benchmark.yml))
     * Benchmark creation applies only to alpha, minor, and major releases.
     * Patches don't require a new benchmark creation. What is required is to re-use the same namespace + the recently released patch version, and update the the applicable benchmark with the newest patch version.
-* If during the release, new commits are merged into the release branch (major, minor, alpha), the corresponding benchmark needs to be updated to run the code from latest commit of the release branch. 
+* If during the release, new commits are merged into the release branch (major, minor, alpha), the corresponding benchmark needs to be updated to run the code from latest commit of the release branch.
 * At end end of the release process:
     * For the alpha/minor/major release, a benchmark for this version is to be updated to its latest image (i.e. no RC running in the benchmark)
         * E.g. if a version 8.8.0 is released, the benchmark should be running 8.8.0 not 8.8.0-RC1
@@ -239,6 +239,26 @@ Zeebe Release Manager: can help with Zeebe-specific questions and tasks.
 We want the release process for all supported versions 8.6+ to be as similar as possible, to reduce maintenance effort, surprises and mental load. Improvements and fixes to the release process should always apply to all supported versions, if possible.
 
 For CI-related changes [these guidelines apply](https://github.com/camunda/camunda/wiki/CI-&-Automation#backporting-guidelines).
+
+
+## Minor Release Considerations
+
+Minor releases happen less often than other release types, so not all steps are automated (yet) in the `camunda/camunda` monorepo:
+
+1. Bump the `pom.xml` versions to `8.(x+1).0-SNAPHOT` on `main`, after the last `release-8.x.0-alphaN` branch is created
+    * This may reveal implicit assumptions or actual bugs in upgrade tests that check for clean upgrade behavior of the software between different minor versions!
+    * This can be done with the following command `./mvnw release:update-versions -DdevelopmentVersion=8.(x+1).0-SNAPSHOT`
+1. Create the `stable/8.x` release branch from latest `release-8.x.0-alphaN`, to enforce code freeze
+    * Ensure all expected SNAPSHOT artifacts are produced correctly.
+1. [Configure `unified-ci-merges-stable-branches` branch protection ruleset](https://github.com/camunda/infra-core/blob/stage/terraform/github/prod/rulesets-camunda-camunda.tf) to include new `stable/8.x` branch
+    * This may need temporary admin permissions for the initial manual push of the new branch.
+1. Bump configured versions in upgrade tests of the previous minor version to `8.x`
+    * TODO: add references to known upgrade tests if possible
+
+Also, we have to do similar steps for the [ZPT repository](https://github.com/camunda/zeebe-process-test) in coordination with stakeholders from Camunda Ex team:
+
+1. Creating `stable/8.x` release branch from `main`, to enforce code freeze
+1. Bumping `pom.xml` versions to `8.(x+1).0-SNAPHOT` on `main`
 
 
 ## Troubleshooting
