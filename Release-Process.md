@@ -157,6 +157,37 @@ For [the ZPT (zeebe-process-test) project](https://github.com/camunda/zeebe-proc
 More details on how benchmark tests work can be found at:
 https://github.com/camunda/camunda/blob/main/docs/testing/reliability-testing.md
 
+### Camunda 8 Testing Clusters
+
+Camunda 8 testing clusters provide isolated environments for validating release builds, executing targeted test flows, and verifying features and bug fixes across all core components. The cluster creation and management processes can be manual or automated depending on the test type and the stage of the monorepo release process.
+
+:satellite: **Cluster Usage Scenarios**
+
+* Component Coverage: Identity, Operate, Optimize, and Tasklist.
+* Pre-release Validation: Isolate new release builds before broad deployment and confirm fixes or features behave as expected.
+* Test Isolation: Support E2E, chaos, benchmark, reliability, andload test types.
+
+:steam_locomotive: **Monorepo Release Process Mapping**
+
+**Manual Clusters**
+
+* Clusters are provisioned manually for manual testing flows. They are used to enable Webapp testing across the four main apps (Identity, Operate, Optimize, and Tasklist). 
+* Manual creation is carried out by QA engineers via UI - soon to be automated by [CAMUNDA-32765](https://github.com/camunda/camunda/issues/32765).
+    * The process follows qa_manual_create_cluster.md.
+* For each Release Candidate, a new manual test cluster generation is created with the current RC version.
+
+**Automated Clusters**
+
+* Automated flows use GitHub workflows like: [zeebe-qa-testbench.yaml](https://github.com/camunda/camunda/blob/main/.github/workflows/zeebe-qa-testbench.yaml) and [zeebe-testbench.yaml](https://github.com/camunda/camunda/blob/main/.github/workflows/zeebe-testbench.yaml) to orchestrate the creation of clusters for benchmark, reliability, E2E, and chaos tests. 
+* The clusters for automated tests are created for every Release Candidate, mirroring the manual flow but managed programmatically. 
+*  [In this documentation](https://github.com/camunda/camunda/blob/main/docs/testing/reliability-testing.md) you can find more about this tests set up.
+
+:busts_in_silhouette: **Ownership and Terminology**
+
+* Manual Test Clusters and Manual Tests: Owned by QA engineers.
+* Automated Test Clusters and Automated Tests: Development & Maintainability owned by the Zeebe team, Release monitoring owned by Monorepo Release Manager, orchestrated via GitHub Actions.
+* Post-release QA: Historically managed by the Monorepo Release Manager. 
+* Terminology Note: The label “QA” is a catch-all for testing steps in the release process, not a strict indicator of team ownership. Consider replacing “QA” with more precise terms such as “Test Validation” or “Release Testing” for documentation clarity. ([CAMUNDA-35223](https://github.com/camunda/camunda/issues/35223))
 
 ### Best Practices
 
