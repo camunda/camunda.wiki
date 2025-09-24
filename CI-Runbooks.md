@@ -152,6 +152,43 @@ Check if this is a publishing issue by reviewing recent CI workflow failures, or
 
 Fix any CI pipeline publishing issues. You may need to contact Infra team for monitoring issues.
 
+### Camunda Helm Chart Integration Test Failure
+
+You may observe one or more of the following:
+
+* Helm install timeout.
+* GitHub Actions step failure at: `Helm - Install - Install Camunda chart` (exit code 201 = installation failed).
+* Warnings about ignored or overridden values in Helm output.
+* Pods in `CrashLoopBackOff`, failing readiness or liveness probes.
+* Pods “Running” but the service is non-functional.
+* Repeated restarts.
+* Supplied values not compliant with required defaults (`values.yaml`).
+
+In essence: the deployment did not complete successfully, at least one core component failed to start, or the CI job timed out before readiness.
+
+#### Troubleshooting
+
+1. Retry the workflow (fast feedback) to confirm if the issue is transient.
+2. Inspect the `Helm - Install - Install Camunda chart` step logs:
+    * Look for hard errors (e.g. validation failures, timeouts).
+    * Warnings like the following one should not be considered blocking unless they directly relate to failed service startup.
+      Example:
+      ```
+        warning: destination for camunda-platform.connectors.security.authentication.oidc.existingSecret is a table. Ignoring non-table value ()
+      ```
+3. Check the `Get failed Pods info` step:
+    * Identify pods in `CrashLoopBackOff`.
+    * Note restart counts.
+    * Search for readiness / liveness / startup probe failures.
+4. If unclear, look for container logs for the failing pod(s).
+
+#### Solution
+
+Possible remediation actions (select based on observed symptom):
+* If Helm install failed (exit code 201): Re-run the job to confirm reproducibility and capture full failure logs.
+* If some component is in CrashLoopBackOff: Inspect logs and redirect the issue to the medic responsible for that component.
+* If components are running but non-functional: Validate operational behavior (not just status); look for configuration alignment with values.yaml.
+
 
 
 
