@@ -291,6 +291,27 @@ Also, we have to do similar steps for the [ZPT repository](https://github.com/ca
 1. Creating `stable/8.x` release branch from `main`, to enforce code freeze
 1. Bumping `pom.xml` versions to `8.(x+1).0-SNAPHOT` on `main`
 
+#### Additional Minor Release Learnings (8.8+)
+
+In addition to the standard steps above, recent minor releases have surfaced several process improvements and considerations worth incorporating into future release cycles:
+
+- **Feature Freeze Communication**
+  - The freeze notice should clearly describe not just alpha branch behavior, but expectations for the entire minor release phase (including post-alpha, backports to `stable/<minor>`, etc.).
+  - Current notice is too narrow; see [engineering-processes#712](https://github.com/camunda/zeebe-engineering-processes/pull/712) and [Slack discussion](https://camunda.slack.com/archives/CHY2S7KDJ/p1758632876658599?thread_ts=1757683374.580399&cid=CHY2S7KDJ).
+  - **Action:** Iterate a more generic, minor-release–aware template for next minor releases.
+
+- **Benchmark Namespace Naming**
+  - Namespace for benchmarks during RCs may become `8-8-0` (when performing RC) instead of the expected `8-8-x`.
+  - Current handling is accepted; document and monitor naming in future minors for reproducibility.
+
+- **Merge-Back Conflicts**
+  - Merge conflicts can occur when merging the release branch back into `stable/<minor>`, especially due to timing of backports versus release branch changes.
+  - Reference: [Slack thread](https://camunda.slack.com/archives/C06UWQNCU7M/p1760046632109499?thread_ts=1760012606.937389&cid=C06UWQNCU7M)
+  - **Action:** Evaluate sources and refine merge sequencing guidelines.
+
+- **Heavy Merge-Back CI Load**
+  - Merge-back PRs currently run almost the full test matrix, resulting in long CI runtimes (see [example run](https://github.com/camunda/camunda/actions/runs/18385775955/job/52383810975)).
+  - **Action:** The task https://github.com/camunda/camunda/issues/39659 was created to fix the existing issue and optimize merge-back test scope or introduce selective module test strategies.
 
 ## Troubleshooting
 
