@@ -25,9 +25,9 @@ This section collects useful information and links for people dealing with incid
 Bypassing the merge queue (for one PR) does not mean *disabling* it entirely, as that would allow other PRs e.g. from Renovate to be automatically merged even though they fail CI.
 
 1. Create a [Pull Request](https://github.com/camunda/camunda/pulls) with your fix, explain why it is needed and why the merge queue needs to be bypassed.
-1. Ask a repository admin to temporarily change the [`unified-ci-*` ruleset for the desired branch](https://github.com/camunda/camunda/settings/rules) to add you to the `Bypass list` and save.
+1. Ask a repository admin to temporarily change the [`unified-ci-merges-*-branch` ruleset for the desired branch](https://github.com/camunda/camunda/settings/rules) to add you to the `Bypass list` and save.
 1. Ask a repository admin to merge your Pull Request with admin override.
-1. Ask a repository admin to temporarily change the [`unified-ci-*` ruleset for the desired branch](https://github.com/camunda/camunda/settings/rules) to remove you to the `Bypass list` and save.
+1. Ask a repository admin to temporarily change the [`unified-ci-merges-*-branch` ruleset for the desired branch](https://github.com/camunda/camunda/settings/rules) to remove you to the `Bypass list` and save.
 
 
 ## Alert Runbooks
