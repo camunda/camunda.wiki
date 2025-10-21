@@ -18,15 +18,16 @@ This section collects useful information and links for people dealing with incid
 
 ### Bypassing GitHub Merge Queue
 
-*When:* If the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) to `main` is not working (reliably) and you need to merge a change to `main` to fix it.
-This could e.g. be the case for fixes to the release process.
+*When:* If the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) to `main` or other `stable/*` branches is not working (reliably) and you need to merge a change to fix an incident. This could e.g. be the case for fixes to the release process.
 
 *What:*
 
+Bypassing the merge queue (for one PR) does not mean *disabling* it entirely, as that would allow other PRs e.g. from Renovate to be automatically merged even though they fail CI.
+
 1. Create a [Pull Request](https://github.com/camunda/camunda/pulls) with your fix, explain why it is needed and why the merge queue needs to be bypassed.
-1. Ask a repository admin to temporarily change the [branch protection rule for `main`](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808) to **uncheck** `Do not allow bypassing the above settings`.
+1. Ask a repository admin to temporarily change the [`unified-ci-*` ruleset for the desired branch](https://github.com/camunda/camunda/settings/rules) to add you to the `Bypass list` and save.
 1. Ask a repository admin to merge your Pull Request with admin override.
-1. Ask a repository admin to change the [branch protection rule for `main`](https://github.com/camunda/camunda/settings/branch_protection_rules/2112808) back and **check** `Do not allow bypassing the above settings` again.
+1. Ask a repository admin to temporarily change the [`unified-ci-*` ruleset for the desired branch](https://github.com/camunda/camunda/settings/rules) to remove you to the `Bypass list` and save.
 
 
 ## Alert Runbooks
