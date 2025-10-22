@@ -190,6 +190,27 @@ Possible remediation actions (select based on observed symptom):
 * If some component is in CrashLoopBackOff: Inspect logs and redirect the issue to the medic responsible for that component.
 * If components are running but non-functional: Validate operational behavior (not just status); look for configuration alignment with values.yaml.
 
+### Check Licenses Workflow High Failure Rate
+
+A high failure rate in `check-licenses.yml` may indicates instability in license check jobs (`analyze/single-app`, `analyze/optimize`, or other `analyze/*` jobs).  
+This does **not block merges**, but it may prevent license issues from being detected/addressed and should be investigated promptly.
+
+> While some failures can be expected for pull requests introducing new licensing issues, main and stable branches should stay free of errors.
+
+#### Troubleshooting
+1. Verify failures in the [CI Health dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo?orgId=1).
+2. Review logs of failed jobs in GitHub Actions:
+   - License validation or dependency scan errors
+   - Network issues
+   - Runner timeouts or OOM errors
+3. Check for recent merges modifying configs (e.g. `check-licenses.yml` and `fossa.yml`).
+4. Confirm GitHub Actions or FOSSA services are operational.
+
+#### Solutions
+- Retry failed jobs to rule out transient issues
+- Fix any broken dependencies or config errors
+- Escalate to Infra if failures persist
+
 
 
 
