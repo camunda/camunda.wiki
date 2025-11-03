@@ -16,6 +16,22 @@ This section collects useful information and links for people dealing with incid
 * [DockerHub status](https://www.dockerstatus.com/) (Docker image push/pull)
 * [Maven Central status](https://status.maven.org/) (Maven artifact up-/downloads)
 
+### Temporarily Disable Tests To Lessen Impact
+
+*When:* There is an incident caused by a flaky or failing test, that causes blockers for many other contributors by e.g. always failing in the merge queue. Make sure that test is safe to disable temporarily.
+
+*What:* Remember these goals during an incident:
+
+1. Stop the bleeding.
+2. Find a proper cure/fix.
+
+In context of CI, many people are waiting for their work to be merged. If there is a workaround for unstability in tests or flakiness, apply the workaround first. Afterwards, you can invest more time into finding well-designed solution for the problem. This will lower stress and unblock others.
+
+One workaround can be temporarily skipping/disabling tests:
+
+* For Java one option is the `@Disabled` JUnit annotation. Locate the source code of the test, add the annotation and raise a Pull Request with your change. You always have to specify the reason and link to an incident/ticket for the proper solution.
+
+
 ### Bypassing GitHub Merge Queue
 
 *When:* If the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) to `main` or other `stable/*` branches is not working (reliably) and you need to merge a change to fix an incident. This could e.g. be the case for fixes to the release process.
@@ -192,7 +208,7 @@ Possible remediation actions (select based on observed symptom):
 
 ### Check Licenses Workflow High Failure Rate
 
-A high failure rate in `check-licenses.yml` may indicates instability in license check jobs (`analyze/single-app`, `analyze/optimize`, or other `analyze/*` jobs).  
+A high failure rate in `check-licenses.yml` may indicates instability in license check jobs (`analyze/single-app`, `analyze/optimize`, or other `analyze/*` jobs).
 This does **not block merges**, but it may prevent license issues from being detected/addressed and should be investigated promptly.
 
 > While some failures can be expected for pull requests introducing new licensing issues, main and stable branches should stay free of errors.
