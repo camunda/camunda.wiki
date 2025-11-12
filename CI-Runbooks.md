@@ -52,21 +52,27 @@ Bypassing the merge queue (for one PR) does not mean *disabling* it entirely, as
 
 ### Merge Queue High Failure Rate
 
-Unsuccessful GHA jobs in the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) to [`main` branch](https://github.com/camunda/camunda/queue/main) mean that PRs cannot get merged. Those same jobs being green is a precondition for enqueuing a PR for the merge queue thus a high failure rate over the last hours can indicate a general CI instability e.g. with infrastructure or remote network services.
+A high rate of unsuccessful runs for a GHA job in the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) to [`main`](https://github.com/camunda/camunda/queue/main) or `stable/8.x` branches mean that PRs cannot get merged.
 
-This can potentially block all developers in the monorepo and needs to be investigated quickly.
+This alert is instanced for each GHA job in the merge queue (`workflow_job` label) and each branch with a merge queue (`merge_queue_branch` label). It only triggers if there is sufficient data to assume a CI blocker is present.
 
-#### Troubleshooting
+Please raise a [C8 Monorepo CI Incident](https://confluence.camunda.com/pages/viewpage.action?spaceKey=HAN&title=C8%20Monorepo%20CI%20Processes#C8MonorepoCIProcesses-CIIncidentManagement) on incident.io or via Slack `/inc` command for each alert instance:
 
-Verify the high rate of unsuccessful GHA jobs (for merge queue) over the last hours in the [CI Health dashboard](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo). Drill down into the list of recent unsuccessful jobs and check their GHA logs for common symptoms and correlate [known issues](https://github.com/camunda/camunda/wiki/CI-&-Automation#issue-tracking).
+* Incident **Title**: `$workflow_job failures block merge queue to $merge_queue_branch`
+* Incident **Description**:
+  * Provide a link to at least one failed build, to aid debugging.
+  * Include a link to the alert and this runbook to explain why the incident was raised.
+* Incident **Severity**: L1 if the failure rate is above 50%, otherwise L2.
 
-Check for [GitHub Actions outages](https://www.githubstatus.com/).
+Once the incident is created, ping the following medic depending on the `workflow_job` label and ask them to assume Incident Commander role in the Slack channel:
 
-If the common symptom says that a job has been cancelled and superseeded by another job, this is a false positive alert and can be ignored. This can happen if users use the "Jump queue" option (discouraged) on their PR which cancels all running jobs since the merge queue order changed.
+* **Core Features** medic: if the job specifies `owner: "Core Features"` in the source code
+* **Data Layer** medic: if the CI job name is ElasticSearch, OpenSearch or RDBMS integration tests
+* **Distributed Systems** medic: if the job name includes "Zeebe"
+* **Identity** medic: if the job name includes "Identity"
+* Monorepo CI medic (yourself): if none of the above applies
 
-#### Solutions
-
-Depends on the kind of failure. In general, quick mitigations/workarounds are preferred to unblock developers before going into root cause detection.
+The above attribution is never 100% accurate so it fine to re-assigne the Incident Commander role as new information becomes available.
 
 
 ### Push `main` High Failure Rate
