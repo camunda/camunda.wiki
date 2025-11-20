@@ -27,14 +27,17 @@ Not in scope of this process are [SNAPSHOT releases](https://github.com/camunda/
   * usually released every 6 months
   * supported for certain time with new patch releases after the minor release
   * code freeze before the release, to allow QA on a release candidate build
+  * source branch is `stable/${minor_version}`
 * [Alpha](https://confluence.camunda.com/display/HAN/Alpha+Releases) (version format 8.x.0-alphaN)
   * includes new features to get early customer feedback, not for production use
   * usually released every 1 month
   * code freeze before the release, to allow QA on a release candidate build
+  * source branch is `main`
 * Patch (version format 8.x.y):
   * includes security updates and bug fixes, for production use
   * usually released every 1 month (or on demand, e.g. if critical CVE needs to be fixed sooner)
   * no code freeze and no release candidate build
+  * source branch is `stable/${minor_version}`
 
 ### Release Dependencies
 
@@ -313,6 +316,10 @@ In addition to the standard steps above, recent minor releases have surfaced sev
 - **Heavy Merge-Back CI Load**
   - Merge-back PRs currently run almost the full test matrix, resulting in long CI runtimes (see [example run](https://github.com/camunda/camunda/actions/runs/18385775955/job/52383810975)).
   - **Action:** The task https://github.com/camunda/camunda/issues/39659 was created to fix the existing issue and optimize merge-back test scope or introduce selective module test strategies.
+
+- **Change of source branch**
+  - For 8.8 minor release the source branch `stable/8.8` based on `release-8.8.0-alpha8`
+  - Currently  an automated script decides the source branch for the release type, in case of change in future release process, the code needs to be adjusted here(will provide proper url for the file after the merge)
 
 ## Troubleshooting
 
