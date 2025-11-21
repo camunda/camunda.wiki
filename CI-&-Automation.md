@@ -400,17 +400,10 @@ Important facts about the GHA cache:
 * **access restrictions**: [workflow runs can restore caches created in either the current branch or the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache)
   * caches created for `main` are very useful
   * caches created on other branches/Pull Requests are of very limited use, can only be used on subsequent builds of same PR
-
-* **cleaning policy**: GitHub reserves the right to delete old cache entries any time when we exceed the 10 GiB total size
+* **cleaning policy**: GitHub will immediately delete old cache entries when we exceed the 10 GiB total size
   * counter-intuitive: caches from `main` (more useful than those from PRs) are deleted first if they are the oldest
 
-Observations from practice in the monorepo:
-
-* **size**: can grow to multiple 100 GiB
-  * In 2025, we didn't encounter any build failures due to rejected uploads even when the total cache size was over 1 TiB - that was different in the past, see [#18750](https://github.com/camunda/camunda/issues/18750)
-  * metrics available in [CI Health Grafana dashboard (internal)](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo)
-* **cleaning policy**:
-  * In 2025, old cache entries seem to be deleted by GitHub all the time - that was also different in the past where GitHub used to run one nightly cleanup around 4 AM UTC.
+Metrics on cache usage are available in [CI Health Grafana dashboard (internal)](https://dashboard.int.camunda.com/d/bdmo5l8puugaoc/ci-health-camunda-camunda-monorepo).
 
 ### Caching Strategy
 
