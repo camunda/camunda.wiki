@@ -19,14 +19,14 @@ If you spot errors in the grouping, reach out to the Monorepo DevOps team!
 
 The DRI for an open Renovate PR is responsible for addressing the dependency upgrade and getting it merged in a timely manner. They are expected to:
 
-* Get necessary information from the changelog and usages from our code base.
+* **Get necessary information** from the changelog and usages from our code base.
     * Reach out to your peers via #team-orchestration-cluster on Slack in case of more questions.
-* Do small adjustments to the code base to accommodate dependencies with breaking changes, ensuring green CI and passing tests.
+* **Do adjustments to the code base** to accommodate dependencies with breaking changes, ensuring green CI and passing tests.
     * Minor and patch updates should almost always be resolved in this way, without an extra ticket.
-* Explore AI-assistance to get breaking changes fixed.
-* Create follow-up tickets for major upgrades or big refactoring tasks, and ensure that those tickets are scheduled within their team's planning.
-* Check [our Renovate configuration](https://github.com/camunda/camunda/blob/main/.github/renovate.json) to make sure updates are as smooth as possible, e.g. by:
+* **Explore AI-assistance** to get breaking changes fixed.
+* If needed, **create follow-up tickets for major upgrades** or big refactoring tasks, and ensure that those tickets are scheduled within their team's planning.
+* **Improve [our Renovate configuration](https://github.com/camunda/camunda/blob/main/.github/renovate.json)** to make sure updates are as smooth as possible, e.g. by:
     * Applying appropriate grouping of similar dependencies (all React components, similar Maven plugins) to reduce number of PRs.
     * Allow auto-merging if possible.
-* Complete the above steps within 3 weeks of their DRI assignment.
+* **Complete above steps within 3 weeks** of the DRI assignment.
     * Reach out to your manager to adjust priorities or find a replacement if the above timeline is not possible.
