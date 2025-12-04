@@ -12,11 +12,15 @@ We have GitHub teams of engineers grouped by expertise:
 * [Monorepo Frontend engineers](https://github.com/orgs/camunda/teams/monorepo-frontend-engineers)
 * [Monorepo DevOps team](https://github.com/orgs/camunda/teams/monorepo-devops-team)
 
+If you spot errors in the grouping, reach out to the Monorepo DevOps team!
+
 
 ## DRI Responsibilities
 
-The DRI for an open Renovate PR is responsible for addressing the dependency upgrade and getting it merged in a timely manner. They should:
+The DRI for an open Renovate PR is responsible for addressing the dependency upgrade and getting it merged in a timely manner. They are expected to:
 
+* Get necessary information from the changelog and usages from our code base.
+    * Reach out to your peers via #team-orchestration-cluster on Slack in case of more questions.
 * Do small adjustments to the code base to accommodate dependencies with breaking changes, ensuring green CI and passing tests.
     * Minor and patch updates should almost always be resolved in this way, without an extra ticket.
 * Explore AI-assistance to get breaking changes fixed.
@@ -25,3 +29,4 @@ The DRI for an open Renovate PR is responsible for addressing the dependency upg
     * Applying appropriate grouping of similar dependencies (all React components, similar Maven plugins) to reduce number of PRs.
     * Allow auto-merging if possible.
 * Complete the above steps within 3 weeks of their DRI assignment.
+    * Reach out to your manager to adjust priorities or find a replacement if the above timeline is not possible.
