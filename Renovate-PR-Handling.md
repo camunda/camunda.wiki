@@ -14,6 +14,10 @@ We have GitHub teams of engineers grouped by expertise:
 
 If you spot errors in the grouping, reach out to the Monorepo DevOps team!
 
+### Automation
+
+We will leverage automation via GitHub Actions to execute the assignment logic in the future. Currently, the assignments are done by a [manually executed script](https://gist.github.com/cmur2/95e320e2e4c3f6208f0f361d882ba572) to allow for quicker iteration.
+
 
 ## DRI Responsibilities
 
