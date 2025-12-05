@@ -89,12 +89,12 @@ Resources:
 
 ### Runtime
 
-Those BPMN models are [tested and deployed from `main` via GitHub Actions](https://github.com/camunda/zeebe-engineering-processes/actions) into an (internal) [Camunda 8 SaaS cluster](https://console.cloud.camunda.io/org/9061128c-7381-4caa-abbe-e97057e0e1eb/cluster/689a796f-7efa-487f-9e44-76ca3a98c77b). Resources:
+Those BPMN models are [tested and deployed from `main` via GitHub Actions](https://github.com/camunda/zeebe-engineering-processes/actions) into an (internal) [Camunda 8 SaaS cluster](https://console.camunda.io/org/9061128c-7381-4caa-abbe-e97057e0e1eb/cluster/a5d45cd5-3aad-48a4-9fe1-2d25d8e0b5a6). Resources:
 
-* [Camunda Release process in Operate](https://bru-2.operate.camunda.io/689a796f-7efa-487f-9e44-76ca3a98c77b/operate/processes?process=camunda-release\&version=all\&active=true\&incidents=true)
-* [User tasks in Tasklist](https://bru-2.tasklist.camunda.io/689a796f-7efa-487f-9e44-76ca3a98c77b/tasklist/4503599741306020?filter=all-open) (also included other non-release tasks by Zeebe team)
+* [Camunda Release process in Operate](https://bru-2.operate.camunda.io/a5d45cd5-3aad-48a4-9fe1-2d25d8e0b5a6/operate)
+* [User tasks in Tasklist](https://bru-2.tasklist.camunda.io/a5d45cd5-3aad-48a4-9fe1-2d25d8e0b5a6/tasklist)
 
-[Secrets are configured](https://console.cloud.camunda.io/org/9061128c-7381-4caa-abbe-e97057e0e1eb/cluster/689a796f-7efa-487f-9e44-76ca3a98c77b/secrets) as part of the C8 SaaS cluster and available ones are for APIs of e.g. GitHub, Slack, Opsgenie, Testrail. Used C8 connectors:
+[Secrets are configured](https://console.camunda.io/org/9061128c-7381-4caa-abbe-e97057e0e1eb/cluster/a5d45cd5-3aad-48a4-9fe1-2d25d8e0b5a6/secrets) as part of the C8 SaaS cluster and available ones are for APIs of e.g. GitHub, Slack, Opsgenie, Testrail. Used C8 connectors:
 
 * GitHub Webhook
 * HTTP (for other APIs)
