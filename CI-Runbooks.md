@@ -233,6 +233,39 @@ This does **not block merges**, but it may prevent license issues from being det
 - Fix any broken dependencies or config errors
 - Escalate to Infra if failures persist
 
+### Preview Environment Smoke Test Failure
 
+The [Preview Environment Smoke Test](https://github.com/camunda/camunda/actions/workflows/preview-env-smoke-test.yml) runs weekly on Mondays to verify that preview environment deployments are working correctly. A failure indicates a potential issue with the preview environment infrastructure that could affect developers using the `deploy-preview` label on their PRs.
+
+#### Troubleshooting
+
+1. Check the failed workflow run linked in the Slack notification:
+   - Identify which job failed: `Build Camunda`, `Build Optimize`, or `Deploy Preview Environment`
+
+2. For deployment failures:
+   - Check [ArgoCD](https://argocd.int.camunda.com) for the smoke test app (named `camunda-smoke-<run_number>`).
+     - A URL can be found in the workflow run summary
+   - Look for Kubernetes resource issues (pods not starting, image pull errors, etc)
+   - Verify the preview environment Helm chart in `.ci/preview-environments/charts/c8sm/`
+
+3. **Check for transient issues**:
+   - Re-run the workflow manually via `workflow_dispatch` to confirm whether the issue persists
+
+#### Solutions
+
+- **Build failure**: Investigate recent changes to build configuration or dependencies.
+  - eventually delegate to the corresponding [Medic DRI](https://confluence.camunda.com/spaces/HAN/pages/245403757/C8+Monorepo+CI+Processes#C8MonorepoCIProcesses-Driveresolutionofincidents)
+- **ArgoCD/Kubernetes issue**: Contact the `@infra-medic`.
+- **Helm chart issue**: Review recent changes to `.ci/preview-environments/` and the [camunda-platform Helm chart](https://github.com/camunda/camunda-platform-helm).
+  - This may be resolved by upgrading the Helm chart or by fixing `values.yml` and other configuration files
+  - For the camunda-platform Helm chart, help can be sought from the Self-Managed team
+
+#### Cleanup
+
+If the smoke test environment was not torn down (due to a failure or `skip-teardown`), it will be automatically cleaned up by the [preview-env-clean](https://github.com/camunda/camunda/actions/workflows/preview-env-clean.yml) workflow after 12 hours.
+
+To manually clean up:
+1. Go to [ArgoCD](https://argocd.int.camunda.com/applications?labels=preview-env%3Dsmoke-test).
+2. Delete the corresponding application with the label `preview-env=smoke-test` (`camunda-smoke-<run-number>`), which can be found in the workflow run logs.
 
 
