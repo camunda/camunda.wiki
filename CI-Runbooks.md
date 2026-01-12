@@ -253,13 +253,13 @@ The [Preview Environment Smoke Test](https://github.com/camunda/camunda/actions/
 
 #### Solutions
 
-- **Build/Startup failure**
+- **Component build/startup failure**
   - Investigate recent changes and eventually delegate to the corresponding [Medic DRI](https://confluence.camunda.com/spaces/HAN/pages/245403757/C8+Monorepo+CI+Processes#C8MonorepoCIProcesses-Driveresolutionofincidents)
-- **Infrastructure issue (ArgoCD / K8s cluster)
+- **Infrastructure issue (ArgoCD / K8s cluster)**
   - Contact the Infra Team (`@infra-medic`)
 - **Helm chart issue**
   - Review recent changes to `.ci/preview-environments/` and the [camunda-platform Helm chart](https://github.com/camunda/camunda-platform-helm).
-    - This may be resolved by upgrading the Helm chart or by fixing `values.yml` and/or other configuration files
+    - It may be resolved by upgrading the Helm chart or by fixing `values.yml` and/or other configuration files
     - For issues with the camunda-platform Helm chart, help can be sought from the Distribution team (`@distro-medic`)
 
 
