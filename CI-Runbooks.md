@@ -243,8 +243,8 @@ The [Preview Environment Smoke Test](https://github.com/camunda/camunda/actions/
    - Identify which job failed: `Build Camunda`, `Build Optimize`, or `Deploy Preview Environment`
 
 2. For deployment failures:
-   - Check [ArgoCD](https://argocd.int.camunda.com) for the smoke test app (named `camunda-smoke-<run_number>`).
-     - A URL can be found in the workflow run summary
+   - Check [ArgoCD](https://argocd.int.camunda.com) for the smoke test app (named `camunda-smoke8x-<run_number>`).
+     - Direct URL can be found in the workflow run summary
    - Look for Kubernetes resource issues (pods not starting, image pull errors, etc)
    - Verify the preview environment Helm chart in `.ci/preview-environments/charts/c8sm/`
 
@@ -253,12 +253,15 @@ The [Preview Environment Smoke Test](https://github.com/camunda/camunda/actions/
 
 #### Solutions
 
-- **Build failure**: Investigate recent changes to build configuration or dependencies.
-  - eventually delegate to the corresponding [Medic DRI](https://confluence.camunda.com/spaces/HAN/pages/245403757/C8+Monorepo+CI+Processes#C8MonorepoCIProcesses-Driveresolutionofincidents)
-- **ArgoCD/Kubernetes issue**: Contact the `@infra-medic`.
-- **Helm chart issue**: Review recent changes to `.ci/preview-environments/` and the [camunda-platform Helm chart](https://github.com/camunda/camunda-platform-helm).
-  - This may be resolved by upgrading the Helm chart or by fixing `values.yml` and other configuration files
-  - For the camunda-platform Helm chart, help can be sought from the Self-Managed team
+- **Build/Startup failure**
+  - Investigate recent changes and eventually delegate to the corresponding [Medic DRI](https://confluence.camunda.com/spaces/HAN/pages/245403757/C8+Monorepo+CI+Processes#C8MonorepoCIProcesses-Driveresolutionofincidents)
+- **Infrastructure issue (ArgoCD / K8s cluster)
+  - Contact the Infra Team (`@infra-medic`)
+- **Helm chart issue**
+  - Review recent changes to `.ci/preview-environments/` and the [camunda-platform Helm chart](https://github.com/camunda/camunda-platform-helm).
+    - This may be resolved by upgrading the Helm chart or by fixing `values.yml` and/or other configuration files
+    - For issues with the camunda-platform Helm chart, help can be sought from the Distribution team (`@distro-medic`)
+
 
 #### Cleanup
 
