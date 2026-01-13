@@ -271,6 +271,6 @@ If the smoke test environment was not torn down (due to a failure or `skip-teard
 
 To manually clean up:
 1. Go to [ArgoCD](https://argocd.int.camunda.com/applications?labels=preview-env%3Dsmoke-test)
-2. Delete the corresponding application with the label `preview-env=smoke-test` (`camunda-smoke-<run-number>`), which can be found in the workflow run logs
+2. Delete the corresponding application with labels `preview=smoke-test` and `repo=camunda_camunda` (app name: `camunda-smoke8x-<run-number>`), which can be found in the workflow run logs
 
 
