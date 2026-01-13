@@ -270,7 +270,7 @@ The [Preview Environment Smoke Test](https://github.com/camunda/camunda/actions/
 If the smoke test environment was not torn down (due to a failure or `skip-teardown`), it will be automatically cleaned up by the [preview-env-clean](https://github.com/camunda/camunda/actions/workflows/preview-env-clean.yml) workflow after 12 hours.
 
 To manually clean up:
-1. Go to [ArgoCD](https://argocd.int.camunda.com/applications?labels=preview-env%3Dsmoke-test)
+1. Go to [ArgoCD](https://argocd.int.camunda.com/applications?labels=preview%3Dsmoke-test)
 2. Delete the corresponding application with labels `preview=smoke-test` and `repo=camunda_camunda` (app name: `camunda-smoke8x-<run-number>`), which can be found in the workflow run logs
 
 
