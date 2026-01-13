@@ -261,6 +261,8 @@ The [Preview Environment Smoke Test](https://github.com/camunda/camunda/actions/
   - Review recent changes to `.ci/preview-environments/` and the [camunda-platform Helm chart](https://github.com/camunda/camunda-platform-helm).
     - It may be resolved by upgrading the Helm chart or by fixing `values.yml` and/or other configuration files
     - For issues with the camunda-platform Helm chart, help can be sought from the Distribution team (`@distro-medic`)
+- **Playwright Smoke Tests issue**
+  - Contact the QA team via the `#ask-qa` Slack channel and tag the `@test-automation-team`
 
 
 #### Cleanup
