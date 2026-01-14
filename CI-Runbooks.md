@@ -273,4 +273,27 @@ To manually clean up:
 1. Go to [ArgoCD](https://argocd.int.camunda.com/applications?labels=preview%3Dsmoke-test)
 2. Delete the corresponding application with labels `preview=smoke-test` and `repo=camunda_camunda` (app name: `camunda-smoke8x-<run-number>`), which can be found in the workflow run logs
 
+### Unified CI High Job Runtime
+
+A successful but slow Unified CI GHA job on push, PRs and merge queue to `main` or `stable/8.x` branches makes all engineers wait longer and indicates a [Runtime SLO breach](https://dashboard.int.camunda.com/d/5cd87b35-d2f2-4686-b3ab-2ef4de504364/ci-health-c8-monorepo?orgId=1). We want to use low-severity incidents to coordinate improvement work to speed up the CI.
+
+This alert is instanced for each Unified CI job (`workflow_job` label) and each base branch like `main` and `stable/8.x` (`base_branch` label).
+
+Please raise a [C8 Monorepo CI Incident](https://confluence.camunda.com/pages/viewpage.action?spaceKey=HAN&title=C8%20Monorepo%20CI%20Processes#C8MonorepoCIProcesses-CIIncidentManagement) on incident.io or via Slack `/inc` command for each alert instance:
+
+* Incident **Title**: `Slow $workflow_job on $base_branch breaches SLO`
+* Incident **Description**:
+  * Provide a link to [Job Trends dashboard](https://dashboard.int.camunda.com/d/ch6qgkj/ci-job-trends-camunda-camunda?orgId=1) configured for the right $workflow_job on $base_branch to show historic trends.
+  * Include a link to the alert and this runbook to explain why the incident was raised.
+* Incident **Severity**: L3.
+
+Once the incident is created, ping the following medic depending on the `workflow_job` label and ask them to assume Incident Commander role in the Slack channel:
+
+* **Core Features** medic: if the job specifies `owner: "Core Features"` in the source code
+* **Data Layer** medic: if the CI job name is ElasticSearch, OpenSearch or RDBMS integration tests
+* **Distributed Systems** medic: if the job name includes "Zeebe"
+* **Identity** medic: if the job name includes "Identity"
+* Monorepo CI medic (yourself): if none of the above applies
+
+The above attribution is never 100% accurate so it fine to re-assigne the Incident Commander role as new information becomes available.
 
