@@ -279,7 +279,7 @@ A successful but slow Unified CI GHA job on push, PRs and merge queue to `main` 
 
 This alert is instanced for each Unified CI job (`workflow_job` label) and each base branch like `main` and `stable/8.x` (`base_branch` label).
 
-Please raise a [C8 Monorepo CI Incident](https://confluence.camunda.com/pages/viewpage.action?spaceKey=HAN&title=C8%20Monorepo%20CI%20Processes#C8MonorepoCIProcesses-CIIncidentManagement) on incident.io or via Slack `/inc` command for each alert instance:
+Please raise a [C8 Monorepo CI Incident](https://confluence.camunda.com/pages/viewpage.action?spaceKey=HAN&title=C8%20Monorepo%20CI%20Processes#C8MonorepoCIProcesses-CIIncidentManagement) on incident.io or via Slack `/inc` command for each alert instance AND silence the original alert:
 
 * Incident **Title**: `Slow $workflow_job on $base_branch breaches SLO`
 * Incident **Description**:
