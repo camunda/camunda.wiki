@@ -52,27 +52,25 @@ Bypassing the merge queue (for one PR) does not mean *disabling* it entirely, as
 
 ### Merge Queue High Failure Rate
 
-A high rate of unsuccessful runs for a GHA job in the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) to [`main`](https://github.com/camunda/camunda/queue/main) or `stable/8.x` branches mean that PRs cannot get merged.
+A high rate of unsuccessful runs for a GHA job in the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) to [`main`](https://github.com/camunda/camunda/queue/main) or `stable/8.x` branches mean that PRs cannot get merged, and engineers are blocked.
 
-This alert is instanced for each GHA job in the merge queue (`workflow_job` label) and each branch with a merge queue (`merge_queue_branch` label). It only triggers if there is sufficient data to assume a CI blocker is present.
+We use L2 incidents to coordinate work in mitigating and resolving the blocker. They start in triage. Please initially verify via the Job Trends dashboard whether the job has a consistently high failure rate. If so, confirm the incident.
 
-Please raise a [C8 Monorepo CI Incident](https://confluence.camunda.com/pages/viewpage.action?spaceKey=HAN&title=C8%20Monorepo%20CI%20Processes#C8MonorepoCIProcesses-CIIncidentManagement) on incident.io or via Slack `/inc` command for each alert instance:
+If the failure rate is above 50%, please increase severity to L1.
 
-* Incident **Title**: `$workflow_job failures block merge queue to $merge_queue_branch`
-* Incident **Description**:
-  * Provide a link to at least one failed build, to aid debugging.
-  * Include a link to the alert and this runbook to explain why the incident was raised.
-* Incident **Severity**: L1 if the failure rate is above 50%, otherwise L2.
+The initial Incident Commander attribution is never 100% accurate so it fine to re-assigne the Incident Commander role as new information becomes available.
 
-Once the incident is created, ping the following medic depending on the `workflow_job` label and ask them to assume Incident Commander role in the Slack channel:
+#### Troubleshooting
 
-* **Core Features** medic: if the job specifies `owner: "Core Features"` in the source code
-* **Data Layer** medic: if the CI job name is ElasticSearch, OpenSearch or RDBMS integration tests
-* **Distributed Systems** medic: if the job name includes "Zeebe"
-* **Identity** medic: if the job name includes "Identity"
-* Monorepo CI medic (yourself): if none of the above applies
+First analyze the symptoms of the merge queue failures of this particular job, e.g. whether the job runs into timeouts or a certain step/command fails.
 
-The above attribution is never 100% accurate so it fine to re-assigne the Incident Commander role as new information becomes available.
+Always consider mitigation options first in order to "stop the bleeding" and unblock other engineers quickly with temporary fixes, before starting a deep root cause analysis.
+
+E.g. increase the timeout, use a bigger runner, disable certain unreliable steps/commands or test cases in order to ensure CI stability again.
+
+#### Solutions
+
+Depends on the kind of failure.
 
 
 ### Push `main` High Failure Rate
@@ -122,6 +120,7 @@ The `/ci-problems` [command on PRs](https://github.com/camunda/camunda/wiki/CI-&
 
 Depends on the kind of failure. One option is to use [self-hosted runners with `-longrunning` suffix](https://github.com/camunda/camunda/wiki/CI-&-Automation#ci-self-hosted-runners) that are more stable but also more expensive.
 
+
 ### Merge Queue High Length
 
 A high number of PRs in the [merge queue](https://github.com/camunda/camunda/wiki/CI-&-Automation#github-merge-queue) for the [`main` branch](https://github.com/camunda/camunda/queue/main) means that developers must wait more time to have their PR merged. This increases the chance of the PR becoming outdated, leading to a poor developer experience. It may also indicate congestion and/or CI problems.
@@ -136,6 +135,7 @@ Check for [GitHub Actions outages](https://www.githubstatus.com/).
 #### Solutions
 
 Depends on the kind of failure. In general, quick mitigations/workarounds are preferred to unblock developers before going into root cause detection.
+
 
 ### Merge Queue Eviction Rate
 
@@ -152,6 +152,7 @@ Check for [GitHub Actions outages](https://www.githubstatus.com/).
 
 Depends on the kind of failure. In general, quick mitigations/workarounds are preferred to unblock developers before going into root cause detection.
 
+
 ### Snapshot Artifacts Stale
 
 Snapshot artifacts in DockerHub and Artifactory have not been updated for more than 3 days, indicating potential CI pipeline issues that could block development teams from accessing latest development versions.
@@ -162,6 +163,7 @@ Check which specific artifacts are stale and investigate any recent CI failures.
 #### Solutions
 
 Fix and rerun failing artifact publishing workflows.
+
 
 ### Snapshot Artifacts Missing
 
@@ -174,6 +176,7 @@ Check if this is a publishing issue by reviewing recent CI workflow failures, or
 #### Solutions
 
 Fix any CI pipeline publishing issues. You may need to contact Infra team for monitoring issues.
+
 
 ### Camunda Helm Chart Integration Test Failure
 
@@ -212,6 +215,7 @@ Possible remediation actions (select based on observed symptom):
 * If some component is in CrashLoopBackOff: Inspect logs and redirect the issue to the medic responsible for that component.
 * If components are running but non-functional: Validate operational behavior (not just status); look for configuration alignment with values.yaml.
 
+
 ### Check Licenses Workflow High Failure Rate
 
 A high failure rate in `check-licenses.yml` may indicates instability in license check jobs (`analyze/single-app`, `analyze/optimize`, or other `analyze/*` jobs).
@@ -232,6 +236,7 @@ This does **not block merges**, but it may prevent license issues from being det
 - Retry failed jobs to rule out transient issues
 - Fix any broken dependencies or config errors
 - Escalate to Infra if failures persist
+
 
 ### Preview Environment Smoke Test Failure
 
@@ -273,27 +278,17 @@ To manually clean up:
 1. Go to [ArgoCD](https://argocd.int.camunda.com/applications?labels=preview%3Dsmoke-test)
 2. Delete the corresponding application with labels `preview=smoke-test` and `repo=camunda_camunda` (app name: `camunda-smoke8x-<run-number>`), which can be found in the workflow run logs
 
+
 ### Unified CI High Job Runtime
 
-A successful but slow Unified CI GHA job on push, PRs and merge queue to `main` or `stable/8.x` branches makes all engineers wait longer and indicates a [Runtime SLO breach](https://dashboard.int.camunda.com/d/5cd87b35-d2f2-4686-b3ab-2ef4de504364/ci-health-c8-monorepo?orgId=1). We want to use low-severity incidents to coordinate improvement work to speed up the CI.
+A successful but slow Unified CI GHA job on push, PRs and merge queue to `main` or `stable/8.x` branches makes all engineers wait longer and indicates a [Runtime SLO breach](https://dashboard.int.camunda.com/d/5cd87b35-d2f2-4686-b3ab-2ef4de504364/ci-health-c8-monorepo?orgId=1).
 
-This alert is instanced for each Unified CI job (`workflow_job` label) and each base branch like `main` and `stable/8.x` (`base_branch` label).
+We use L3 incidents to coordinate timely improvement work to speed up the CI. They start in triage. Please initially verify via the Job Trends dashboard whether the job is consistently breaching the SLO and/or trending upwards. If so, confirm the incident.
 
-Please raise a [C8 Monorepo CI Incident](https://confluence.camunda.com/pages/viewpage.action?spaceKey=HAN&title=C8%20Monorepo%20CI%20Processes#C8MonorepoCIProcesses-CIIncidentManagement) on incident.io or via Slack `/inc` command for each alert instance AND silence the original alert:
+The initial Incident Commander attribution is never 100% accurate so it fine to re-assigne the Incident Commander role as new information becomes available.
 
-* Incident **Title**: `Slow $workflow_job on $base_branch breaches SLO`
-* Incident **Description**:
-  * Provide a link to [Job Trends dashboard](https://dashboard.int.camunda.com/d/ch6qgkj/ci-job-trends-camunda-camunda?orgId=1) configured for the right $workflow_job on $base_branch to show historic trends.
-  * Include a link to the alert and this runbook to explain why the incident was raised.
-* Incident **Severity**: L3.
+#### Solutions
 
-Once the incident is created, ping the following medic depending on the `workflow_job` label and ask them to assume Incident Commander role in the Slack channel:
+As Incident Commander please analyze the slow Unified CI job and figure out how to make it faster, e.g. by eliminating bottlenecks, caching, or splitting it into multiple parallel jobs.
 
-* **Core Features** medic: if the job specifies `owner: "Core Features"` in the source code
-* **Data Layer** medic: if the CI job name is ElasticSearch, OpenSearch or RDBMS integration tests
-* **Distributed Systems** medic: if the job name includes "Zeebe"
-* **Identity** medic: if the job name includes "Identity"
-* Monorepo CI medic (yourself): if none of the above applies
-
-The above attribution is never 100% accurate so it fine to re-assigne the Incident Commander role as new information becomes available.
 
