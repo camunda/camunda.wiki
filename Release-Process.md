@@ -1,5 +1,5 @@
 > [!IMPORTANT] 
-> This documentation has been superseded! For the most up-to-date Release Process guidelines, please visit: https://camunda.github.io/camunda/release/
+> This documentation has been superseded! For the most up-to-date Release Process guidelines, please visit and maintain: https://camunda.github.io/camunda/release/
 
 This document will become a knowledge base around the [C8 monorepo](https://github.com/camunda/camunda) release process and help Camundi to maintain the process. It primarily focuses on the release process of Zeebe and the C8 webapps after they included with the monorepo merger (Camunda 8.6+).
 
