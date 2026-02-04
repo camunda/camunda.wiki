@@ -1,3 +1,6 @@
+> [!IMPORTANT] 
+> This documentation has been superseded! For the most up-to-date CI and Automation guidelines, please visit: https://camunda.github.io/camunda/ci/
+
 This page has information and answers questions around how the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](#renovate) work. It should serve as a knowledge base including FAQ for Camundi and external contributors.
 
 
