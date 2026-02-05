@@ -62,7 +62,9 @@ The initial Incident Commander attribution is never 100% accurate so it fine to 
 
 #### Troubleshooting
 
-First analyze the symptoms of the merge queue failures of this particular job, e.g. whether the job runs into timeouts or a certain step/command fails.
+First analyze the symptoms of the merge queue failures of this particular job, e.g. whether the job runs into timeouts or a certain step/command fails. 
+
+When multiple alerts are firing simultaneously, check if they are all affected by similar issue - some example could be DockerHub availability, Nexus issues, or other.
 
 Always consider mitigation options first in order to "stop the bleeding" and unblock other engineers quickly with temporary fixes, before starting a deep root cause analysis.
 
