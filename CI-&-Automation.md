@@ -1,5 +1,7 @@
-> [!IMPORTANT] 
-> This documentation has been superseded! For the most up-to-date CI and Automation guidelines, please visit and maintain: https://camunda.github.io/camunda/ci/
+> [!WARNING]
+> **This wiki page has been migrated to the monorepo documentation site.**
+> The canonical and up-to-date version is now maintained at **https://camunda.github.io/camunda/ci/**.
+> Please do not edit this wiki page — contributions and updates should be made directly to [`docs/monorepo-docs/ci.md`](https://github.com/camunda/camunda/blob/main/docs/monorepo-docs/ci.md) in the monorepo. See the [monorepo-docs-site README](https://github.com/camunda/camunda/blob/main/monorepo-docs-site/README.md) for instructions on how to contribute.
 
 This page has information and answers questions around how the [C8 monorepo CI](https://github.com/camunda/camunda/actions) and related tools like [Renovate](#renovate) work. It should serve as a knowledge base including FAQ for Camundi and external contributors.
 
