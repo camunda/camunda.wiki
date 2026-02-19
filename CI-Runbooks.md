@@ -1,7 +1,3 @@
-> [!WARNING]
-> **This page has been migrated to the monorepo documentation site.**
-> The canonical version is now maintained at **https://camunda.github.io/camunda/ci-runbooks/**.
-> Please do not edit this wiki page — contributions and updates should be made to [`docs/monorepo-docs/ci-runbooks.md`](https://github.com/camunda/camunda/blob/main/docs/monorepo-docs/ci-runbooks.md) in the repository. See the [monorepo-docs-site README](https://github.com/camunda/camunda/blob/main/monorepo-docs-site/README.md) for instructions on how to contribute.
 
 This page collects information on CI incident runbooks and alerts that affect the [C8 monorepo CI](https://github.com/camunda/camunda/actions) mean including runbooks how to respond to them. For general information see the [CI & Automation page](https://github.com/camunda/camunda/wiki/CI-&-Automation).
 
