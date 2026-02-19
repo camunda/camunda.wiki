@@ -1,5 +1,7 @@
-> [!IMPORTANT] 
-> This documentation has been superseded! For the most up-to-date Release Process guidelines, please visit and maintain: https://camunda.github.io/camunda/release/
+> [!WARNING]
+> **This wiki page has been migrated to the monorepo documentation site.**
+> The canonical and up-to-date version is now maintained at **https://camunda.github.io/camunda/release/**.
+> Please do not edit this wiki page — contributions and updates should be made directly to [`docs/monorepo-docs/release.md`](https://github.com/camunda/camunda/blob/main/docs/monorepo-docs/release.md) in the monorepo. See the [monorepo-docs-site README](https://github.com/camunda/camunda/blob/main/monorepo-docs-site/README.md) for instructions on how to contribute.
 
 This document will become a knowledge base around the [C8 monorepo](https://github.com/camunda/camunda) release process and help Camundi to maintain the process. It primarily focuses on the release process of Zeebe and the C8 webapps after they included with the monorepo merger (Camunda 8.6+).
 
