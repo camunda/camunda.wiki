@@ -1,3 +1,8 @@
+> [!WARNING]
+> **This page has been migrated to the monorepo documentation site.**
+> The canonical version is now maintained at **https://camunda.github.io/camunda/infrastructure-services/**.
+> Please do not edit this wiki page — contributions and updates should be made to [`docs/monorepo-docs/infrastructure-services.md`](https://github.com/camunda/camunda/blob/main/docs/monorepo-docs/infrastructure-services.md) in the repository. See the [monorepo-docs-site README](https://github.com/camunda/camunda/blob/main/monorepo-docs-site/README.md) for instructions on how to contribute.
+
 The services below are required by the monorepo, and are owned by the Infrastructure team (\#ask-infra).
 
 ## Secret Management: Vault
