@@ -62,6 +62,8 @@ When generating the Equals/Hashcode implementations make sure to choose the `jav
 #### jspecify nullness annotations
 We're currently introducing jspecify's nullness annotation everywhere in the codebase using nullaway as verifier.
 Nullaway is configured to only check classes/packages that are marked as `@NullMarked` to ease incremental adoption.
+It runs when you compile the code automatically, no need to add any profile to the command.
+
 If you are editing some files, try adding `@NullMarked` and `@Nullable` when a field is nullable. Once you have done it for all classes, you can add it to the `package-info.java` and removed it from the classes. 
 When a class is marked as `@NullMarked` then all its field/arguments are implicitly marked as `@NonNull`.
 
